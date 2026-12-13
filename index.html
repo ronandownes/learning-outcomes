@@ -55,7 +55,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 <li><a class="course" data-key="ty-maths" data-quick="TY Maths" data-label="Transition Year Maths" href="course-reader.html?course=ty-maths">Mathematics · Sample programme<span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
 
 <section><h2>Leaving Certificate</h2><ul>
-<li><a class="course" data-key="lc-ordinary" data-quick="LC Maths · Ordinary" data-menu="Leaving Cert Maths" data-pdf="/specs/LC_Maths_syllabus_LC-Optimized.pdf" data-label="Current Leaving Cert Maths · Ordinary" href="ordinary-level.html">Mathematics · Ordinary Level<span aria-hidden="true" class="arrow">→</span></a></li>
+<li><a class="course" data-key="lc-ordinary" data-quick="LC Maths · Ordinary" data-menu="Leaving Cert Maths" data-pdf="/specs/LC_Maths_syllabus_LC-Optimized.pdf" data-document="Syllabus PDF" data-label="Current Leaving Cert Maths · Ordinary" href="ordinary-level.html">Mathematics · Ordinary Level<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="lc-higher" data-quick="LC Maths · Higher" data-menu="Leaving Cert Maths" data-pdf-of="lc-ordinary" data-label="Current Leaving Cert Maths · Higher" href="/lchlmaths/">Mathematics · Higher Level<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="lc-foundation" data-quick="LC Maths · Foundation" data-menu="Leaving Cert Maths" data-pdf-of="lc-ordinary" data-label="Current Leaving Cert Maths · Foundation" href="/lcflmaths/">Mathematics · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="physics" data-quick="LC Physics" data-menu="Senior Cycle" data-pdf="/specs/LC_new-PHYSICS-Spec-_Optimized.pdf" data-label="Leaving Cert Physics" href="course-reader.html?course=physics">Physics<span aria-hidden="true" class="arrow">→</span></a></li>
@@ -66,7 +66,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 <li><a class="course" data-key="lc-pe" data-quick="LC PE" data-label="Leaving Cert PE" href="pe.html#leaving-certificate"><span>Physical Education (PE)<small class="source">2026 and 2018 specifications</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul><p class="programme-note">New Computer Science cohort from September 2027: <a class="course" data-key="computer-science-2027" data-quick="Computer Science · 2027" data-menu="Senior Cycle" data-pdf="https://www.curriculumonline.ie/getmedia/e794b22c-902f-4a8d-babb-fc7610454198/SC-Computer-Science-ENG-INT.pdf" data-label="Leaving Cert Computer Science · September 2027" href="course-reader.html?course=computer-science-2027">Revised specification · learning outcomes<span class="arrow" aria-hidden="true">→</span></a></p></section>
 
 <section><h2>Proposed curriculum · consultation draft</h2><ul>
-<li><a class="course" data-key="lc-maths-proposal" data-quick="LC Maths · Draft" data-menu="Leaving Cert Maths" data-label="Proposed Leaving Cert Maths · consultation draft" href="/lc-maths-draft.html"><span>Proposed Leaving Cert Maths<small class="source">2026 consultation draft · Annotated notes · Not the current syllabus</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
+<li><a class="course" data-key="lc-maths-proposal" data-draft="true" data-quick="LC Maths · Draft" data-menu="Leaving Cert Maths" data-label="Proposed Leaving Cert Maths · consultation draft" href="/lc-maths-draft.html"><span>Proposed Leaving Cert Maths<small class="source">2026 consultation draft · Annotated notes · Not the current syllabus</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
 
 <section><h2>Senior Cycle Framework</h2><ul>
 <li><a class="course" data-key="senior-pe" data-label="Senior Cycle PE Framework" href="pe.html#senior-cycle"><span>Physical Education (PE)<small class="source">Senior Cycle PE Framework</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
@@ -90,10 +90,11 @@ for(const [key,entry] of records){
   const owner=parent?records.get(parent):entry;
   const url=new URL(owner.getAttribute('href'),base);
   if(fragment)url.hash=fragment;
-  const pdf=(pdfOf?records.get(pdfOf):owner).dataset.pdf;
+  const source=(pdfOf?records.get(pdfOf):owner).dataset;
+  const pdf=source.pdf;
   const spec=pdf?new URL(pdf,base):null;
   if(spec&&page)spec.hash='page='+page;
-  courses.set(key,{label,url,spec,entry});
+  courses.set(key,{label,url,spec,entry,documentLabel:source.document||'Specification PDF'});
   const groupName=focused?menu:entry.closest('section').querySelector('h2').textContent;
   if(!groups.has(groupName)){
     const group=document.createElement('optgroup');group.label=groupName;
@@ -135,7 +136,7 @@ function activate(key,save){
   if(!courses.has(key))key=focused?courses.keys().next().value:'lc-ordinary';
   if(save){const u=new URL(location.href);u.searchParams.set('subject',key);u.hash='';if(u.href!==location.href)history.pushState(null,'',u);}
   if(active===key)return;
-  active=key;const {url,label,spec}=courses.get(key);select.value=key;
+  active=key;const {url,label,spec,entry,documentLabel}=courses.get(key);select.value=key;
   if(focused)try{sessionStorage.setItem('wc.subject',key);}catch{}
   for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(k===key));
   for(const [k,{entry}] of courses){
@@ -148,10 +149,13 @@ function activate(key,save){
     if(left<0||left+button.offsetWidth>quick.clientWidth)quick.scrollLeft+=left-(quick.clientWidth-button.offsetWidth)/2;
   }
   specLink.hidden=!spec;
+  specLink.textContent=documentLabel+' ↗';
   if(spec)specLink.href=spec.href;else specLink.removeAttribute('href');
   document.title=label+' | Well Connected';
   document.querySelector('#active-course').textContent=label;
-  document.querySelector('#open-original').href=url.href;
+  const standalone=document.querySelector('#open-original');
+  standalone.href=url.href;
+  standalone.textContent=entry.dataset.draft?'Draft and notes ↗':focused?'Learning outcomes ↗':'Open original page ↗';
   document.querySelector('#viewline').hidden=false;
   viewer.replaceChildren();external.replaceChildren();
   const internal=url.origin===location.origin;viewer.hidden=!internal;external.hidden=internal;
@@ -166,7 +170,11 @@ function activate(key,save){
 document.body.classList.add('browser');document.querySelector('#page-title').classList.add('compact');document.querySelector('#intro').hidden=true;document.querySelector('#switchbar').hidden=false;
 select.addEventListener('change',()=>activate(select.value,true));
 window.addEventListener('popstate',()=>activate(new URLSearchParams(location.search).get('subject'),false));
-window.addEventListener('resize',fit);if('ResizeObserver'in window)new ResizeObserver(fit).observe(document.querySelector('#switchbar'));
+window.addEventListener('resize',fit);
+if('ResizeObserver'in window){
+  const resizer=new ResizeObserver(fit);
+  for(const id of ['#switchbar','#viewline'])resizer.observe(document.querySelector(id));
+}
 activate(qs.get('subject'),false);
 if(!focused&&hash==='#courses'){catalogue.open=true;catalogue.scrollIntoView();}
 })();
