@@ -12,7 +12,7 @@ main{padding:42px 0 64px}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.08;lett
 [hidden]{display:none!important}.browser main{padding-top:16px}.browser .bar{min-height:44px}.browser .brand img{width:24px;height:24px}
 .switchbar{position:sticky;z-index:3;top:0;background:#fff;border-bottom:1px solid #dddddd;padding:9px 0 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .switchline,.viewline{min-width:0;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.switchline label{font-weight:700;font-size:.95rem}
-.switchline select{font:inherit;color:#202020;border:1px solid #999999;border-radius:7px;background:white;padding:5px 8px;max-width:100%;min-height:38px;flex:1}
+.switchline{flex-wrap:nowrap}.switchline select{min-width:0;text-overflow:ellipsis;font:inherit;color:#202020;border:1px solid #999999;border-radius:7px;background:white;padding:5px 8px;max-width:100%;min-height:38px;flex:1}
 .quick{min-width:0;display:flex;gap:5px;flex-wrap:wrap}.quick button{font:600 .81rem system-ui,sans-serif;cursor:pointer;background:#f7f7f7;color:#202020;border:1px solid #dddddd;border-radius:6px;padding:7px 10px;min-height:36px}
 .quick button[aria-pressed=true]{background:#202020;color:#fff;border-color:#202020}.quick button:hover:not([aria-pressed=true]){background:#eeeeee}
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #424242;outline-offset:3px}
@@ -26,14 +26,14 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 .quick button[aria-pressed=true],#active-course,.course[aria-current=page]{text-decoration:underline solid #ffdc15 4px;text-underline-offset:3px;text-decoration-skip-ink:none}
 .quick button{padding-block:5px 8px}
 #active-course{padding-bottom:4px}
-#expand{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 11px;background:#202020;color:white;border:0;border-radius:6px;cursor:pointer;font:600 .84rem system-ui,sans-serif}
+#expand{display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:7px;min-height:36px;padding:5px 11px;background:#202020;color:white;border:0;border-radius:6px;cursor:pointer;font:600 .84rem system-ui,sans-serif}
 #expand:hover{background:#404040}
 .sources{margin-left:auto}
 body.reading{overflow:hidden}
 #reader.expanded{position:fixed;inset:0;z-index:1000;background:white;display:flex;flex-direction:column}
 .expanded .viewline{margin:4px 12px;flex-wrap:nowrap}
 .expanded #active-course{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.expanded #expand{flex:none}
+.expanded #expand{margin-left:auto}
 .expanded svg{display:none}
 .expanded .sources{display:none}
 .expanded .viewer{flex:1;min-height:0}
@@ -44,13 +44,14 @@ body.reading{overflow:hidden}
   .quick button{flex:none}.switchline select{min-width:0}
   .viewline{gap:4px 10px}.sources{gap:3px 12px}
 }
-@media(max-height:460px){.switchbar{position:static}}
+@media(max-width:540px){.switchline{gap:6px}#expand{min-height:40px;padding-inline:9px}}
+@media(max-width:359px){#expand svg{display:none}}
 .external .programme-note{margin-top:16px}.external small{display:block;padding:5px 12px}
 </style></head><body>
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><a href="/" class="home">Home</a></div></header>
-<main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="reader"><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><button type="button" id="expand" aria-controls="viewer" hidden>
+<main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select><button type="button" id="expand" aria-controls="viewer" hidden>
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
-<span>Full screen</span></button><div class="sources"><a id="together" href="https://ronandownes.github.io/apps/l1lp-l2lp/together/" hidden>Play Together · PLU 1 ↗</a><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div></div><div id="external" class="external" hidden></div><div id="courses">
+<span>Full screen</span></button></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="reader"><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div class="sources"><a id="together" href="https://ronandownes.github.io/apps/l1lp-l2lp/together/" hidden>Play Together · PLU 1 ↗</a><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div></div><div id="external" class="external" hidden></div><div id="courses">
 <!-- Single course catalogue. data-menu selects shortcuts on the Competencies page.
      The reader itself always offers the full list of subjects. Use data-parent for a section
      shortcut and data-pdf-of to share an existing syllabus across levels. -->
@@ -148,9 +149,14 @@ const specLink=document.querySelector('#open-spec');
 function fit(){if(!viewer.hidden)viewer.style.setProperty('--frame-offset',Math.max(0,viewer.getBoundingClientRect().top)+'px');}
 const reader=document.querySelector('#reader'), expand=document.querySelector('#expand');
 function setExpanded(on){
+  // Keep the control in the sticky subject row except when only the reader is visible.
+  const row=document.querySelector(on?'#viewline':'.switchline');
+  const moved=expand.parentElement!==row;
+  if(moved)row.append(expand);
   reader.classList.toggle('expanded',on);
   document.body.classList.toggle('reading',on);
   expand.querySelector('span').textContent=on?'Exit full screen':'Full screen';
+  if(moved)expand.focus({preventScroll:true});
   if(!on)fit();
 }
 expand.addEventListener('click',async()=>{
