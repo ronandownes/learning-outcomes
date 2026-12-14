@@ -36,7 +36,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 .external .programme-note{margin-top:16px}.external small{display:block;padding:5px 12px}
 </style></head><body>
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><a href="/" class="home">Home</a></div></header>
-<main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div class="sources"><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div><div id="external" class="external" hidden></div><div id="courses">
+<main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div class="sources"><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div><div id="external" class="external" hidden></div><div id="courses">
 <!-- Single course catalogue. Only entries with data-menu appear in Competencies.
      data-quick labels the buttons on both sites. Use data-parent for a section
      shortcut and data-pdf-of to share an existing syllabus across levels. -->
@@ -64,7 +64,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 <li><a class="course" data-key="lc-higher" data-quick="LC Maths · Higher" data-menu="Leaving Cert Maths" data-pdf-of="lc-ordinary" data-label="Current Leaving Cert Maths · Higher" href="/lchlmaths/">Mathematics · Higher Level<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="lc-foundation" data-quick="LC Maths · Foundation" data-menu="Leaving Cert Maths" data-pdf-of="lc-ordinary" data-label="Current Leaving Cert Maths · Foundation" href="/lcflmaths/">Mathematics · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="physics" data-quick="LC Physics" data-menu="Senior Cycle" data-pdf="/specs/LC_new-PHYSICS-Spec-_Optimized.pdf" data-label="Leaving Cert Physics" href="course-reader.html?course=physics">Physics<span aria-hidden="true" class="arrow">→</span></a></li>
-<li><a class="course" data-key="applied-maths" data-quick="Applied Maths" data-label="Leaving Cert Applied Maths" href="course-reader.html?course=applied-maths"><span>Applied Mathematics<small class="source">Outcome text · source check for levels</small></span><span aria-hidden="true" class="arrow">→</span></a></li>
+<li><a class="course" data-key="applied-maths" data-quick="LC Applied Maths" data-menu="Senior Cycle" data-pdf="https://www.curriculumonline.ie/getmedia/46931efd-8fa6-4c31-9ec3-dfb9e870fa1a/Leaving-Certificate-Specification-Applied-Mathematics_EN_1.pdf" data-differentiation="14" data-label="Leaving Cert Applied Maths" href="course-reader.html?course=applied-maths"><span>Applied Mathematics<small class="source">Outcome text · source check for levels</small></span><span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="computer-science" data-quick="Computer Science" data-menu="Senior Cycle" data-pdf="/specs/LC_LC-Computer-Science-speci.pdf" data-label="Leaving Cert Computer Science · examinations to June 2028" href="course-reader.html?course=computer-science"><span>Computer Science<small class="source">Outcome text · examinations to June 2028</small></span><span aria-hidden="true" class="arrow">→</span></a>
 <span hidden data-key="programming" data-parent="computer-science" data-fragment="topic-1-1" data-label="Computer Science · Programming and algorithms" data-quick="Programming" data-menu="Senior Cycle"></span></li>
 <li><a class="course" data-key="lc-business" data-quick="LC Business" data-label="Leaving Cert Business" href="course-reader.html?course=lc-business"><span>Business<small class="source">Official source index · September 2025</small></span><span aria-hidden="true" class="arrow">→</span></a></li>
@@ -153,6 +153,10 @@ function activate(key,save){
     const left=button.getBoundingClientRect().left-quick.getBoundingClientRect().left;
     if(left<0||left+button.offsetWidth>quick.clientWidth)quick.scrollLeft+=left-(quick.clientWidth-button.offsetWidth)/2;
   }
+  const diff=document.querySelector('#differentiation');
+  diff.hidden=!(spec && entry.dataset.differentiation);
+  if(diff.hidden)diff.removeAttribute('href');
+  else diff.href=spec.href+'#page='+entry.dataset.differentiation;
   specLink.hidden=!spec;
   specLink.textContent=documentLabel+' ↗';
   if(spec)specLink.href=spec.href;else specLink.removeAttribute('href');
