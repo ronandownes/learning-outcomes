@@ -26,6 +26,18 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 .quick button[aria-pressed=true],#active-course,.course[aria-current=page]{text-decoration:underline solid #ffdc15 4px;text-underline-offset:3px;text-decoration-skip-ink:none}
 .quick button{padding-block:5px 8px}
 #active-course{padding-bottom:4px}
+#expand{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 11px;background:#202020;color:white;border:0;border-radius:6px;cursor:pointer;font:600 .84rem system-ui,sans-serif}
+#expand:hover{background:#404040}
+.sources{margin-left:auto}
+body.reading{overflow:hidden}
+#reader.expanded{position:fixed;inset:0;z-index:1000;background:white;display:flex;flex-direction:column}
+.expanded .viewline{margin:4px 12px;flex-wrap:nowrap}
+.expanded #active-course{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.expanded #expand{flex:none}
+.expanded svg{display:none}
+.expanded .sources{display:none}
+.expanded .viewer{flex:1;min-height:0}
+.expanded iframe{height:100%}
 #open-spec{font-weight:650}
 @media(max-width:720px),(max-height:540px){
   .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:4px 2px}
@@ -36,7 +48,9 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 .external .programme-note{margin-top:16px}.external small{display:block;padding:5px 12px}
 </style></head><body>
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><a href="/" class="home">Home</a></div></header>
-<main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div class="sources"><a id="together" href="https://ronandownes.github.io/apps/l1lp-l2lp/together/" hidden>Play Together · PLU 1 ↗</a><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div><div id="external" class="external" hidden></div><div id="courses">
+<main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="reader"><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><button type="button" id="expand" aria-controls="viewer" hidden>
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+<span>Full screen</span></button><div class="sources"><a id="together" href="https://ronandownes.github.io/apps/l1lp-l2lp/together/" hidden>Play Together · PLU 1 ↗</a><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div></div><div id="external" class="external" hidden></div><div id="courses">
 <!-- Single course catalogue. data-menu selects shortcuts on the Competencies page.
      The reader itself always offers the full list of subjects. Use data-parent for a section
      shortcut and data-pdf-of to share an existing syllabus across levels. -->
@@ -132,6 +146,25 @@ if(focused){
 }
 const specLink=document.querySelector('#open-spec');
 function fit(){if(!viewer.hidden)viewer.style.setProperty('--frame-offset',Math.max(0,viewer.getBoundingClientRect().top)+'px');}
+const reader=document.querySelector('#reader'), expand=document.querySelector('#expand');
+function setExpanded(on){
+  reader.classList.toggle('expanded',on);
+  document.body.classList.toggle('reading',on);
+  expand.querySelector('span').textContent=on?'Exit full screen':'Full screen';
+  if(!on)fit();
+}
+expand.addEventListener('click',async()=>{
+  if(document.fullscreenElement===reader)return document.exitFullscreen();
+  if(reader.classList.contains('expanded'))return setExpanded(false);
+  setExpanded(true);
+  // Keep the viewport-filling layout if native fullscreen is unavailable.
+  try{await reader.requestFullscreen?.();}catch{}
+});
+document.addEventListener('fullscreenchange',()=>setExpanded(document.fullscreenElement===reader));
+function escapeReader(event){
+  if(event.key==='Escape'&&!document.fullscreenElement&&reader.classList.contains('expanded'))setExpanded(false);
+}
+document.addEventListener('keydown',escapeReader);
 let active;
 function activate(key,save){
   if(!courses.has(key))key=focused?'jc-maths':'lc-ordinary';
@@ -165,8 +198,11 @@ function activate(key,save){
   document.querySelector('#viewline').hidden=false;
   viewer.replaceChildren();external.replaceChildren();
   const internal=url.origin===location.origin;viewer.hidden=!internal;external.hidden=internal;
+  expand.hidden=!internal;
+  if(!internal&&reader.classList.contains('expanded'))expand.click();
   if(internal){
     const frame=document.createElement('iframe');frame.title=label;
+    frame.addEventListener('load',()=>frame.contentDocument?.addEventListener('keydown',escapeReader));
     frame.src=url.href;frame.allowFullscreen=true;frame.setAttribute('allow','fullscreen');viewer.append(frame);fit();
   }else{
     const h=document.createElement('h2');h.textContent='Official curriculum source';
