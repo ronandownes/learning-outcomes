@@ -1,0 +1,50 @@
+/* Unit codes and outcome text follow the Junior Cycle Mathematics columns. */
+.programme .row {
+  display: grid;
+  grid-template-columns: 3.3rem minmax(0, 1fr);
+  gap: .5rem;
+  padding: 1.06rem 0;
+  border-top: 1px solid var(--line);
+}
+.row b { font: 650 .85rem/1.6 var(--sans); color: var(--link); }
+.topic h3 { display: block; margin-bottom: .8rem; }
+.strand footer { margin: 1.4rem 0 0; }
+.tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem;
+  margin: .85rem .35rem 0;
+  font: .9rem/1.4 var(--sans);
+}
+.tools input, .tools button {
+  min-width: 0;
+  padding: .5rem;
+  border: 1px solid #bbb;
+  border-radius: .3rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.tools button { cursor: pointer; }
+.tools button:hover { background: #eee; }
+.tools output { grid-column: 1/-1; color: var(--link); font-size: .83rem; }
+@media screen and (min-width: 52rem) {
+  .index-tree { max-height: max(4rem, calc(100dvh - 11rem)); }
+  .strand-index { max-height: calc(100dvh - 1.5rem); overflow: auto; }
+}
+@media screen and (max-width: 51.99rem) {
+  .strand-index { position: relative; padding-block: .4rem; }
+  .tools { margin: 0 0 0 3rem; font-size: 1rem; }
+  .tools output { font-size: .78rem; }
+  #strand-menu > summary { position: absolute; top: .4rem; left: 0; }
+  #strand-menu { order: 1; }
+  .strand-index { display: flex; flex-direction: column; }
+  .index-tree { max-height: min(52dvh, calc(100dvh - 6rem)); }
+  main .strand[id], #outcomes { scroll-margin-top: 5.2rem; }
+  .programme .row { grid-template-columns: 2.8rem minmax(0, 1fr); padding: .85rem 0; }
+}
+@media print {
+  .programme .row { break-inside: avoid; padding: 2mm 0; }
+  .strand footer a { display: none; }
+}

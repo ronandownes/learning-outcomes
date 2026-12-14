@@ -37,8 +37,8 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 </style></head><body>
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><a href="/" class="home">Home</a></div></header>
 <main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div class="sources"><a id="together" href="https://ronandownes.github.io/apps/l1lp-l2lp/together/" hidden>Play Together · PLU 1 ↗</a><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div><div id="external" class="external" hidden></div><div id="courses">
-<!-- Single course catalogue. Only entries with data-menu appear in Competencies.
-     data-quick labels the buttons on both sites. Use data-parent for a section
+<!-- Single course catalogue. data-menu selects shortcuts on the Competencies page.
+     The reader itself always offers the full list of subjects. Use data-parent for a section
      shortcut and data-pdf-of to share an existing syllabus across levels. -->
 
 <section><h2>Junior Cycle</h2><ul>
@@ -74,7 +74,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 <li><a class="course" data-key="lc-maths-proposal" data-draft="true" data-quick="LC Maths · Draft" data-menu="Leaving Cert Maths" data-label="Proposed Leaving Cert Maths · consultation draft" href="/lc-maths-draft.html"><span>Proposed Leaving Cert Maths<small class="source">2026 consultation draft · Annotated notes · Not the current syllabus</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
 
 <section><h2>Senior Cycle Framework</h2><ul>
-<li><a class="course" data-key="senior-pe" data-label="Senior Cycle PE Framework" href="pe.html#senior-cycle"><span>Physical Education (PE)<small class="source">Senior Cycle PE Framework</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
+<li><a class="course" data-key="senior-pe" data-quick="Senior Cycle PE" data-label="Senior Cycle PE Framework" href="pe.html#senior-cycle"><span>Physical Education (PE)<small class="source">Senior Cycle PE Framework</small></span><span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
 
 <section><h2>Leaving Certificate Applied</h2><ul>
 <li><a class="course" data-key="lca-maths" data-quick="LCA Maths" data-menu="Senior Cycle" data-pdf="/specs/LCA-Mathematical-Applications-(EN)_Optimized.pdf" data-label="LCA Mathematical Applications" href="/lcamaths/">Mathematical Applications<span aria-hidden="true" class="arrow">→</span></a></li></ul></section>
@@ -90,8 +90,7 @@ const original=document.querySelector('#courses');
 const records=new Map([...original.querySelectorAll('[data-key]')].map(el=>[el.dataset.key,el]));
 const buttons=new Map(),groups=new Map();
 for(const [key,entry] of records){
-  const {menu,label,quick:caption,parent,fragment,page,pdfOf}=entry.dataset;
-  if(focused&&!menu)continue;
+  const {label,quick:caption,parent,fragment,page,pdfOf}=entry.dataset;
   const owner=parent?records.get(parent):entry;
   const url=new URL(owner.getAttribute('href'),base);
   if(fragment)url.hash=fragment;
@@ -100,7 +99,7 @@ for(const [key,entry] of records){
   const spec=pdf?new URL(pdf,base):null;
   if(spec&&page)spec.hash='page='+page;
   courses.set(key,{label,url,spec,entry,documentLabel:source.document||'Specification PDF'});
-  const groupName=focused?menu:entry.closest('section').querySelector('h2').textContent;
+  const groupName=entry.closest('section').querySelector('h2').textContent;
   if(!groups.has(groupName)){
     const group=document.createElement('optgroup');group.label=groupName;
     groups.set(groupName,group);select.append(group);
@@ -124,21 +123,18 @@ const catalogue=document.createElement('details');catalogue.className='catalogue
 const summary=document.createElement('summary');summary.textContent='Browse all courses and official sources';catalogue.append(summary);
 original.removeAttribute('id');original.before(catalogue);catalogue.append(original);
 if(focused){
-  catalogue.hidden=true;
   const back=document.querySelector('a.home');
-  back.textContent='← Competencies';back.href='/competencies/';
+  back.textContent='← Competencies';back.href='/competencies/#/planning';back.target='_top';
   try{
     const route=sessionStorage.getItem('wc.competencies.route');
     if(route&&route.startsWith('#/'))back.hash=route;
   }catch{}
-  document.querySelector('#page-title').textContent='Subjects and programmes';
-  document.querySelector('.switchline label').textContent='Subject or programme';
 }
 const specLink=document.querySelector('#open-spec');
 function fit(){if(!viewer.hidden)viewer.style.setProperty('--frame-offset',Math.max(0,viewer.getBoundingClientRect().top)+'px');}
 let active;
 function activate(key,save){
-  if(!courses.has(key))key=focused?courses.keys().next().value:'lc-ordinary';
+  if(!courses.has(key))key=focused?'jc-maths':'lc-ordinary';
   if(save){const u=new URL(location.href);u.searchParams.set('subject',key);u.hash='';if(u.href!==location.href)history.pushState(null,'',u);}
   if(active===key)return;
   active=key;const {url,label,spec,entry,documentLabel}=courses.get(key);select.value=key;
@@ -186,6 +182,6 @@ if('ResizeObserver'in window){
   for(const id of ['#switchbar','#viewline'])resizer.observe(document.querySelector(id));
 }
 activate(qs.get('subject'),false);
-if(!focused&&hash==='#courses'){catalogue.open=true;catalogue.scrollIntoView();}
+if(hash==='#courses'){catalogue.open=true;catalogue.scrollIntoView();}
 })();
 </script></body></html>
