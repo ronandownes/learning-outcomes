@@ -51,10 +51,16 @@ body.reading{overflow:hidden}
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><a href="/" class="home">Home</a></div></header>
 <main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select><button type="button" id="expand" aria-controls="viewer" hidden>
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
-<span>Full screen</span></button></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="reader"><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div class="sources"><a id="together" href="https://ronandownes.github.io/apps/l1lp-l2lp/together/" hidden>Play Together · PLU 1 ↗</a><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div></div><div id="external" class="external" hidden></div><div id="courses">
+<span>Full screen</span></button></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="reader"><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div class="sources"><a id="connect-primary" hidden>Our connections ↗</a><a id="together" href="https://ronandownes.github.io/apps/l1lp-l2lp/together/" hidden>Play Together · PLU 1 ↗</a><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div></div><div id="external" class="external" hidden></div><div id="courses">
 <!-- Single course catalogue. data-menu selects shortcuts on the Competencies page.
      The reader itself always offers the full list of subjects. Use data-parent for a section
      shortcut and data-pdf-of to share an existing syllabus across levels. -->
+
+<section><h2>Primary · Our connections</h2><ul>
+<li><a class="course" data-key="primary-maths" data-quick="Primary Maths" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=77" data-document="NCCA STEM outcomes" data-label="Primary Maths" href="primary.html?subject=maths"><span>Maths<small class="source">Five strands · Junior infants to sixth class</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="course" data-key="primary-science" data-quick="Primary Science" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=22" data-document="NCCA STEM outcomes" data-label="Primary Science" href="primary.html?subject=science"><span>Science<small class="source">Science, Technology and Engineering · Six strands</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="course" data-key="primary-coding" data-quick="Primary Coding" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=26" data-document="NCCA STEM outcomes" data-label="Primary Coding" href="primary.html?subject=coding"><span>Coding<small class="source">Computational thinking · Technology strand</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ul></section>
 
 <section><h2>Junior Cycle</h2><ul>
 <li><a class="course" data-key="jc-maths" data-quick="JC Maths" data-menu="Junior Cycle" data-pdf="/specs/JC_Mathematics_Specification_Optimized.pdf" data-label="Junior Cycle Maths" href="/jcmaths/specification/">Mathematics<span aria-hidden="true" class="arrow">→</span></a></li>
@@ -188,6 +194,11 @@ function activate(key,save){
     const left=button.getBoundingClientRect().left-quick.getBoundingClientRect().left;
     if(left<0||left+button.offsetWidth>quick.clientWidth)quick.scrollLeft+=left-(quick.clientWidth-button.offsetWidth)/2;
   }
+  const connection=document.querySelector('#connect-primary');
+  const primary={'jc-maths':'maths','jc-science':'science','jc-physics':'science',coding:'coding'}[key];
+  connection.hidden=!primary;
+  if(primary)connection.href='?subject=primary-'+primary+(focused?'&from=competencies':'');
+  else connection.removeAttribute('href');
   document.querySelector('#together').hidden=!['jc-l1lp','jc-l2lp'].includes(key);
   const diff=document.querySelector('#differentiation');
   diff.hidden=!(spec && entry.dataset.differentiation);
