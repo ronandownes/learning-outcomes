@@ -10,21 +10,19 @@ main{padding:42px 0 64px}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.08;lett
 @media(max-width:560px){main{padding-top:30px}ul{grid-template-columns:1fr}}
 .source{display:block;color:#202020;font-size:.78rem;font-weight:450;margin-top:2px}.programme-note{font-size:.875rem;margin:10px 0 0}.programme-note a{text-decoration:underline;text-underline-offset:2px}
 [hidden]{display:none!important}.browser main{padding-top:16px}.browser .bar{min-height:44px}.browser .brand img{width:24px;height:24px}
-.switchbar{position:sticky;z-index:3;top:0;background:#fff;border-bottom:1px solid #dddddd;padding:9px 0 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.switchbar{position:sticky;z-index:3;top:0;background:#fff;border-bottom:1px solid #dddddd;padding:9px 0 8px}
 .switchline,.viewline{min-width:0;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.switchline label{font-weight:700;font-size:.95rem}
 .switchline{flex-wrap:nowrap}.switchline select{min-width:0;text-overflow:ellipsis;font:inherit;color:#202020;border:1px solid #999999;border-radius:7px;background:white;padding:5px 8px;max-width:100%;min-height:38px;flex:1}
-.quick{min-width:0;display:flex;gap:5px;flex-wrap:wrap}.quick button{font:600 .81rem system-ui,sans-serif;cursor:pointer;background:#f7f7f7;color:#202020;border:1px solid #dddddd;border-radius:6px;padding:7px 10px;min-height:36px}
-.quick button[aria-pressed=true]{background:#202020;color:#fff;border-color:#202020}.quick button:hover:not([aria-pressed=true]){background:#eeeeee}
+
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #424242;outline-offset:3px}
 .browser h1.compact{font-size:clamp(1.35rem,4vw,2rem);margin-bottom:4px}.viewline{justify-content:space-between;font-size:.84rem;margin-block:7px}.viewline a,.external a{text-decoration:underline;text-underline-offset:2px;color:#424242}.viewline strong{color:#202020}
 .viewer{margin:0;border:1px solid #dddddd;border-radius:10px;overflow:hidden;background:#fff}.viewer iframe{display:block;width:100%;border:0;height:max(280px,calc(100vh - var(--frame-offset,210px) - 12px));height:max(280px,calc(100dvh - var(--frame-offset,210px) - 12px))}
 .catalogue{margin-top:16px}.catalogue>summary{cursor:pointer;color:#424242;font-weight:650;padding:7px 0}.catalogue>div{padding-top:12px}
 .external{padding:18px;border:1px solid #dddddd;border-radius:8px}.external h2{font-size:1rem}.external p{margin:0 0 8px}
-@media(max-width:480px){.shell{width:calc(100% - 24px)}.browser main{padding-top:10px}.quick{gap:4px}.quick button{padding-inline:7px}.switchline label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.switchline select{width:100%;text-overflow:ellipsis}}
-.browser .shell{width:min(1440px,calc(100% - 24px))}.quick{gap:4px}.quick button{min-height:32px;padding:4px 8px}.browser .viewer{border-radius:0;border-left:0;border-right:0}.browser .bar{min-height:40px}
+@media(max-width:480px){.shell{width:calc(100% - 24px)}.browser main{padding-top:10px}.switchline label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.switchline select{width:100%;text-overflow:ellipsis}}
+.browser .shell{width:min(1440px,calc(100% - 24px))}.browser .viewer{border-radius:0;border-left:0;border-right:0}.browser .bar{min-height:40px}
 .sources{display:flex;flex-wrap:wrap;gap:6px 16px}
-.quick button[aria-pressed=true],#active-course,.course[aria-current=page]{text-decoration:underline solid #ffdc15 4px;text-underline-offset:3px;text-decoration-skip-ink:none}
-.quick button{padding-block:5px 8px}
+#active-course,.course[aria-current=page]{text-decoration:underline solid #ffdc15 4px;text-underline-offset:3px;text-decoration-skip-ink:none}
 #active-course{padding-bottom:4px}
 #expand{display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:7px;min-height:36px;padding:5px 11px;background:#202020;color:white;border:0;border-radius:6px;cursor:pointer;font:600 .84rem system-ui,sans-serif}
 #expand:hover{background:#404040}
@@ -40,8 +38,6 @@ body.reading{overflow:hidden}
 .expanded iframe{height:100%}
 #open-spec{font-weight:650}
 @media(max-width:720px),(max-height:540px){
-  .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:4px 2px}
-  .quick button{flex:none}.switchline select{min-width:0}
   .viewline{gap:4px 10px}.sources{gap:3px 12px}
 }
 @media(max-width:540px){.switchline{gap:6px}#expand{min-height:40px;padding-inline:9px}}
@@ -51,7 +47,7 @@ body.reading{overflow:hidden}
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><a href="/" class="home">Home</a></div></header>
 <main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="switchbar" class="switchbar" hidden><div class="switchline"><label for="subject">Subject and level</label><select id="subject"></select><button type="button" id="expand" aria-controls="viewer" hidden>
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
-<span>Full screen</span></button></div><div class="quick" aria-label="Quick subject choices"></div></div><div id="reader"><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div class="sources"><a id="connect-primary" hidden>Our connections ↗</a><a id="together" href="https://ronandownes.github.io/apps/l1lp-l2lp/together/" hidden>Play Together · PLU 1 ↗</a><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div></div><div id="external" class="external" hidden></div><div id="courses">
+<span>Full screen</span></button></div></div><div id="reader"><div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div class="sources"><a id="connect-primary" hidden>Our connections ↗</a><a id="together" href="https://ronandownes.github.io/apps/l1lp-l2lp/together/" hidden>Play Together · PLU 1 ↗</a><a id="differentiation" target="_blank" rel="noopener" hidden>Differentiation · pp. 14–15 ↗</a><a id="open-spec" target="_blank" rel="noopener" hidden>Specification PDF ↗</a><a id="open-original">Open original page ↗</a></div></div><div id="viewer" class="viewer" hidden></div></div><div id="external" class="external" hidden></div><div id="courses">
 <!-- Single course catalogue. data-menu selects shortcuts on the Competencies page.
      The reader itself always offers the full list of subjects. Use data-parent for a section
      shortcut and data-pdf-of to share an existing syllabus across levels. -->
@@ -102,16 +98,16 @@ body.reading{overflow:hidden}
 </div></main><script>
 (()=>{'use strict';
 const base=new URL('./',location.href);
-const select=document.querySelector('#subject'), quick=document.querySelector('.quick'), viewer=document.querySelector('#viewer'), external=document.querySelector('#external');
+const select=document.querySelector('#subject'), viewer=document.querySelector('#viewer'), external=document.querySelector('#external');
 const courses=new Map(), qs=new URLSearchParams(location.search);
 const focused=qs.get('from')==='competencies';
 const hash=location.hash;
 if(hash&&!['#courses','#main'].includes(hash)&&!qs.has('subject')){location.replace('ordinary-level.html'+hash);return;}
 const original=document.querySelector('#courses');
 const records=new Map([...original.querySelectorAll('[data-key]')].map(el=>[el.dataset.key,el]));
-const buttons=new Map(),groups=new Map();
+const groups=new Map();
 for(const [key,entry] of records){
-  const {label,quick:caption,parent,fragment,page,pdfOf}=entry.dataset;
+  const {label,parent,fragment,page,pdfOf}=entry.dataset;
   const owner=parent?records.get(parent):entry;
   const url=new URL(owner.getAttribute('href'),base);
   if(fragment)url.hash=fragment;
@@ -130,15 +126,6 @@ for(const [key,entry] of records){
     if(e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
     e.preventDefault();activate(key,true);window.scrollTo(0,0);requestAnimationFrame(fit);
   });
-  if(caption){
-    const button=document.createElement('button');button.type='button';
-    button.textContent=caption;button.setAttribute('aria-label',label);
-    button.onclick=()=>activate(key,true);buttons.set(key,button);
-  }
-}
-for(const option of select.options){
-  const button=buttons.get(option.value);
-  if(button)quick.append(button);
 }
 const catalogue=document.createElement('details');catalogue.className='catalogue';catalogue.id='courses';
 const summary=document.createElement('summary');summary.textContent='Browse all courses and official sources';catalogue.append(summary);
@@ -184,15 +171,9 @@ function activate(key,save){
   if(active===key)return;
   active=key;const {url,label,spec,entry,documentLabel}=courses.get(key);select.value=key;
   if(focused)try{sessionStorage.setItem('wc.subject',key);}catch{}
-  for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(k===key));
   for(const [k,{entry}] of courses){
     if(k===key)entry.setAttribute('aria-current','page');
     else entry.removeAttribute('aria-current');
-  }
-  const button=buttons.get(key);
-  if(button&&quick.scrollWidth>quick.clientWidth){
-    const left=button.getBoundingClientRect().left-quick.getBoundingClientRect().left;
-    if(left<0||left+button.offsetWidth>quick.clientWidth)quick.scrollLeft+=left-(quick.clientWidth-button.offsetWidth)/2;
   }
   const connection=document.querySelector('#connect-primary');
   const primary={'jc-maths':'maths','jc-science':'science','jc-physics':'science',coding:'coding'}[key];
