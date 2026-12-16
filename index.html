@@ -41,7 +41,7 @@ body.reading{overflow:hidden}
 html:has(body.reading){overscroll-behavior-x:contain}
 #reader.expanded{position:fixed;inset:0;z-index:1000;background:white;display:flex;flex-direction:column}
 .expanded .switchbar{padding:5px 12px}
-.expanded .viewline{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.expanded .viewline,#reader:has(.shortcuts [aria-pressed=true]) #active-course{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
 .expanded .sources{display:none}
 .expanded #expand svg{display:none}
 .expanded .viewer{flex:1;min-height:0}
@@ -51,8 +51,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
   .viewline{gap:4px 10px}.sources{gap:3px 12px}
 }
 .external .programme-note{margin-top:16px}.external small{display:block;padding:5px 12px}
-#md-actions{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-left:auto}
-#md-actions:not([hidden])+.sources{margin-left:0}
+#md-actions{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
 #md-copy{color:#424242;background:none;border:0;padding:0;cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:2px}
 #md-actions :is(a,button){min-height:28px;display:inline-flex;align-items:center;white-space:nowrap}
 #md-actions :is(a,button):hover{color:#00633d}
@@ -82,7 +81,8 @@ html:has(body.reading){overscroll-behavior-x:contain}
   .shortcuts{flex:1 0 calc(100% - 150px)}.shortcuts button{flex:1;padding:0 4px}
   .browse{order:1;flex:1 1 50%}
   #subject,#subject.compact{max-width:none;font-size:1rem}
-  #md-actions{margin-left:0;gap:4px 14px}
+  #md-actions{gap:4px 14px}
+  .sources{margin-left:0}
   .expanded #md-actions{order:2}
   .expanded .switchbar{padding:4px 8px}
   #expand{min-height:40px;justify-content:center}
@@ -197,7 +197,9 @@ for(const [key,entry] of records){
     const group=document.createElement('optgroup');group.label=groupName;
     groups.set(groupName,group);select.append(group);
   }
-  groups.get(groupName).append(new Option(label,key));
+  // Keep the level visible on narrow screens when the selector is the only title.
+  const optionLabel=['lc-ordinary','lc-foundation'].includes(key)?entry.dataset.quick:label;
+  groups.get(groupName).append(new Option(optionLabel,key));
   if(!parent&&url.origin===location.origin)entry.addEventListener('click',e=>{
     if(e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
     e.preventDefault();activate(key,true);window.scrollTo(0,0);requestAnimationFrame(fit);
@@ -287,7 +289,11 @@ expand.addEventListener('click',async()=>{
   // Keep the viewport-filling layout if native fullscreen is unavailable.
   try{await reader.requestFullscreen?.();}catch{}
 });
-document.addEventListener('fullscreenchange',()=>setExpanded(document.fullscreenElement===reader));
+document.addEventListener('fullscreenchange',()=>{
+  const native=document.fullscreenElement===reader;
+  setExpanded(native);
+  if(native)expand.title='Exit full screen (Esc)';
+});
 const shortcuts=[...reader.querySelectorAll('.shortcuts button')];
 const order=[...courses.keys()];
 const previous=document.querySelector('#previous'), next=document.querySelector('#next');
