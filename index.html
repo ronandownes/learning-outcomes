@@ -102,13 +102,13 @@ html:has(body.reading){overscroll-behavior-x:contain}
 <div id="switchbar" class="switchbar" hidden>
 <nav class="switchline" aria-label="Switch course">
   <div class="shortcuts">
-    <button type="button" data-course="lc-higher" aria-controls="viewer"><span class="long-label">Leaving Cert Maths · Higher Level</span><span class="short-label">LC Maths · HL</span></button>
+    <button type="button" data-course="lc-maths" aria-controls="viewer"><span class="long-label">Leaving Cert Maths · OL &amp; HL</span><span class="short-label">LC Maths · OL &amp; HL</span></button>
     <button type="button" data-course="jc-maths" aria-controls="viewer"><span class="long-label">Junior Cycle Maths</span><span class="short-label">JC Maths</span></button>
   </div>
   <div class="browse">
     <button type="button" id="previous" aria-label="Previous course" aria-controls="viewer" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" id="next" aria-label="Next course" aria-controls="viewer" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <select id="subject" aria-label="All courses by subject and level"><option value="" hidden disabled>All courses</option></select>
+    <select id="subject" aria-label="All courses"><option value="" hidden disabled>All courses</option></select>
   </div>
   <button type="button" id="expand" aria-controls="viewer" title="Full screen" hidden>
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="exit-icon" d="M2 6h4V2m4 0v4h4m0 4h-4v4m-4 0v-4H2"/><path class="enter-icon" d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
@@ -126,10 +126,11 @@ html:has(body.reading){overscroll-behavior-x:contain}
      shortcut and data-pdf-of to share an existing syllabus across levels. -->
 
 <section><h2>Mathematics</h2><ul>
-<li><a class="course" data-key="lc-higher" data-markdown="/lchlmaths/LC-Maths-Higher-Outcomes.md" data-quick="LC Maths · Higher" data-menu="Leaving Cert Maths" data-pdf-of="lc-ordinary" data-label="Current Leaving Cert Maths · Higher" href="/lchlmaths/">Leaving Cert Maths · Higher Level<span aria-hidden="true" class="arrow">→</span></a></li>
+<li><a class="course" data-key="lc-maths" data-markdown="/lchlmaths/LC-Maths-Higher-Outcomes.md" data-quick="LC Maths · OL &amp; HL" data-menu="Leaving Cert Maths" data-pdf="/specs/LC_Maths_syllabus_LC-Optimized.pdf" data-document="Syllabus PDF" data-label="Leaving Cert Maths · OL &amp; HL" href="/lchlmaths/">Leaving Cert Maths · OL &amp; HL<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="jc-maths" data-quick="JC Maths" data-menu="Junior Cycle" data-pdf="/specs/JC_Mathematics_Specification_Optimized.pdf" data-label="Junior Cycle Maths" href="/jcmaths/specification/">Junior Cycle Maths<span aria-hidden="true" class="arrow">→</span></a></li>
-<li><a class="course" data-key="lc-ordinary" data-quick="LC Maths · Ordinary" data-menu="Leaving Cert Maths" data-pdf="/specs/LC_Maths_syllabus_LC-Optimized.pdf" data-document="Syllabus PDF" data-label="Current Leaving Cert Maths · Ordinary" href="ordinary-level.html">Leaving Cert Maths · Ordinary Level<span aria-hidden="true" class="arrow">→</span></a></li>
-<li><a class="course" data-key="lc-foundation" data-quick="LC Maths · Foundation" data-menu="Leaving Cert Maths" data-pdf-of="lc-ordinary" data-label="Current Leaving Cert Maths · Foundation" href="/lcflmaths/">Leaving Cert Maths · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li>
+<!-- Preserve bookmarks to the separate editions without listing them as courses. -->
+<li hidden><a data-direct="true" data-key="lc-ordinary" data-quick="LC Maths · Ordinary" data-pdf-of="lc-maths" data-label="Current Leaving Cert Maths · Ordinary" href="ordinary-level.html">Leaving Cert Maths · Ordinary Level<span aria-hidden="true" class="arrow">→</span></a></li>
+<li hidden><a data-direct="true" data-key="lc-foundation" data-quick="LC Maths · Foundation" data-pdf-of="lc-maths" data-label="Current Leaving Cert Maths · Foundation" href="/lcflmaths/">Leaving Cert Maths · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li>
 </ul></section>
 
 <section><h2>Primary · Our connections</h2><ul>
@@ -192,14 +193,18 @@ for(const [key,entry] of records){
   const spec=pdf?new URL(pdf,base):null;
   if(spec&&page)spec.hash='page='+page;
   courses.set(key,{label,url,spec,entry,documentLabel:source.document||'Specification PDF'});
+  if(entry.dataset.direct){
+    const option=new Option(entry.dataset.quick,key);
+    option.hidden=true;
+    select.append(option);
+    continue;
+  }
   const groupName=entry.closest('section').querySelector('h2').textContent;
   if(!groups.has(groupName)){
     const group=document.createElement('optgroup');group.label=groupName;
     groups.set(groupName,group);select.append(group);
   }
-  // Keep the level visible on narrow screens when the selector is the only title.
-  const optionLabel=['lc-ordinary','lc-foundation'].includes(key)?entry.dataset.quick:label;
-  groups.get(groupName).append(new Option(optionLabel,key));
+  groups.get(groupName).append(new Option(label,key));
   if(!parent&&url.origin===location.origin)entry.addEventListener('click',e=>{
     if(e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
     e.preventDefault();activate(key,true);window.scrollTo(0,0);requestAnimationFrame(fit);
@@ -295,11 +300,13 @@ document.addEventListener('fullscreenchange',()=>{
   if(native)expand.title='Exit full screen (Esc)';
 });
 const shortcuts=[...reader.querySelectorAll('.shortcuts button')];
-const order=[...courses.keys()];
+const order=[...records.keys()].filter(key=>!records.get(key).dataset.direct);
 const previous=document.querySelector('#previous'), next=document.querySelector('#next');
 let active;
 function adjacent(step){
-  return order[(order.indexOf(active)+step+order.length)%order.length];
+  const index=order.indexOf(active);
+  if(index<0)return order[step>0?0:order.length-1];
+  return order[(index+step+order.length)%order.length];
 }
 for(const button of shortcuts){
   button.addEventListener('click',()=>activate(button.dataset.course,true));
@@ -369,6 +376,7 @@ function showCourse(key,url,label){
   viewer.append(frame);
 }
 function activate(key,save){
+  if(key==='lc-higher')key='lc-maths'; // Bookmarks predate the combined course.
   if(!courses.has(key))key=order[0];
   if(active===key)return;
   if(save){const u=new URL(location.href);u.searchParams.set('subject',key);u.hash='';if(u.href!==location.href)history.pushState(null,'',u);}
