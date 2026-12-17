@@ -623,6 +623,11 @@ function showCourse(key,url,label){
     // the selected outcome below the sticky course bar on small screens.
     const align=()=>{
       if(frame.hidden||!frame.contentWindow.location.hash)return;
+      // The embedded Foundation heading shrinks after the initial fragment jump.
+      // Reapply the source page’s scroll margin once the new layout has settled.
+      if(key==='lc-foundation'){
+        frame.contentDocument.querySelector('main :target')?.scrollIntoView({block:'start',inline:'nearest'});
+      }
       if(!reader.classList.contains('expanded') && viewer.getBoundingClientRect().top <
           document.getElementById('switchbar').getBoundingClientRect().bottom)window.scrollTo(0,0);
       fit();
