@@ -386,7 +386,10 @@ function courseMarkdown(raw,key){
   const result=[
     '# Leaving Certificate Mathematics · '+label,
     '['+label+' learning outcomes]('+new URL(link,base).href+')',
-    ...(higher?['Your course includes [all Ordinary Level outcomes]('+new URL('?subject=lc-ordinary',base).href+') plus the additions below.']:[]),
+    ...(higher?[
+      '**Study the [Ordinary Level book]('+new URL('/maths-book-pretext/part-ol.html',base).href+') just as thoroughly as the [Higher Level book]('+new URL('/maths-book-pretext/part-hl.html',base).href+').**',
+      'Your course includes [all Ordinary Level outcomes]('+new URL('?subject=lc-ordinary',base).href+') plus the additions below.'
+    ]:[]),
     ...title.split('\n').filter(line=>line.startsWith('The Well Connected index')||line.startsWith('©'))
   ];
   for(const block of blocks){
