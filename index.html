@@ -507,8 +507,8 @@ function matchingTopic(key){
     section=item;
   }
   if(!section)return '';
-  if(section.matches('.topic')&&key!=='lc-maths'&&
-    !section.querySelector(key==='lc-higher'?'[data-level="hl"]':'[data-level="shared"]')){
+  const levels=section.dataset.levels;
+  if(levels&&key!=='lc-maths'&&!levels.split(' ').includes(key==='lc-higher'?'hl':'shared')){
     section=section.closest('.strand');
   }
   return '#'+section.id;
