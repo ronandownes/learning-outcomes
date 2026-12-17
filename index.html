@@ -312,7 +312,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
 </ul></section>
 
 <section><h2>Leaving Certificate Applied</h2><ul>
-<li><a class="course" data-key="lca-maths" data-quick="LCA Maths" data-menu="Senior Cycle" data-pdf="/specs/LCA-Mathematical-Applications-(EN)_Optimized.pdf" data-label="LCA Mathematical Applications" href="/lcamaths/">Mathematical Applications<span aria-hidden="true" class="arrow">→</span></a></li>
+<li><a class="course" data-key="lca-maths" data-quick="LCA Maths" data-menu="Senior Cycle" data-pdf="/specs/LCA-Mathematical-Applications-(EN)_Optimized.pdf" data-label="LCA Mathematical Applications" href="lca-maths.html">Mathematical Applications<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="lca-programme" data-quick="Leaving Certificate Applied" data-label="Leaving Certificate Applied" href="https://www.curriculumonline.ie/senior-cycle/lca/"><span>Leaving Certificate Applied<small class="source">Official curriculum source</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="course" data-key="lca-english" data-quick="LCA English and Communication" data-label="LCA English and Communication" href="https://www.curriculumonline.ie/senior-cycle/lca/english-and-communication/"><span>LCA English and Communication<small class="source">Official curriculum source</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="course" data-key="lca-social" data-quick="LCA Social Education" data-label="LCA Social Education" href="https://www.curriculumonline.ie/senior-cycle/lca/social-education/"><span>LCA Social Education<small class="source">Official curriculum source</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
@@ -549,9 +549,9 @@ function readerKey(event){
 document.addEventListener('keydown',readerKey);
 
 function wireDocument(doc,key){
-  // The reader already shows the Foundation course and page title. Keep its
+  // The reader already shows these course titles. Keep each
   // standalone heading available for assistive technology and print.
-  if(key==='lc-foundation'){
+  if(key==='lc-foundation'||key==='lca-maths'){
     const style=doc.createElement('style');
     style.media='screen';
     style.textContent=`
@@ -630,9 +630,9 @@ function showCourse(key,url,label){
     // the selected outcome below the sticky course bar on small screens.
     const align=()=>{
       if(frame.hidden||!frame.contentWindow.location.hash)return;
-      // The embedded Foundation heading shrinks after the initial fragment jump.
+      // The embedded heading shrinks after the initial fragment jump.
       // Reapply the source page’s scroll margin once the new layout has settled.
-      if(key==='lc-foundation'){
+      if(key==='lc-foundation'||key==='lca-maths'){
         frame.contentDocument.querySelector('main :target')?.scrollIntoView({block:'start',inline:'nearest'});
       }
       if(!reader.classList.contains('expanded') && viewer.getBoundingClientRect().top <
@@ -640,6 +640,16 @@ function showCourse(key,url,label){
       fit();
     };
     const alignAfterJump=()=>requestAnimationFrame(()=>requestAnimationFrame(align));
+    if(key==='lca-maths'){
+      // Keep shared links on the selected module, including on Back and Forward.
+      frame.contentWindow.addEventListener('hashchange',()=>{
+        if(frame.hidden||active!==key)return;
+        const page=new URL(location.href);
+        page.hash=frame.contentWindow.location.hash;
+        history.replaceState(history.state,'',page);
+        document.querySelector('#open-original').href=frame.contentWindow.location.href;
+      });
+    }
     frame.contentWindow.addEventListener('hashchange',alignAfterJump);
     alignAfterJump();
   });
@@ -655,7 +665,7 @@ function activate(key,save,fragment=''){
     const legacy={'#page=1':'','#page=2':'#section-1-1','#section-4-4':'#section-3-1-outcome-4'};
     if(Object.hasOwn(legacy,fragment))fragment=legacy[fragment];
   }
-  if(fragment && !['#courses','#main'].includes(fragment) && ['jc-maths','lc-maths','lc-foundation','lc-ordinary','lc-higher'].includes(key))url.hash=fragment;
+  if(fragment && !['#courses','#main'].includes(fragment) && ['jc-maths','lc-maths','lc-foundation','lc-ordinary','lc-higher','lca-maths'].includes(key))url.hash=fragment;
   if(save){
     const u=new URL(location.href);
     u.searchParams.set('subject',key);
