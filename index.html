@@ -63,7 +63,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
 .expanded #md-actions{flex:none;gap:12px;margin:0;font-size:.84rem}
 #md-actions a{color:#424242;text-decoration:underline;text-underline-offset:2px}
 #md-actions svg{display:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:1120px){
+@media(max-width:1320px){
   .expanded #md-actions{gap:0}
   .expanded #md-actions :is(a,button){justify-content:center;width:36px;height:38px}
   .expanded #md-actions span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -72,11 +72,11 @@ html:has(body.reading){overscroll-behavior-x:contain}
   .expanded #md-copy.copied svg{display:none}
   .expanded #md-copy.copied::after{content:"✓";font-size:1.25rem}
 }
-@media(max-width:980px){
+@media(max-width:1180px){
   .long-label{display:none}.short-label{display:inline}
-  .switchline{gap:8px}.shortcuts button{font-size:.92rem;padding:0 9px}
+  .switchline{gap:8px}.shortcuts button{font-size:.92rem;padding:0 8px}
 }
-@media(max-width:720px){
+@media(max-width:880px){
   .switchline{flex-wrap:wrap;gap:4px}
   .shortcuts{flex:1 0 calc(100% - 150px)}.shortcuts button{flex:1;padding:0 4px}
   .browse{order:1;flex:1 1 50%}
@@ -84,28 +84,66 @@ html:has(body.reading){overscroll-behavior-x:contain}
   #md-actions{gap:4px 14px}
   .sources{margin-left:0}
   .expanded #md-actions{order:2}
+  .expanded .browse{flex-basis:calc(100% - 88px)}
   .expanded .switchbar{padding:4px 8px}
   #expand{min-height:40px;justify-content:center}
   #expand svg{display:none}
 }
-@media(max-width:440px){
+@media(max-width:480px){
   #expand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #expand svg,.expanded #expand svg{display:block}
   .expanded #expand .enter-icon,#expand .exit-icon{display:none}
   .expanded #expand .exit-icon{display:block}
-  .shortcuts button{font-size:.89rem}
   #subject{padding-inline:4px}
 }
+
+.book-link{font-weight:600}
+#strand-picker{width:auto;padding-inline:10px;font-size:.92rem;white-space:nowrap;color:#00633d;text-decoration:underline;text-underline-offset:3px}
+#strand-index{width:min(43rem,calc(100% - 1.5rem));max-width:none;max-height:90dvh;padding:1.25rem 1.5rem;border:1px solid #ccc;border-radius:10px;color:inherit}
+#strand-index::backdrop{background:#121c1855}
+#strand-index form{display:flex;align-items:center;justify-content:space-between}
+#strand-index h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+#strand-index button{height:40px;width:40px;border:0;background:white;cursor:pointer;font:1.6rem/1 system-ui}
+.cycles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin:.75rem 0 1rem}
+.cycles h3{margin:0 0 .4rem;font-size:1rem}
+.cycles a{display:grid;grid-template-columns:1.7rem 1fr;align-content:center;min-height:44px;padding:.45rem 0;border-top:1px solid #e1e6e3;color:#00633d;line-height:1.35}
+.cycles a:hover{text-decoration:underline}
+.cycles span{color:#46564c;font-variant-numeric:tabular-nums}
+#strand-index p{margin:0;color:#46564c;font-size:.875rem}
+@media(max-width:615px){
+  #strand-index{padding:.75rem 1rem}
+  .cycles{grid-template-columns:1fr;gap:1rem}
+  .cycles a{min-height:40px}
+  #strand-picker{padding-inline:4px;font-size:.85rem}
+  .expanded #md-actions :is(a,button),.browse button{width:32px}
+  #subject{margin-left:0}
+}
+@media(max-width:480px){
+  .bar{font-size:.86rem;gap:5px}.brand{gap:6px}
+  .shortcuts button{font-size:.82rem}
+  .expanded .browse{flex-basis:100%}
+  .expanded #md-actions{flex-basis:100%;justify-content:center;gap:1.5rem}
+  .expanded #md-actions :is(a,button){width:auto}
+  .expanded #md-actions span{position:static;clip-path:none;width:auto;height:auto}
+  .expanded #md-actions svg,.expanded #md-copy.copied::after{display:none}
+}
+@media(max-width:380px){
+  .bar .brand{font-size:.75rem;gap:4px}
+  .bar a.home{font-size:.75rem}
+  .shortcuts button{font-size:.78rem}
+  .bar{flex-wrap:wrap}
+}
 </style></head><body>
-<header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><div style="display:flex;gap:14px;align-items:center"><a href="?subject=cbs-portlaoise" class="home">CBS Portlaoise</a><a href="/" class="home">Home</a></div></div></header>
+<header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><div style="display:flex;gap:14px;align-items:center"><a href="/maths-book-pretext/" class="home book-link">First Steps in Maths</a><a href="/" class="home">Home</a></div></div></header>
 <main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="reader">
 <div id="switchbar" class="switchbar" hidden>
 <nav class="switchline" aria-label="Switch course">
   <div class="shortcuts">
-    <button type="button" data-course="lc-maths" aria-controls="viewer"><span class="long-label">Leaving Cert Maths · OL &amp; HL</span><span class="short-label">LC Maths · OL &amp; HL</span></button>
-    <button type="button" data-course="jc-maths" aria-controls="viewer"><span class="long-label">Junior Cycle Maths</span><span class="short-label">JC Maths</span></button>
+    <button type="button" data-course="jc-maths" aria-label="Junior Cycle Maths, strands 1–5" aria-controls="viewer"><span class="long-label">Junior Cycle Maths · Strands 1–5</span><span class="short-label">JC Maths · 1–5</span></button>
+    <button type="button" data-course="lc-maths" aria-label="Leaving Certificate Maths, Ordinary and Higher Level, strands 6–10" aria-controls="viewer"><span class="long-label">Leaving Cert Maths · Strands 6–10</span><span class="short-label">LC Maths · 6–10</span></button>
   </div>
   <div class="browse">
+    <button id="strand-picker" type="button" aria-haspopup="dialog" aria-controls="strand-index">Strand index</button>
     <button type="button" id="previous" aria-label="Previous course" aria-controls="viewer" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" id="next" aria-label="Next course" aria-controls="viewer" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <select id="subject" aria-label="All courses"><option value="" hidden disabled>All courses</option></select>
@@ -114,6 +152,26 @@ html:has(body.reading){overscroll-behavior-x:contain}
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="exit-icon" d="M2 6h4V2m4 0v4h4m0 4h-4v4m-4 0v-4H2"/><path class="enter-icon" d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
 <span>Full screen</span></button>
 </nav></div>
+<dialog id="strand-index" aria-labelledby="strand-heading">
+  <form method="dialog"><h2 id="strand-heading">Maths strands</h2><button aria-label="Close strand index" autofocus>×</button></form>
+  <div class="cycles">
+    <nav aria-label="Junior Cycle strands"><h3>Junior Cycle</h3>
+      <a href="?subject=jc-maths#unifying-strand"><span>1</span>Unifying strand</a>
+      <a href="?subject=jc-maths#number-strand"><span>2</span>Number</a>
+      <a href="?subject=jc-maths#geometry-and-trigonometry-strand"><span>3</span>Geometry and Trigonometry</a>
+      <a href="?subject=jc-maths#algebra-and-functions-strand"><span>4</span>Algebra and Functions</a>
+      <a href="?subject=jc-maths#statistics-and-probability-strand"><span>5</span>Statistics and Probability</a>
+    </nav>
+    <nav aria-label="Leaving Certificate strands"><h3>Leaving Certificate</h3>
+      <a href="?subject=lc-maths#statistics-and-probability"><span>6</span>Statistics and Probability</a>
+      <a href="?subject=lc-maths#geometry-and-trigonometry"><span>7</span>Geometry and Trigonometry</a>
+      <a href="?subject=lc-maths#number"><span>8</span>Number</a>
+      <a href="?subject=lc-maths#algebra"><span>9</span>Algebra</a>
+      <a href="?subject=lc-maths#functions"><span>10</span>Functions</a>
+    </nav>
+  </div>
+  <p>Strands 6–10 in this index correspond to strands 1–5 in the Leaving Certificate syllabus.</p>
+</dialog>
 <div id="viewline" class="viewline" hidden><strong id="active-course" aria-live="polite"></strong><div id="md-actions" hidden>
 <button type="button" id="md-copy" aria-live="polite" title="Copy all outcomes with LaTeX equations"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><span>Copy Markdown</span></button>
 <a id="md-download" download title="Download Markdown"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Download Markdown</span></a>
@@ -126,14 +184,13 @@ html:has(body.reading){overscroll-behavior-x:contain}
      shortcut and data-pdf-of to share an existing syllabus across levels. -->
 
 <section><h2>Mathematics</h2><ul>
-<li><a class="course" data-key="lc-maths" data-markdown="/lchlmaths/LC-Maths-Higher-Outcomes.md" data-quick="LC Maths · OL &amp; HL" data-menu="Leaving Cert Maths" data-pdf="/specs/LC_Maths_syllabus_LC-Optimized.pdf" data-document="Syllabus PDF" data-label="Leaving Cert Maths · OL &amp; HL" href="/lchlmaths/?v=16b8699">Leaving Cert Maths · OL &amp; HL<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="jc-maths" data-quick="JC Maths" data-menu="Junior Cycle" data-pdf="/specs/JC_Mathematics_Specification_Optimized.pdf" data-label="Junior Cycle Maths" href="/jcmaths/specification/?v=2aba60b">Junior Cycle Maths<span aria-hidden="true" class="arrow">→</span></a></li>
-<!-- Preserve bookmarks to the separate editions without listing them as courses. -->
+<li><a class="course" data-key="lc-maths" data-markdown="/lchlmaths/LC-Maths-Higher-Outcomes.md" data-filename="LC-Maths-OL-HL-Outcomes.md" data-quick="LC Maths · OL &amp; HL" data-menu="Leaving Cert Maths" data-pdf="/specs/LC_Maths_syllabus_LC-Optimized.pdf" data-document="Syllabus PDF" data-label="Leaving Cert Maths · OL &amp; HL" href="/lchlmaths/?v=strands-6-10">Leaving Cert Maths · OL &amp; HL<span aria-hidden="true" class="arrow">→</span></a></li>
+<!-- Preserve bookmarks to the former Ordinary Level edition. -->
 <li hidden><a data-direct="true" data-key="lc-ordinary" data-quick="LC Maths · Ordinary" data-pdf-of="lc-maths" data-label="Current Leaving Cert Maths · Ordinary" href="ordinary-level.html">Leaving Cert Maths · Ordinary Level<span aria-hidden="true" class="arrow">→</span></a></li>
-<li hidden><a data-direct="true" data-key="lc-foundation" data-quick="LC Maths · Foundation" data-pdf-of="lc-maths" data-label="Current Leaving Cert Maths · Foundation" href="/lcflmaths/">Leaving Cert Maths · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li>
+<li><a class="course" data-key="lc-foundation" data-quick="LC Maths · Foundation" data-pdf-of="lc-maths" data-label="Leaving Cert Maths · Foundation Level" href="/lcflmaths/?v=strands-6-10">Leaving Cert Maths · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li>
 </ul></section>
 
-<section><h2>School curriculum</h2><ul><li><a class="course" data-key="cbs-portlaoise" data-quick="CBS Portlaoise" data-label="CBS Portlaoise · Curriculum map" href="cbs-portlaoise.html">CBS Portlaoise · Curriculum map<span class="arrow" aria-hidden="true">→</span></a></li></ul></section>
 <section><h2>Primary · Our connections</h2><ul>
 <li><a class="course" data-key="primary-maths" data-quick="Primary Maths" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=77" data-document="NCCA STEM outcomes" data-label="Primary Maths" href="primary.html?subject=maths"><span>Maths<small class="source">Five strands · Junior infants to sixth class</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="course" data-key="primary-science" data-quick="Primary Science" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=22" data-document="NCCA STEM outcomes" data-label="Primary Science" href="primary.html?subject=science"><span>Science<small class="source">Science, Technology and Engineering · Six strands</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
@@ -215,6 +272,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
 <li><a class="course" data-key="lca-leisure" data-quick="LCA Leisure and Recreation" data-label="LCA Leisure and Recreation" href="https://www.curriculumonline.ie/senior-cycle/lca/leisure-and-recreation/"><span>LCA Leisure and Recreation<small class="source">Official curriculum source</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
 <li><a class="course" data-key="lca-vocational" data-quick="LCA Vocational Preparation and Guidance" data-label="LCA Vocational Preparation and Guidance" href="https://www.curriculumonline.ie/senior-cycle/lca/vocational-preparation-and-guidance/"><span>LCA Vocational Preparation and Guidance<small class="source">Official curriculum source</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
 </ul></section>
+<section><h2>Subject guide</h2><ul><li><a class="course" data-key="subject-guide" data-quick="Subject guide" data-label="Junior and Senior Cycle subject guide" href="subject-guide.html">Browse subjects and programmes<span class="arrow" aria-hidden="true">→</span></a></li></ul></section>
 </div></main><script>
 (()=>{'use strict';
 const base=new URL('./',location.href);
@@ -294,7 +352,7 @@ function setMarkdown(path){
   mdText.value='';
   if(!mdSource){mdDownload.removeAttribute('href');return;}
   mdDownload.href=mdSource;
-  mdDownload.download=mdSource.split('/').pop();
+  mdDownload.download=courses.get(active).entry.dataset.filename||mdSource.split('/').pop();
   loadMarkdown(mdSource);
 }
 mdCopy.addEventListener('click',async()=>{
@@ -343,6 +401,15 @@ document.addEventListener('fullscreenchange',()=>{
   if(native)expand.title='Exit full screen (Esc)';
 });
 const shortcuts=[...reader.querySelectorAll('.shortcuts button')];
+const strandIndex=document.querySelector('#strand-index');
+document.querySelector('#strand-picker').addEventListener('click',()=>strandIndex.showModal());
+strandIndex.addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(!link||event.button||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+  event.preventDefault();
+  strandIndex.close();
+  activate(new URL(link.href).searchParams.get('subject'),true,link.hash);
+});
 const order=[...records.keys()].filter(key=>!records.get(key).dataset.direct);
 const previous=document.querySelector('#previous'), next=document.querySelector('#next');
 let active;
@@ -362,6 +429,7 @@ function canSwitch(event){
     event.target.closest && !event.target.closest('input,textarea,select,[contenteditable],[role="slider"],[role="listbox"],[role="tablist"],dialog');
 }
 function readerKey(event){
+  if(strandIndex.open)return;
   if(event.key==='Escape'&&!document.fullscreenElement&&!event.defaultPrevented&&!mdDialog.open)return setExpanded(false);
   if(!canSwitch(event))return;
   if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.repeat)return;
@@ -376,6 +444,11 @@ function wireDocument(doc){
   // The reader owns fullscreen. Standalone pages keep their own fullscreen control.
   const innerView=doc.querySelector('button#view[aria-pressed]');
   if(innerView)innerView.hidden=true;
+  const juniorBook=doc.querySelector('.identity a.book[href="../"]');
+  if(juniorBook && doc.querySelector('#unifying-strand')){
+    juniorBook.textContent='Junior Cycle book';
+    juniorBook.target='_top';
+  }
   doc.addEventListener('keydown',readerKey);
   let start;
   doc.addEventListener('touchstart',event=>{
@@ -408,7 +481,18 @@ function showCourse(key,url,label){
     else if(shortcuts.some(button=>button.dataset.course===frame.dataset.course))frame.hidden=true;
     else frame.remove();
   }
-  if(viewer.querySelector('iframe:not([hidden])'))return;
+  const current=viewer.querySelector('iframe:not([hidden])');
+  if(current){
+    if(url.hash){
+      const target=current.contentDocument?.getElementById(url.hash.slice(1));
+      if(target){
+        current.contentWindow.location.replace(url.href);
+        target.scrollIntoView();
+        target.focus({preventScroll:true});
+      }else current.src=url.href;
+    }
+    return;
+  }
   const frame=document.createElement('iframe');
   frame.title=label;
   frame.dataset.course=key;
@@ -418,12 +502,20 @@ function showCourse(key,url,label){
   frame.src=url.href;
   viewer.append(frame);
 }
-function activate(key,save){
+function activate(key,save,fragment=''){
   if(key==='lc-higher')key='lc-maths'; // Bookmarks predate the combined course.
   if(!courses.has(key))key=order[0];
-  if(active===key)return;
-  if(save){const u=new URL(location.href);u.searchParams.set('subject',key);u.hash='';if(u.href!==location.href)history.pushState(null,'',u);}
-  active=key;const {url,label,spec,entry,documentLabel}=courses.get(key);
+  if(active===key&&!fragment)return;
+  const {url:source,label,spec,entry,documentLabel}=courses.get(key);
+  const url=new URL(source);
+  if(fragment && !['#courses','#main'].includes(fragment) && ['jc-maths','lc-maths','lc-foundation','lc-ordinary'].includes(key))url.hash=fragment;
+  if(save){
+    const u=new URL(location.href);
+    u.searchParams.set('subject',key);
+    u.hash=fragment;
+    if(u.href!==location.href)history.pushState(null,'',u);
+  }
+  active=key;
   const pinned=shortcuts.some(button=>button.dataset.course===key);
   select.value=pinned?'':key;
   select.classList.toggle('compact',pinned);
@@ -472,13 +564,13 @@ select.addEventListener('change',()=>{
   activate(select.value,true);
   if(select.classList.contains('compact'))select.value='';
 });
-window.addEventListener('popstate',()=>activate(new URLSearchParams(location.search).get('subject'),false));
+window.addEventListener('popstate',()=>activate(new URLSearchParams(location.search).get('subject'),false,location.hash));
 window.addEventListener('resize',fit);
 if('ResizeObserver'in window){
   const resizer=new ResizeObserver(fit);
   for(const id of ['#switchbar','#viewline'])resizer.observe(document.querySelector(id));
 }
-activate(qs.get('subject'),false);
+activate(qs.get('subject'),false,qs.has('subject')?hash:'');
 if(hash==='#courses'){catalogue.open=true;catalogue.scrollIntoView();}
 })();
 </script></body></html>
