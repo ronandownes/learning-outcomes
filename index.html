@@ -15,9 +15,9 @@ main{padding:42px 0 64px}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.08;lett
 .viewline{flex-wrap:wrap}
 .switchline button{background:white;color:inherit;font:inherit;border:0;cursor:pointer}
 .shortcuts{flex:none;gap:4px}
-.shortcuts button{position:relative;padding:0 12px;min-height:40px;font-weight:650;white-space:nowrap;border-radius:6px}
+.shortcuts button{padding:0 12px;min-height:40px;font-weight:500;white-space:nowrap;border-radius:6px}
 .shortcuts button:hover,.browse button:hover{background:#f4f4f4}
-.shortcuts [aria-pressed=true]::after{content:"";position:absolute;inset:auto 10px 0;height:4px;background:#424242;border-radius:1px}
+
 .short-label,.exit-icon{display:none}
 .browse{gap:4px;flex:1}
 .browse button{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:6px}
@@ -32,8 +32,14 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px soli
 @media(max-width:480px){.shell{width:calc(100% - 24px)}.browser main{padding-top:10px}}
 .browser .shell{width:min(1440px,calc(100% - 24px))}.browser .viewer{border-radius:0;border-left:0;border-right:0}.browser .bar{min-height:40px}
 .sources{display:flex;flex-wrap:wrap;gap:6px 16px}
-#active-course,.course[aria-current=page]{text-decoration:underline solid #424242 4px;text-underline-offset:3px;text-decoration-skip-ink:none}
-#active-course{padding-bottom:4px}
+.shortcuts button[aria-pressed=true],.course[aria-current=page],#subject:not(.compact){
+  background:#e7f2eb;color:#174e34;font-weight:650;box-shadow:inset 0 0 0 1px #b4cdbd
+}
+#subject:not(.compact){border-color:transparent}
+#subject optgroup,#subject option{color:#202020;background:#fff}
+@media(forced-colors:active){
+  .shortcuts button[aria-pressed=true],.course[aria-current=page],#subject:not(.compact){border:1px solid Highlight}
+}
 #expand{display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:7px;min-height:36px;padding:5px 11px;background:#202020;color:white;border:0;border-radius:6px;cursor:pointer;font:600 .84rem system-ui,sans-serif}
 #expand:hover{background:#404040}
 .sources{margin-left:auto}
@@ -41,7 +47,7 @@ body.reading{overflow:hidden}
 html:has(body.reading){overscroll-behavior-x:contain}
 #reader.expanded{position:fixed;inset:0;z-index:1000;background:white;display:flex;flex-direction:column}
 .expanded .switchbar{padding:5px 12px}
-.expanded .viewline,#reader:has(.shortcuts [aria-pressed=true]) #active-course{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+.expanded .viewline,#active-course.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
 .expanded .sources{display:none}
 .expanded #expand svg{display:none}
 .expanded .viewer{flex:1;min-height:0}
@@ -153,7 +159,6 @@ html:has(body.reading){overscroll-behavior-x:contain}
   .long-label{display:none}.short-label{display:inline}
   .shortcuts{min-width:0;gap:0;flex:1 1 0}
   .shortcuts button{padding:0 3px;flex:auto;font-size:clamp(.76rem,2.7vw,.92rem)}
-  .shortcuts button[aria-pressed=true]::after{inset:auto 3px 0;height:3px}
   #expand{padding-inline:7px}
   #expand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #expand svg,.expanded #expand svg{display:block}
@@ -166,7 +171,8 @@ html:has(body.reading){overscroll-behavior-x:contain}
 @media(max-width:355px){
   .shortcuts{flex-basis:100%}
   .browse,.expanded .browse{flex:1 1 0;order:0}
-  #strand-picker{font-size:.77rem}
+  #strand-picker{font-size:.77rem}.index-label{display:none}
+  #subject{font-size:.875rem}
 }
 </style></head><body>
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><div style="display:flex;gap:14px;align-items:center"><a href="/maths-book-pretext/" class="home book-link">First Steps in Maths</a><a href="/" class="home">Home</a></div></div></header>
@@ -180,7 +186,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
     <button type="button" data-course="lc-maths" aria-label="Leaving Cert Maths, both levels" aria-controls="viewer"><span class="long-label">Both levels</span><span class="short-label">OL + HL</span></button>
   </div>
   <div class="browse">
-    <button id="strand-picker" type="button" aria-haspopup="dialog" aria-controls="strand-index">Strand index</button>
+    <button id="strand-picker" type="button" aria-haspopup="dialog" aria-controls="strand-index"><span>Strand<span class="index-label"> index</span></span></button>
     <button type="button" id="previous" aria-label="Previous course" aria-controls="viewer" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" id="next" aria-label="Next course" aria-controls="viewer" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <select id="subject" aria-label="All courses"><option value="" hidden disabled>All courses</option></select>
@@ -225,7 +231,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
 <li><a class="course" data-key="lc-ordinary" data-pdf-of="lc-maths" data-filename="LC-Maths-Ordinary-Outcomes.md" data-label="Leaving Cert Maths · Ordinary Level" href="/lchlmaths/?level=ordinary">Leaving Cert Maths · Ordinary Level<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="lc-higher" data-pdf-of="lc-maths" data-filename="LC-Maths-Higher-Additions.md" data-label="Leaving Cert Maths · Higher Level additions" href="/lchlmaths/?level=higher">Leaving Cert Maths · Higher Level additions<span aria-hidden="true" class="arrow">→</span></a></li>
 <li><a class="course" data-key="lc-maths" data-markdown="/lchlmaths/LC-Maths-Higher-Outcomes.md" data-filename="LC-Maths-OL-HL-Outcomes.md" data-pdf="/specs/LC_Maths_syllabus_LC-Optimized.pdf" data-document="Syllabus PDF" data-label="Leaving Cert Maths · Both levels" href="/lchlmaths/?level=both">Leaving Cert Maths · Both levels<span aria-hidden="true" class="arrow">→</span></a></li>
-<li><a class="course" data-key="lc-foundation" data-quick="LC Maths · Foundation" data-pdf-of="lc-maths" data-label="Leaving Cert Maths · Foundation Level" href="/lcflmaths/?v=strands-6-10">Leaving Cert Maths · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li>
+<li><a class="course" data-key="lc-foundation" data-option="LC Foundation" data-quick="LC Maths · Foundation" data-pdf-of="lc-maths" data-label="Leaving Cert Maths · Foundation Level" href="/lcflmaths/?v=strands-6-10">Leaving Cert Maths · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li>
 </ul></section>
 
 <section><h2>Primary · Our connections</h2><ul>
@@ -342,7 +348,7 @@ for(const [key,entry] of records){
     const group=document.createElement('optgroup');group.label=groupName;
     groups.set(groupName,group);select.append(group);
   }
-  groups.get(groupName).append(new Option(label,key));
+  groups.get(groupName).append(new Option(entry.dataset.option||label,key));
   if(!parent&&url.origin===location.origin)entry.addEventListener('click',e=>{
     if(e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
     e.preventDefault();activate(key,true);window.scrollTo(0,0);requestAnimationFrame(fit);
@@ -535,7 +541,19 @@ function readerKey(event){
 }
 document.addEventListener('keydown',readerKey);
 
-function wireDocument(doc){
+function wireDocument(doc,key){
+  // The reader already shows the Foundation course and page title. Keep its
+  // standalone heading available for assistive technology and print.
+  if(key==='lc-foundation'){
+    const style=doc.createElement('style');
+    style.media='screen';
+    style.textContent=`
+      .masthead {padding:0;border:0}
+      .masthead .identity {display:none}
+      .masthead h1 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+    `;
+    doc.head.append(style);
+  }
   // The reader owns fullscreen. Standalone pages keep their own fullscreen control.
   const innerView=doc.querySelector('button#view[aria-pressed]');
   if(innerView)innerView.hidden=true;
@@ -600,7 +618,7 @@ function showCourse(key,url,label){
   frame.dataset.course=key;
   frame.addEventListener('load',()=>{
     if(!frame.contentDocument)return;
-    wireDocument(frame.contentDocument);
+    wireDocument(frame.contentDocument,key);
     // Opening an in-frame fragment can also scroll the host page. Keep
     // the selected outcome below the sticky course bar on small screens.
     const align=()=>{
@@ -634,12 +652,12 @@ function activate(key,save,fragment=''){
   }
   active=key;
   // A strand jump stays within the chosen book. Enter the ordinary book from Junior Cycle.
-  const level=lcViews.includes(key)?key:'lc-ordinary';
+  const level=(lcViews.includes(key)||key==='lc-foundation')?key:'lc-ordinary';
   for(const link of strandIndex.querySelectorAll('a[href*="subject=lc-"]')){
     link.href='?subject='+level+link.hash;
   }
   strandIndex.querySelector('nav[aria-label="Leaving Certificate strands"] h3').textContent=
-    {'lc-ordinary':'LC Ordinary Level','lc-higher':'LC Higher Level','lc-maths':'LC Both levels'}[level];
+    {'lc-foundation':'LC Foundation Level','lc-ordinary':'LC Ordinary Level','lc-higher':'LC Higher Level','lc-maths':'LC Both levels'}[level];
   const pinned=shortcuts.some(button=>button.dataset.course===key);
   select.value=pinned?'':key;
   select.classList.toggle('compact',pinned);
@@ -666,7 +684,9 @@ function activate(key,save,fragment=''){
   specLink.textContent=documentLabel+' ↗';
   if(spec)specLink.href=spec.href;else specLink.removeAttribute('href');
   document.title=label+' | Well Connected';
-  document.querySelector('#active-course').textContent=label;
+  const status=document.querySelector('#active-course');
+  status.classList.toggle('visually-hidden',pinned||key==='lc-foundation');
+  status.textContent=label;
   const standalone=document.querySelector('#open-original');
   standalone.href=url.href;
   standalone.textContent=entry.dataset.draft?'Draft and notes ↗':focused?'Learning outcomes ↗':'Open original page ↗';
