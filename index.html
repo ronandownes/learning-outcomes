@@ -104,12 +104,16 @@ html:has(body.reading){overscroll-behavior-x:contain}
 }
 
 .book-link{font-weight:600}
-#strand-picker{width:auto;padding-inline:10px;font-size:.92rem;white-space:nowrap;color:#00633d;text-decoration:underline;text-underline-offset:3px}
+#strand-picker,#geometry-appendix{display:inline-flex;align-items:center;width:auto;padding-inline:7px;min-height:40px;font-size:.92rem;white-space:nowrap;color:#00633d;text-decoration:underline;text-underline-offset:3px}
+#geometry-appendix{flex:none;border-radius:6px}
+#geometry-appendix:hover{background:#f4f4f4}
 #strand-index{width:min(43rem,calc(100% - 1.5rem));max-width:none;max-height:90dvh;padding:1.25rem 1.5rem;border:1px solid #ccc;border-radius:10px;color:inherit}
 #strand-index::backdrop{background:#121c1855}
 #strand-index form{display:flex;align-items:center;justify-content:space-between}
 #strand-index h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
 #strand-index button{height:40px;width:40px;border:0;background:white;cursor:pointer;font:1.6rem/1 system-ui}
+.maths-references{display:flex;flex-wrap:wrap;gap:0 1.25rem;font-size:.92rem}
+.maths-references a{display:inline-flex;align-items:center;min-height:40px;color:#00633d;text-decoration:underline;text-underline-offset:3px}
 .cycles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin:.75rem 0 1rem}
 .cycles h3{margin:0 0 .4rem;font-size:1rem}
 .cycles a{display:grid;grid-template-columns:1.7rem 1fr;align-content:center;min-height:44px;padding:.45rem 0;border-top:1px solid #e1e6e3;color:#00633d;line-height:1.35}
@@ -120,7 +124,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
   #strand-index{padding:.75rem 1rem}
   .cycles{grid-template-columns:1fr;gap:1rem}
   .cycles a{min-height:40px}
-  #strand-picker{padding-inline:4px;font-size:.85rem}
+  #strand-picker,#geometry-appendix{padding-inline:4px;font-size:.85rem}
   .expanded #md-actions :is(a,button),.browse button{width:32px}
   #subject{margin-left:0}
 }
@@ -158,20 +162,26 @@ html:has(body.reading){overscroll-behavior-x:contain}
 @media(max-width:660px){
   .long-label{display:none}.short-label{display:inline}
   .shortcuts{min-width:0;gap:0;flex:1 1 0}
+  .expanded .shortcuts{flex-basis:calc(100% - 44px)}
   .shortcuts button{padding:0 3px;flex:auto;font-size:clamp(.76rem,2.7vw,.92rem)}
   #expand{padding-inline:7px}
   #expand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #expand svg,.expanded #expand svg{display:block}
   #expand .exit-icon,.expanded #expand .enter-icon{display:none}
+  .expanded #expand .exit-icon{display:block}
 }
 @media(max-width:470px){
   .shortcuts button{font-size:clamp(.7rem,3.2vw,.86rem);padding:0 2px}
   .expanded .browse{flex-basis:100%}
 }
+@media(max-width:390px){
+  .index-label{display:none}
+}
 @media(max-width:355px){
-  .shortcuts{flex-basis:100%}
+  .shortcuts,.expanded .shortcuts{flex-basis:100%}
   .browse,.expanded .browse{flex:1 1 0;order:0}
-  #strand-picker{font-size:.77rem}.index-label{display:none}
+  #strand-picker,#geometry-appendix{font-size:.77rem;padding-inline:1px}
+  .browse button{width:26px}
   #subject{font-size:.875rem}
 }
 @media(max-width:319px){
@@ -181,6 +191,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
 </style></head><body>
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><div style="display:flex;gap:14px;align-items:center"><a href="/maths-book-pretext/" class="home book-link">First Steps in Maths</a><a href="/" class="home">Home</a></div></div></header>
 <main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="reader">
+<noscript><nav class="maths-references" aria-label="Maths references"><a href="/maths-book-pretext/geometry-appendix-b.html">Appendix B · Geometry</a></nav></noscript>
 <div id="switchbar" class="switchbar" hidden>
 <nav class="switchline" aria-label="Switch course">
   <div class="shortcuts" role="group" aria-label="Maths learning outcomes">
@@ -190,7 +201,8 @@ html:has(body.reading){overscroll-behavior-x:contain}
     <button type="button" data-course="lc-maths" aria-label="Leaving Cert Maths, both levels" aria-controls="viewer"><span class="long-label">Both levels</span><span class="short-label">OL + HL</span></button>
   </div>
   <div class="browse">
-    <button id="strand-picker" type="button" aria-haspopup="dialog" aria-controls="strand-index"><span>Strand<span class="index-label"> index</span></span></button>
+    <button id="strand-picker" type="button" aria-label="Strand index" aria-haspopup="dialog" aria-controls="strand-index"><span>Strand<span class="index-label"> index</span></span></button>
+    <a id="geometry-appendix" href="/maths-book-pretext/geometry-appendix-b.html" title="Appendix B · Geometry for post-primary school mathematics">Appendix B</a>
     <button type="button" id="previous" aria-label="Previous course" aria-controls="viewer" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" id="next" aria-label="Next course" aria-controls="viewer" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <select id="subject" aria-label="All courses"><option value="" hidden disabled>All courses</option></select>
@@ -201,6 +213,11 @@ html:has(body.reading){overscroll-behavior-x:contain}
 </nav></div>
 <dialog id="strand-index" aria-labelledby="strand-heading">
   <form method="dialog"><h2 id="strand-heading">Maths strands</h2><button aria-label="Close strand index" autofocus>×</button></form>
+  <nav class="maths-references" aria-label="Maths references">
+    <a href="/maths-book-pretext/geometry-appendix-b.html">Appendix B · Geometry</a>
+    <a href="/maths-book-pretext/geometry-app-b-introduction.html#geometry-app-b-introduction-3">Three levels of rigour</a>
+    <a href="/maths-book-pretext/book-bibliography.html">Book references</a>
+  </nav>
   <div class="cycles">
     <nav aria-label="Junior Cycle strands"><h3>Junior Cycle</h3>
       <a href="?subject=jc-maths#unifying-strand"><span>1</span>Unifying strand</a>
@@ -493,7 +510,7 @@ const lcViews=['lc-ordinary','lc-higher','lc-maths'];
 const strandIndex=document.querySelector('#strand-index');
 document.querySelector('#strand-picker').addEventListener('click',()=>strandIndex.showModal());
 strandIndex.addEventListener('click',event=>{
-  const link=event.target.closest('a');
+  const link=event.target.closest('.cycles a');
   if(!link||event.button||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
   event.preventDefault();
   strandIndex.close();
