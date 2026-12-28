@@ -188,17 +188,32 @@ html:has(body.reading){overscroll-behavior-x:contain}
   .browser .shell{width:calc(100% - 12px)}
   .switchline,.browse{column-gap:2px}
 }
+
+/* Pinned curriculum links remain visible above the reader, including fullscreen. */
+.switchline{flex-wrap:wrap;gap:6px 12px}
+.shortcuts,.expanded .shortcuts{flex:1 1 100%;min-width:0;flex-wrap:wrap;justify-content:flex-start;gap:3px}
+.shortcuts button{flex:0 0 auto;min-height:36px;padding:0 10px}
+.browse,.expanded .browse{order:0;flex:1 1 240px;min-width:0}
+@media(max-width:660px){
+  .shortcuts,.expanded .shortcuts{gap:2px}
+  .shortcuts button{font-size:.84rem;padding:0 7px;min-height:34px}
+  .browse,.expanded .browse{flex:1 1 100%;gap:3px}
+  #subject,#subject.compact{max-width:none}
+}
 </style></head><body>
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><div style="display:flex;gap:14px;align-items:center"><a href="/maths-book-pretext/" class="home book-link">First Steps in Maths</a><a href="/" class="home">Home</a></div></div></header>
 <main id="main" class="shell"><h1 id="page-title">Learning Outcomes</h1><p id="intro">Choose a course to read its learning outcomes.</p><div id="reader">
 <noscript><nav class="maths-references" aria-label="Maths references"><a href="/maths-book-pretext/geometry-appendix-b.html">Appendix B · Geometry</a></nav></noscript>
 <div id="switchbar" class="switchbar" hidden>
 <nav class="switchline" aria-label="Switch course">
-  <div class="shortcuts" role="group" aria-label="Maths learning outcomes">
+  <div class="shortcuts" role="group" aria-label="Pinned learning outcomes">
+    <button type="button" data-course="primary-maths" aria-label="Primary school Mathematics learning outcomes" aria-controls="viewer"><span class="long-label">Primary Maths</span><span class="short-label">Primary Maths</span></button>
     <button type="button" data-course="jc-maths" aria-label="Junior Cycle Maths, strands 1–5" aria-controls="viewer"><span class="long-label">Junior Cycle</span><span class="short-label">JC Maths</span></button>
     <button type="button" data-course="lc-ordinary" aria-label="Leaving Cert Maths, Ordinary Level" aria-controls="viewer"><span class="long-label">LC Ordinary Level</span><span class="short-label">LC Ordinary</span></button>
     <button type="button" data-course="lc-higher" aria-label="Leaving Cert Maths, Higher Level additions" aria-controls="viewer"><span class="long-label">LC Higher Level</span><span class="short-label">LC Higher</span></button>
     <button type="button" data-course="lc-maths" aria-label="Leaving Cert Maths, both levels" aria-controls="viewer"><span class="long-label">Both levels</span><span class="short-label">OL + HL</span></button>
+    <button type="button" data-course="physics" aria-label="Leaving Certificate Physics learning outcomes" aria-controls="viewer"><span class="long-label">LC Physics</span><span class="short-label">Physics</span></button>
+    <button type="button" data-course="applied-maths" aria-label="Leaving Certificate Applied Mathematics learning outcomes" aria-controls="viewer"><span class="long-label">LC Applied Maths</span><span class="short-label">Applied Maths</span></button>
   </div>
   <div class="browse">
     <button id="strand-picker" type="button" aria-label="Strand index" aria-haspopup="dialog" aria-controls="strand-index"><span>Strand<span class="index-label"> index</span></span></button>
