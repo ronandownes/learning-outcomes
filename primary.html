@@ -70,7 +70,6 @@ li+li {margin-top:.28rem}
   .group {grid-template-columns:1fr; gap:.22rem}
   .stage {text-align:left; padding-left:1.27rem}
   .stage span {display:inline}
-  .stage b::after {content:" · "; font-weight:400}
 }
 @media screen and (max-width:48rem) {
   .layout {display:block; width:calc(100% - 1.8rem); padding-top:0}
@@ -106,6 +105,71 @@ li+li {margin-top:.28rem}
   .stage,.stage span {font-size:8pt}
   .stage,li::marker,.lead,.topic:target h3 {color:black}
 }
+.group>.stage {grid-area:1/2; line-height:1.55}
+.group>ul {grid-area:1/1}
+.group+.group {padding-top:.6rem; border-top:1px dotted var(--rule)}
+.context-nav {display:none}
+.branch.context:first-of-type, .branch:not(.context)+.context {margin-top:.7rem; border-top:1px solid var(--rule); padding-top:.7rem}
+.context>a {font-size:.94rem}
+.context .units a {padding-block:.34rem}
+.copy h2 {max-width:29ch; font-size:clamp(1.6rem,2.7vw,2rem)}
+.copy header:has(h2:only-child) {display:block}
+.copy header:has(.pdf:only-child) {justify-content:flex-end}
+.copy p,.copy ul,.copy ol {max-width:70ch; margin-top:.8rem}
+.copy h3 {margin-top:1.3rem}
+.copy h3+p,.copy h3+ul {margin-top:.45rem}
+.copy h3 a,.copy td a,.copy th a {color:inherit; text-decoration-color:#9eb4a7}
+.copy figure {margin:1.5rem 0; padding-block:.8rem; border-block:1px solid var(--rule)}
+.copy figure>ul:first-child {margin:0}
+.copy figcaption,.copy caption {font:600 .94rem/1.45 var(--sans); color:var(--green); text-align:left}
+.copy figcaption:first-child,.copy caption {margin-bottom:1rem}
+.copy figcaption:last-child {margin-top:1rem}
+.copy table {border-collapse:collapse; text-align:left; font-size:1.04rem; width:100%}
+.copy th,.copy td {font-weight:400; vertical-align:top; border-block:1px solid var(--rule); padding:.55rem}
+.copy th {font-weight:600; color:var(--green); background:#f0f7f2}
+.copy .wide {margin-block:1rem; overflow-x:auto}
+.copy .wide table {min-width:37rem}
+.copy dl {margin:1rem 0 0}
+.copy dt {font-weight:600; margin-top:.85rem; color:#154e35}
+.copy dd {margin:.3rem 0 0; max-width:67ch}
+.copy .panels {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.3rem 2rem; margin-block:1rem}
+.copy .panels>div {padding-top:.65rem; border-top:2px solid var(--tone,var(--green)); break-inside:avoid}
+.copy .panels h3:first-child {margin-top:0; color:var(--tone,var(--green)); font-size:1.28rem}
+.copy .panels li::marker {color:var(--tone,var(--green))}
+.copy .opportunities>div:nth-child(1) {--tone:#8a5900}
+.copy .opportunities>div:nth-child(2) {--tone:#536e15}
+.copy .opportunities>div:nth-child(3) {--tone:#0f6694}
+.copy .opportunities>div:nth-child(4) {--tone:#00623b}
+.copy .disposition {font-weight:600; color:var(--tone); margin:.6rem 0 0 1.27rem}
+.copy .element {border-top:1px solid var(--rule); margin-top:1.15rem; display:grid; grid-template-columns: minmax(10rem,27%) 1fr; gap:1.45rem; align-items:baseline}
+.copy .element h3 {font-size:1.25rem; color:#154e35}
+.copy .element h3,.copy .element p {margin-top:1rem}
+.copy .elements {display:flex; gap:.55rem 1.45rem; flex-wrap:wrap; padding-block:.7rem; font:600 1rem/1.4 var(--sans)}
+.copy .joins {display:grid; grid-template-columns:minmax(12rem,32%) 1fr; align-items:baseline; gap:.3rem 1.3rem}
+.copy .joins dt {font:500 .9rem/1.5 var(--sans)}
+.copy .joins dd {font-size:1.09rem; margin-top:.6rem}
+#references a {font-size:.94em; overflow-wrap:anywhere}
+@media screen and (max-width:60rem) {
+  .group>.stage,.group>ul {grid-area:auto}
+  .copy .element,.copy .joins {display:block}
+  .copy .joins dd {margin-top:.2rem}
+}
+@media screen and (max-width:48rem) {
+  .strands:has(.context-nav) .context {display:none}
+  .context-nav {display:block; align-self:center; font:inherit; font-weight:550; color:var(--green); background:white; border:1px solid var(--rule); max-width:8.6rem; border-radius:.25rem; padding:.45rem .25rem}
+  .context-nav.current {background:var(--tint)}
+  .copy header {gap:.4rem}
+}
+@media print {
+ .copy {font-size:10pt}
+ .copy .wide table {min-width:0}
+ .copy .panels {grid-template-columns:1fr 1fr; gap:4mm}
+ .copy .panels h3:first-child,.copy .element h3 {font-size:12pt}
+ .copy .joins dd,.copy table {font-size:10pt}
+ .copy a {text-decoration:none; color:inherit}
+ .copy h2,.copy h3,.copy dt,.copy figcaption {break-after:avoid}
+ .copy .element,.copy dd,.copy li {break-inside:avoid}
+}
 </style>
 <script>
 if (self !== top) document.documentElement.classList.add('embedded');
@@ -113,7 +177,7 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
   document.documentElement.classList.add('other');
 }
 </script>
-<script defer src="assets/primary-reader.js?v=77ecd518"></script>
+<script defer src="assets/primary-reader.js?v=eb186802e1"></script>
 </head>
 <body>
 <div class="layout">
@@ -124,7 +188,7 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
     <a data-maths-course="primary-science" href="?subject=science">Primary Science</a>
     <a data-maths-course="primary-coding" href="?subject=coding">Primary Coding</a>
   </nav>
-  <nav class="strands maths" aria-label="Mathematics strands and topics">
+  <nav class="strands maths" aria-label="Mathematics strands, topics and curriculum">
     <div class="branch">
       <a href="#number">Number</a>
       <div class="units">
@@ -165,6 +229,62 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
         <a href="#transformation">Transformation</a>
       </div>
     </div>
+    <div class="branch context">
+      <a href="#introduction">Curriculum</a>
+      <div class="units">
+        <a href="#introduction">Introduction</a>
+        <a href="#principles">Principles</a>
+        <a href="#key-competencies">Key competencies</a>
+        <a href="#competency-attributes">Examples of attributes</a>
+        <a href="#curriculum-overview">Curriculum overview</a>
+        <a href="#rationale">Rationale</a>
+        <a href="#every-child-is-mathematical">Every child is mathematical</a>
+        <a href="#aims">Aims</a>
+      </div>
+    </div>
+    <div class="branch context">
+      <a href="#strands-and-elements">Strands and elements</a>
+      <div class="units">
+        <a href="#figure-6">Figure 6 · Strands</a>
+        <a href="#elements">The four elements</a>
+        <a href="#connections-across-strands">Figure 7 · Connections</a>
+        <a href="#number-connections">Number, algebra and shape</a>
+        <a href="#learning-outcomes">Learning Outcomes</a>
+      </div>
+    </div>
+    <div class="branch context">
+      <a href="#curriculum-in-practice">Learning and teaching</a>
+      <div class="units">
+        <a href="#curriculum-in-practice">Curriculum in practice</a>
+        <a href="#learning-primary-mathematics">Figure 8 · Learning opportunities</a>
+        <a href="#teaching-primary-mathematics">Teaching primary mathematics</a>
+        <a href="#interconnectivity">Interconnectivity</a>
+        <a href="#fostering-productive-disposition">Productive disposition</a>
+        <a href="#encouraging-playfulness">Playfulness</a>
+        <a href="#emphasising-mathematical-modeling">Mathematical modeling</a>
+        <a href="#using-cognitively-challenging-tasks">Cognitively challenging tasks</a>
+        <a href="#promoting-maths-talk">Maths talk</a>
+      </div>
+    </div>
+    <div class="branch context">
+      <a href="#assessment">Assessment</a>
+      <div class="units">
+        <a href="#assessment">Assessing primary mathematics</a>
+        <a href="#assessment-continuum">Assessment continuum</a>
+        <a href="#contingency-moments">Contingency moments</a>
+        <a href="#assessment-methods">Assessment methods</a>
+      </div>
+    </div>
+    <div class="branch context">
+      <a href="#toolkit">Toolkit and glossary</a>
+      <div class="units">
+        <a href="#toolkit">Primary Mathematics Toolkit</a>
+        <a href="#progression-continua">Progression continua</a>
+        <a href="#glossary">Glossary A–L</a>
+        <a href="#glossary-m-t">Glossary M–T</a>
+        <a href="#references">References</a>
+      </div>
+    </div>
   </nav>
   <nav class="strands" id="other-strands" aria-label="Specification strands" hidden></nav>
 </aside>
@@ -179,111 +299,111 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
   <section class="topic" id="uses-of-number" tabindex="-1" aria-labelledby="uses-of-number-heading">
     <h3 id="uses-of-number-heading"><a href="#uses-of-number">Uses of number</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>develop an awareness that numbers have a variety of uses.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
   </section>
   <section class="topic" id="numeration-and-counting" tabindex="-1" aria-labelledby="numeration-and-counting-heading">
     <h3 id="numeration-and-counting-heading"><a href="#numeration-and-counting">Numeration and counting</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>develop an awareness that the purpose of counting is to quantify.</li>
         <li>use a range of counting strategies for a range of purposes.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>demonstrate proficiency in using and applying different counting strategies.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
   </section>
   <section class="topic" id="place-value-and-base-ten" tabindex="-1" aria-labelledby="place-value-and-base-ten-heading">
     <h3 id="place-value-and-base-ten-heading"><a href="#place-value-and-base-ten">Place value and base ten</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>develop a sense of ten as the foundation for place value and counting.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>understand that digits have different values depending on their place or position in a number.</li>
         <li>use estimation to quickly determine number values and number calculations.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>explore equivalent numerical expressions of numbers using the base ten system.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>investigate how decimals and percentages (and fractions) can be compared, ordered and expressed in related terms.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
   <section class="topic" id="sets-and-operations" tabindex="-1" aria-labelledby="sets-and-operations-heading">
     <h3 id="sets-and-operations-heading"><a href="#sets-and-operations">Sets and operations</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>recognise and understand what happens when quantities (sets) are partitioned and combined.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>select, make use of and represent a range of addition and subtraction strategies.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>understand and apply flexibly the four operations; and the relationships between operations.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>build upon, select and make use of a range of operation strategies.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
   <section class="topic" id="fractions" tabindex="-1" aria-labelledby="fractions-heading">
     <h3 id="fractions-heading"><a href="#fractions">Fractions</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>develop an awareness of part-whole relationships using a variety of models (area, length and set).</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>recognise and name fractions according to their part-whole relationships.</li>
         <li>explore the concept of equivalence in terms of simple fractions.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>compare and express in equivalent terms; and order fractions.</li>
         <li>calculate the fraction of quantities and express in multiple ways.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>explore (model, compare and convert) the relationships between fractions, decimals and percentages.</li>
         <li>investigate proportionality and ratios of quantities (sets).</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
 </section>
@@ -295,51 +415,51 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
   <section class="topic" id="patterns-rules-and-relationships" tabindex="-1" aria-labelledby="patterns-rules-and-relationships-heading">
     <h3 id="patterns-rules-and-relationships-heading"><a href="#patterns-rules-and-relationships">Patterns, rules and relationships</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>explore, extend and create patterns and sequences.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>identify and express relationships in patterns, including growing or shrinking shape patterns and number sequences.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>identify rules that describe the structure of a pattern and use these rules to make predictions.</li>
         <li>represent the relationships between quantities.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>identify, explain and apply generalisations, including properties of operations, mathematical models and patterns.</li>
         <li>represent mathematical structures in multiple ways, including verbal expressions, diagrams and symbolic representations.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
   <section class="topic" id="expressions-and-equations" tabindex="-1" aria-labelledby="expressions-and-equations-heading">
     <h3 id="expressions-and-equations-heading"><a href="#expressions-and-equations">Expressions and equations</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>interpret the meaning of symbols or pictures in number sentences.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>represent and express problems with known and unknown values in different ways to include the use of appropriate letter-symbols or words.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>articulate, represent and solve mathematical situations through the use of expressions and equations that include letter-symbols.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
 </section>
@@ -351,45 +471,45 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
   <section class="topic" id="data" tabindex="-1" aria-labelledby="data-heading">
     <h3 id="data-heading"><a href="#data">Data</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>explore, interpret and explain data in a variety of ways for a range of purposes.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>pose questions of interest, record and use data as evidence to answer those questions and communicate the findings.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>pose questions of interest and collect, display and critically analyse data in a range of ways for a range of purposes and communicate the findings.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>pose questions, collect, compare, summarise and represent data selectively to answer those questions.</li>
         <li>critically analyse and evaluate findings; and communicate inferences, conclusions and implications from the findings.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
   <section class="topic" id="chance" tabindex="-1" aria-labelledby="chance-heading">
     <h3 id="chance-heading"><a href="#chance">Chance</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>describe and test predictability and (un)certainty in events.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>use probability to make informed decisions and predictions.</li>
         <li>represent and express probability in different forms.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
 </section>
@@ -401,86 +521,86 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
   <section class="topic" id="measuring" tabindex="-1" aria-labelledby="measuring-heading">
     <h3 id="measuring-heading"><a href="#measuring">Measuring</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>demonstrate an awareness that attributes such as length, weight, capacity and area can be measured and compared.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>compare, approximate and measure length, weight, capacity and area using appropriate instruments and record using appropriate units of measurement.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>compare, estimate and measure length, weight, capacity, area and volume using appropriate instruments and record and communicate appropriately.</li>
         <li>identify the relationship between equivalent units of measurement, and rename measures using equivalent units.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>determine and calculate units of measurement in fractional and/or decimal form to solve practical problems.</li>
         <li>find, interpret and deduce measures experimentally with increasing precision.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
   <section class="topic" id="time" tabindex="-1" aria-labelledby="time-heading">
     <h3 id="time-heading"><a href="#time">Time</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>develop a sense of time and its uses.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>understand how time is measured, expressed and represented.</li>
         <li>explore equivalent expressions of time.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>compare, approximate and measure time using appropriate units of measurement.</li>
         <li>identify the relationship between different units and representations of time.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>solve and pose practical tasks and problems involving the interpretation and calculation of time.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
   <section class="topic" id="money" tabindex="-1" aria-labelledby="money-heading">
     <h3 id="money-heading"><a href="#money">Money</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>develop an awareness of money and its uses.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>recognise the value of money and use euro and cent in a range of meaningful contexts.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>transfer knowledge of the base ten system in number to monetary contexts and use for purposes of calculation.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>solve and pose practical tasks to investigate and make informed judgements about transactions and financial plans.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
 </section>
@@ -492,91 +612,529 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
   <section class="topic" id="spatial-awareness-and-location" tabindex="-1" aria-labelledby="spatial-awareness-and-location-heading">
     <h3 id="spatial-awareness-and-location-heading"><a href="#spatial-awareness-and-location">Spatial awareness and location</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>develop a sense of spatial awareness in relation to their bodies and the immediate environment.</li>
         <li>describe the spatial features of objects and their relative position in space.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>use spatial knowledge for the purposes of orientation and navigation.</li>
         <li>visualise and model location using symbolic co-ordinates.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>describe, interpret and record directional instructions and location.</li>
         <li>compare and classify angles, recognising them as a property of a shape and as a description of a turn.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>describe location on the full co-ordinate plane.</li>
         <li>interpret scale maps and create simple scale drawings.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
   <section class="topic" id="shape" tabindex="-1" aria-labelledby="shape-heading">
     <h3 id="shape-heading"><a href="#shape">Shape</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>explore and recognise properties of 3-D and 2-D shapes.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>examine, categorise and model 3-D and 2-D shapes.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>investigate and analyse the properties of 3-D and 2-D shapes and identify classes of shapes based on these properties.</li>
         <li>represent shapes with drawings and models, and calculate dimensions of shapes.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>construct 3-D and 2-D models or structures given defined measurements and/or specific conditions.</li>
         <li>investigate and construct angles in the context of shape; and solve angle-related problems.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
   <section class="topic" id="transformation" tabindex="-1" aria-labelledby="transformation-heading">
     <h3 id="transformation-heading"><a href="#transformation">Transformation</a></h3>
     <div class="group">
+      <small class="stage"><b>Stage 1:</b> <span>Junior and senior infants</span></small>
       <ul>
         <li>explore the effects of shape movements.</li>
       </ul>
-      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 2:</b> <span>First and second classes</span></small>
       <ul>
         <li>understand that shapes and line segments can be reflected, rotated and translated.</li>
       </ul>
-      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 3:</b> <span>Third and fourth classes</span></small>
       <ul>
         <li>model and explain the effects of transformations on shapes and line segments.</li>
       </ul>
-      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
     </div>
     <div class="group">
+      <small class="stage"><b>Stage 4:</b> <span>Fifth and sixth classes</span></small>
       <ul>
         <li>perform and devise a range of steps involving transformations.</li>
         <li>analyse and show how shapes are enlarged on scaled diagrams.</li>
       </ul>
-      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
     </div>
   </section>
+</section>
+<section class="copy" id="introduction" tabindex="-1" data-page="61" aria-labelledby="introduction-heading">
+  <header><h2 id="introduction-heading">1. Introduction</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=61" target="_blank" rel="noopener" aria-label="Introduction · Original PDF page 61">Original PDF · p. 61 ↗</a>
+  </header>
+  <p>The primary curriculum supports high-quality learning, teaching and assessment for all children attending primary and special schools. The curriculum recognises primary education as a time of ‘being’ and ‘becoming’ – highlighting the importance of interesting, relevant and appropriately challenging experiences. It is important that children enjoy and benefit from these experiences in the present, whilst simultaneously equipping them for learning in the years ahead. The primary curriculum is premised on a vision of children as unique, competent and caring individuals. It aims to provide a strong foundation for every child to thrive and flourish. It supports children in realising their full potential as individuals and as members of communities and society during childhood and into the future. This takes place through high-quality learning, teaching and assessment that is inclusive and responsive.</p><p>The primary curriculum acknowledges that from birth, children begin their educational journey through interactions and experiences with the world around them. In primary and special schools, children engage in playful and engaging learning experiences that build upon the knowledge, skills and dispositions they have acquired at home and in preschool settings through <em>Aistear: the Early Childhood Curriculum Framework</em>. As children progress through primary and special school their learning connects with, and is further progressed through, the learning experiences provided in Junior Cycle. Each child’s learning journey is different, and so the curriculum provides flexibility and choice to teachers and school leaders as they support children in their holistic development.</p><h3>Principles of learning, teaching and assessment</h3><p>The following principles, as outlined in the <em>Primary Curriculum Framework</em>, convey what lies at the heart of primary education, including children’s learning of Mathematics.</p>
+</section>
+<section class="copy" id="principles" tabindex="-1" data-page="62" aria-label="Principles">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=62" target="_blank" rel="noopener" aria-label="Principles · Original PDF page 62">Original PDF · p. 62 ↗</a>
+  </header>
+  <figure><h3>PRINCIPLES OF LEARNING, TEACHING, AND ASSESSMENT</h3><div class="panels"><div><h3>PARTNERSHIPS</h3><p>Partnerships and collaboration between schools, families, and communities enrich and extend children’s learning by acknowledging and supporting their lives in and out of school.</p></div><div><h3>LEARNING ENVIRONMENTS</h3><p>Children’s learning is shaped and nurtured by the physical environment, indoors and outdoors. These diverse environments encourage children’s independence, and stimulate and support their learning across the curriculum.</p></div><div><h3>INCLUSIVE EDUCATION &amp; DIVERSITY</h3><p>Inclusive education provides for equity of opportunity and participation in children’s learning. Inclusive education celebrates diversity and responds to the uniqueness of every child.</p></div><div><h3>PEDAGOGY</h3><p>Teachers use appropriate and evidence-based pedagogical approaches and strategies to foster children’s engagement, ownership, and challenge. Such pedagogical approaches and strategies connect with children’s life experience, circumstances, strengths, and interests.</p></div><div><h3>ENGAGEMENT &amp; PARTICIPATION</h3><p>Children are active and demonstrate agency as the capacity to act independently and to make choices about and in their learning. Curriculum experiences provide them with opportunities for decision-making, creativity, and collaboration.</p></div><div><h3>RELATIONSHIPS</h3><p>Caring relationships within the school community support and impact positively on children’s engagement, motivation, and learning.</p></div><div><h3>TRANSITIONS &amp; CONTINUITY</h3><p>Children’s prior learning, self-worth, and identity are built upon as they move from home to preschool and on to junior infants, and as they progress through primary school. This provides important foundations for learning as they move to post-primary school.</p></div><div><h3>ASSESSMENT &amp; PROGRESSION</h3><p>Meaningful assessment is collaborative and integral to high-quality learning and teaching. Involving children, teachers, parents, and others, it provides information which enhances teaching and informs and supports progression in children’s learning across the curriculum.</p></div></div><figcaption>Figure 1: Principles of learning, teaching, and assessment</figcaption></figure>
+</section>
+<section class="copy" id="key-competencies" tabindex="-1" data-page="63" aria-label="Key competencies">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=63" target="_blank" rel="noopener" aria-label="Key competencies · Original PDF page 63">Original PDF · p. 63 ↗</a>
+  </header>
+  <h3>Children’s mathematical learning experiences</h3><p>In the primary curriculum, Mathematics is situated within the <em>Science, Technology, Engineering and Mathematics (STEM) Education</em> curriculum area. Mathematics provides an important foundation upon which to develop and refine children’s learning in <em>STEM Education</em>. Rich learning experiences in <em>STEM Education</em> help children to understand relationships, connections and patterns, and to engage fully with the world around them.</p><p>The primary curriculum has seven key competencies which overlap and combine to support the curriculum’s vision. As outlined in the <em>Primary Curriculum Framework</em>, the competencies build on the capabilities children acquire through their early childhood education experiences with <em>Aistear: the Early Childhood Curriculum Framework</em>; and are further strengthened in post-primary school in Junior Cycle. As children work towards the Learning Outcomes in the Mathematics curriculum and engage in rich mathematical learning experiences, they simultaneously build and develop the key competencies.</p><figure><h3>KEY COMPETENCIES</h3><ul><li>Being well</li><li>Being a digital learner</li><li>Being mathematical</li><li>Being a communicator and using language</li><li>Being creative</li><li>Being an active learner</li><li>Being an active citizen</li></ul><figcaption>Figure 2: Key competencies</figcaption></figure>
+</section>
+<section class="copy" id="competency-attributes" tabindex="-1" data-page="64" aria-label="Examples of attributes">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=64" target="_blank" rel="noopener" aria-label="Examples of attributes · Original PDF page 64">Original PDF · p. 64 ↗</a>
+  </header>
+  <table><caption>Table 1: Examples of attributes of each key competency developed through learning in Mathematics</caption><thead><tr><th scope="col">Key Competency</th><th scope="col">Examples of attributes developed through learning in Mathematics</th></tr></thead><tbody><tr><th scope="row">Being an active citizen</th><td><ul><li>Applying mathematical knowledge and skills to solve real world problems</li><li>Using Mathematics to generate and manage information that informs and promotes a critical understanding of the world and society</li></ul></td></tr><tr><th scope="row">Being creative</th><td><ul><li>Exploring Mathematics with curiosity, open-mindedness and imagination</li><li>Investigating, using and sharing diverse mathematical ideas and solution paths</li></ul></td></tr><tr><th scope="row">Being a digital learner</th><td><ul><li>Using a range of digital technologies to expand how to engage with, express and represent complex mathematical ideas</li><li>Reducing complexity and allowing for the development of higher-order thinking</li></ul></td></tr><tr><th scope="row">Being mathematical</th><td><ul><li>Framing real world information and situations in mathematical terms</li><li>Engaging in mathematical activities that involve enjoyment, effort, risk-taking, critical thinking and reflection</li></ul></td></tr><tr><th scope="row">Being a communicator and using language</th><td><ul><li>Expressing thinking using mathematical language, signs and symbols</li><li>Sharing and comparing ways of representing mathematical thinking and ideas</li></ul></td></tr><tr><th scope="row">Being well</th><td><ul><li>Developing and contributing unique perspectives and ideas about mathematical situations</li><li>Applying Mathematics in meaningful contexts and experiencing learning success</li></ul></td></tr><tr><th scope="row">Being an active learner</th><td><ul><li>Persevering with complex mathematical problems and tasks</li><li>Reflecting on and evaluating approaches and solutions to mathematical tasks</li></ul></td></tr></tbody></table>
+</section>
+<section class="copy" id="curriculum-overview" tabindex="-1" data-page="65" aria-label="Curriculum overview">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=65" target="_blank" rel="noopener" aria-label="Curriculum overview · Original PDF page 65">Original PDF · p. 65 ↗</a>
+  </header>
+  <h3>Overview of the Mathematics curriculum</h3><p>The opening sections of the <em>Primary Mathematics Curriculum</em> present the Rationale, Aims, Strands and Elements, and Learning Outcomes. Chapter 6 provides guidance on the curriculum in practice, while the final chapters provide an overview of the Primary Mathematics Toolkit and a glossary of terms.</p><p>The <em>Primary Mathematics Curriculum</em> is supported by the Primary Mathematics Toolkit. It contains a range of supports for enacting the curriculum, such as mathematical concepts, progression continua, support materials and examples of children’s learning.</p><figure><div class="panels"><div><h3>Contents of the <em>Primary Mathematics Curriculum</em></h3><ul><li>Rationale, Aims, Strands &amp; Elements</li><li>Learning Outcomes</li><li>The <em>Primary Mathematics Curriculum</em> in practice</li></ul></div><div><h3>Contents of the Primary Mathematics Toolkit</h3><ul><li>Mathematical concepts</li><li>Progression continua</li><li>Support materials</li><li>Examples of children’s learning</li></ul></div></div><figcaption>Figure 3: Overview of <em>Primary Mathematics Curriculum</em> and Toolkit</figcaption></figure>
+</section>
+<section class="copy" id="rationale" tabindex="-1" data-page="68" aria-labelledby="rationale-heading">
+  <header><h2 id="rationale-heading">2. Rationale</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=68" target="_blank" rel="noopener" aria-label="Rationale · Original PDF page 68">Original PDF · p. 68 ↗</a>
+  </header>
+  <h3>Learning Mathematics</h3><p>Mathematics is the study of the relationships, connections and patterns that surround us, and is thus intrinsic to our concept of the world. Mathematics greatly enhances our capacity to understand and engage fully with the world around us. A child’s mathematical learning journey begins from birth. Children initially learn Mathematics through their interactions and experiences in their home environment. They later build on this learning through early childhood, primary, special and post-primary education.</p><figure><ul><li>EARLY CHILDHOOD</li><li>PRIMARY</li><li>POST-PRIMARY</li></ul><figcaption>Figure 4: Building on children’s learning in Mathematics</figcaption></figure>
+</section>
+<section class="copy" id="every-child-is-mathematical" tabindex="-1" data-page="69" aria-label="Every child is mathematical">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=69" target="_blank" rel="noopener" aria-label="Every child is mathematical · Original PDF page 69">Original PDF · p. 69 ↗</a>
+  </header>
+  <h3>Every child is mathematical</h3><p>Every child has an innate, intuitive and instinctive sense of Mathematics. Every child is capable of engaging with mathematical concepts and ideas from birth, and deepening and developing their learning over time.</p><p>Primary mathematics education evokes children’s innate ability to think and communicate mathematically, to solve problems and to make sense of the world using Mathematics. Children are encouraged and supported to have a positive disposition to Mathematics and to develop their mathematical understanding, language, communication skills, perseverance and resilience, interactions and expressions.</p><h3>Mathematics is both a human and social phenomenon</h3><p>Mathematics learning is dependent on social and cultural experiences as well as on children’s educational experiences in school.</p><p>Primary mathematics education provides children with playful and engaging learning experiences that promote mathematical thinking, such as modeling, thinking aloud and maths talk. It also provides opportunities for children to collaborate, communicate mathematical thinking and express their understanding in multiple ways and in various contexts.</p><h3>Mathematics is a tool that helps us to make sense of our world</h3><p>Mathematics is used to think about, see and organise our everyday lives and the world. Primary mathematics education equips children with mathematical, statistical and financial literacy skills and tools. It helps them to better function in, critically engage with and navigate the world around them. It also enables children to develop the language of Mathematics so that they can communicate and solve problems using Mathematics.</p><h3>Mathematics is beautiful and worthy of pursuit in its own right</h3><p>It is important that children have the opportunity to engage with Mathematics as a discipline in its own right and to explore its many intriguing aspects. Through playful, creative and engaging learning opportunities, children can experience the beauty and power of Mathematics. Primary mathematics education fosters a love of Mathematics. It provides children with the opportunity to explore, discover and refine their ideas. Children are supported to think critically and flexibly, and to be creative and innovative in their approach to learning Mathematics.</p><h3>Mathematics is everywhere and for everyone</h3><p>Mathematics is a human activity that develops in response to everyday problems and interactions. Primary mathematics education provides children with opportunities to engage with appropriately rich, meaningful and challenging Mathematics in educational settings, including social and familial settings. Such engagement results in children co-constructing knowledge and skills as they interact and collaborate to solve real and complex problems.</p>
+</section>
+<section class="copy" id="aims" tabindex="-1" data-page="70" aria-labelledby="aims-heading">
+  <header><h2 id="aims-heading">3. Aims</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=70" target="_blank" rel="noopener" aria-label="Aims · Original PDF page 70">Original PDF · p. 70 ↗</a>
+  </header>
+  <p>The over-arching aim of the <em>Primary Mathematics Curriculum</em> is the development of mathematical proficiency. Mathematical proficiency encompasses conceptual understanding, procedural fluency, adaptive reasoning, strategic competence, and productive disposition. Importantly, all five aspects are interwoven and interdependent.</p><figure><div class="panels"><div><h3>Conceptual Understanding</h3><p>The comprehension of mathematical concepts, operations and relations</p></div><div><h3>Strategic Competence</h3><p>The skill to devise, represent and solve mathematical problems</p></div><div><h3>Procedural Fluency</h3><p>The ability to use a variety of mathematical procedures in an effective and efficient way</p></div><div><h3>Adaptive Reasoning</h3><p>The capacity to use logic to understand, explain and justify one’s thinking</p></div><div><h3>Productive Disposition</h3><p>The tendency to see Mathematics as practical, useful and worthwhile</p></div></div><figcaption>Figure 5: Five aspects of mathematical proficiency</figcaption></figure>
+</section>
+<section class="copy" id="strands-and-elements" tabindex="-1" data-page="71" aria-labelledby="strands-and-elements-heading">
+  <header><h2 id="strands-and-elements-heading">4. Strands and Elements</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=71" target="_blank" rel="noopener" aria-label="Strands and elements · Original PDF page 71">Original PDF · p. 71 ↗</a>
+  </header>
+  <h3>Strands</h3>
+  <p>Strands outline the main categories of mathematical learning (what children learn) across five domains or content areas of primary mathematics: algebra; data and chance; measures; number; and shape and space. Each strand has a set of strand units.</p>
+  <div class="wide"><table><caption>Table 2: Strands and strand units</caption><thead><tr><th scope="col"><a href="#algebra">Algebra</a></th><th scope="col"><a href="#data-and-chance">Data and chance</a></th><th scope="col"><a href="#measures">Measures</a></th><th scope="col"><a href="#number">Number</a></th><th scope="col"><a href="#shape-and-space">Shape and space</a></th></tr></thead>
+  <tbody><tr><td><a href="#patterns-rules-and-relationships">Patterns, rules and relationships</a></td><td><a href="#data">Data</a></td><td><a href="#measuring">Measuring</a></td><td><a href="#uses-of-number">Uses of number</a></td><td><a href="#spatial-awareness-and-location">Spatial awareness and location</a></td></tr>
+  <tr><td><a href="#expressions-and-equations">Expressions and equations</a></td><td><a href="#chance">Chance</a></td><td><a href="#time">Time</a></td><td><a href="#numeration-and-counting">Numeration and counting</a></td><td><a href="#shape">Shape</a></td></tr>
+  <tr><td></td><td></td><td><a href="#money">Money</a></td><td><a href="#place-value-and-base-ten">Place value and base ten</a></td><td><a href="#transformation">Transformation</a></td></tr>
+  <tr><td></td><td></td><td></td><td><a href="#sets-and-operations">Sets and operations</a></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td><a href="#fractions">Fractions</a></td><td></td></tr></tbody></table></div>
+  <h3>Elements</h3>
+  <p>Elements describe the main categories of processes (how children learn) that children engage in as they learn Mathematics. These processes include: connecting, communicating, reasoning, justifying, representing, problem-solving, generalising and argumentation, and are categorised into four elements: understanding and connecting; communicating; reasoning and applying; and problem-solving. These are central to the development of children’s mathematical proficiency.</p>
+</section>
+<section class="copy" id="figure-6" tabindex="-1" data-page="72" aria-label="Figure 6 · Strands">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=72" target="_blank" rel="noopener" aria-label="Figure 6 · Strands · Original PDF page 72">Original PDF · p. 72 ↗</a>
+  </header>
+  <figure><figcaption>Figure 6: The strands and elements of the Primary Mathematics Curriculum</figcaption>
+  <div class="panels gears"><div><h3><a href="#algebra">Algebra</a></h3>
+  <ul>
+    <li><a href="#patterns-rules-and-relationships">Patterns, rules and relationships</a></li>
+    <li><a href="#expressions-and-equations">Expressions and equations</a></li>
+  </ul>
+  </div>
+  <div><h3><a href="#data-and-chance">Data and chance</a></h3>
+  <ul>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#chance">Chance</a></li>
+  </ul>
+  </div>
+  <div><h3><a href="#measures">Measures</a></h3>
+  <ul>
+    <li><a href="#measuring">Measuring</a></li>
+    <li><a href="#time">Time</a></li>
+    <li><a href="#money">Money</a></li>
+  </ul>
+  </div>
+  <div><h3><a href="#number">Number</a></h3>
+  <ul>
+    <li><a href="#uses-of-number">Uses of number</a></li>
+    <li><a href="#numeration-and-counting">Numeration and counting</a></li>
+    <li><a href="#place-value-and-base-ten">Place value and base ten</a></li>
+    <li><a href="#sets-and-operations">Sets and operations</a></li>
+    <li><a href="#fractions">Fractions</a></li>
+  </ul>
+  </div>
+  <div><h3><a href="#shape-and-space">Shape and space</a></h3>
+  <ul>
+    <li><a href="#spatial-awareness-and-location">Spatial awareness and location</a></li>
+    <li><a href="#shape">Shape</a></li>
+    <li><a href="#transformation">Transformation</a></li>
+  </ul>
+  </div>
+  </div>
+  <div class="elements"><a href="#element-1">Understanding and connecting</a><a href="#element-2">Communicating</a><a href="#element-3">Reasoning</a><a href="#element-4">Applying and problem-solving</a></div>
+  </figure>
+</section>
+<section class="copy" id="elements" tabindex="-1" data-page="73" aria-label="The four elements">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=73" target="_blank" rel="noopener" aria-label="The four elements · Original PDF page 73">Original PDF · p. 73 ↗</a>
+  </header>
+  <div class="element"><h3 id="element-1">Element 1: Understanding and connecting</h3><p>Children make connections between related concepts and procedures—the ‘why’ and the ‘how’ of Mathematics—and between new and prior knowledge, in order to make sense of what they are learning. They apply and connect their understanding to contexts within Mathematics, with other areas of learning and with the real world.</p>
+  </div>
+  <div class="element"><h3 id="element-2">Element 2: Communicating</h3><p>Children use appropriate language and/or means of communication and a variety of representations and conventions to convey thinking, ideas, relationships and logical arguments. They improve and refine their thinking and communication through engaging in inquiry-based learning and social learning environments that promote discourse and groupwork.</p>
+  </div>
+  <div class="element"><h3 id="element-3">Element 3: Reasoning</h3><p>Children develop and apply reasoning to make, assess and justify ideas and conjectures. They engage in logical thought and actions such as analysing, proving, inferring and generalising. They plan and construct solid arguments to justify their explanations, proofs and decision making.</p>
+  </div>
+  <div class="element"><h3 id="element-4">Element 4: Applying and problem-solving</h3><p>Children investigate, develop, select, apply, interpret, model and compare a variety of problem-solving situations and strategies as they explore Mathematics and deepen their mathematical understanding. They apply their mathematical knowledge and skills in flexible, efficient and creative ways to solve problems; conduct investigations; and develop and share their computational thinking.</p>
+  </div>
+</section>
+<section class="copy" id="connections-across-strands" tabindex="-1" data-page="74" aria-labelledby="connections-across-strands-heading">
+  <header><h2 id="connections-across-strands-heading">Connections across strands</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=74" target="_blank" rel="noopener" aria-label="Figure 7 · Connections · Original PDF page 74">Original PDF · p. 74 ↗</a>
+  </header>
+  <p>The strand structure of the curriculum should not be taken to imply that topics are to be explored in isolation. Where appropriate, connections should be made between and across the strands, and with other areas of learning, to enhance their interrelatedness and relevance for learning. While there are numerous connections that can be made between strands, the following graphic (Figure 7) highlights a number of these connections.</p>
+  <figure><figcaption>Figure 7: Examples of connections across strands</figcaption>
+  <div class="panels"><div><h3><a href="#data-and-chance">Data and chance</a></h3>
+  <ul>
+    <li>Data can be collected, analysed, recorded and used to answer questions of interest.</li>
+    <li>Chance is the probability of things happening in the future.</li>
+  </ul>
+  </div>
+  <div><h3><a href="#measures">Measures</a></h3>
+  <ul>
+    <li>Measuring is used to specify ‘how much’ of an attribute something possesses (e.g., length, weight, etc.), and can be determined by using tools (with standard units for increased accuracy).</li>
+    <li>Time passes and can be quantified, measured, recorded and compared in units.</li>
+    <li>Money represents value and can be used in exchange for goods and services.</li>
+  </ul>
+  </div>
+  </div>
+  <dl class="joins">
+  <dt><a href="#data-and-chance">Data and chance</a> → <a href="#number">Number</a></dt><dd>Data allows for display, recording and interpretation of complex number concepts</dd>
+  <dt><a href="#number">Number</a> → <a href="#data-and-chance">Data and chance</a></dt><dd>Number concepts are essential to analysing data</dd>
+  <dt><a href="#measures">Measures</a> → <a href="#data-and-chance">Data and chance</a></dt><dd>Measuring generates data. Measures can be analysed as data</dd>
+  <dt><a href="#number">Number</a> → <a href="#measures">Measures</a></dt><dd>Numbers are essential for describing measures with accuracy</dd>
+  </dl></figure>
+</section>
+<section class="copy" id="number-connections" tabindex="-1" data-page="75" aria-label="Number, algebra and shape">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=75" target="_blank" rel="noopener" aria-label="Number, algebra and shape · Original PDF page 75">Original PDF · p. 75 ↗</a>
+  </header>
+  <div class="panels connections"><div><h3><a href="#number">Number</a></h3>
+  <ul>
+    <li>Numbers can be used to quantify, label or tell the order of something.</li>
+    <li>Counting allows us to quantify the amount of something in numbers.</li>
+    <li>Ten is the base unit of our number system. It is the foundation for how we record, represent and calculate numbers.</li>
+    <li>Number operations are used to calculate solutions accurately and efficiently.</li>
+    <li>Fractions and decimals quantify parts of a whole.</li>
+  </ul>
+  </div>
+  <div><h3><a href="#algebra">Algebra</a></h3>
+  <ul>
+    <li>Patterns and rules are key to establishing order and can be useful to make predictions and generalisations.</li>
+    <li>Relationships can be conveyed as expressions and equations, which can then be used to find unknown information and solutions to problems.</li>
+  </ul>
+  </div>
+  <div><h3><a href="#shape-and-space">Shape and space</a></h3>
+  <ul>
+    <li>Objects, including our bodies, can be moved around for different purposes. Distance, direction and the location of objects in space can be analysed in mathematical terms using grids, maps and co-ordinates.</li>
+    <li>Shapes can be composed and decomposed; and have attributes, which can be used for classification and analysis.</li>
+    <li>Shapes can be transformed in a range of ways for a range of purposes.</li>
+  </ul>
+  </div>
+  </div>
+  <dl class="joins">
+  <dt><a href="#data-and-chance">Data and chance</a> → <a href="#algebra">Algebra</a></dt><dd>Data analysis can be used to organise information to uncover patterns and deduce relationships</dd>
+  <dt><a href="#algebra">Algebra</a> → <a href="#number">Number</a></dt><dd>Algebra represents numbers and relationships between different numbers</dd>
+  <dt><a href="#algebra">Algebra</a> → <a href="#number">Number</a></dt><dd>Algebra can be used to identify patterns, rules and relationships in number</dd>
+  <dt><a href="#measures">Measures</a> → <a href="#number">Number</a></dt><dd>Measures are a useful context for learning and understanding number</dd>
+  <dt><a href="#number">Number</a> → <a href="#shape-and-space">Shape and space</a></dt><dd>Numbers and number patterns can be represented geometrically</dd>
+  <dt><a href="#shape-and-space">Shape and space</a> → <a href="#number">Number</a></dt><dd>Shape and space have quantifiable attributes that can be described and measured using number</dd>
+  <dt><a href="#shape-and-space">Shape and space</a> → <a href="#algebra">Algebra</a></dt><dd>Algebra can be used to describe, map, identify and extend geometric patterns</dd>
+  <dt><a href="#shape-and-space">Shape and space</a> → <a href="#measures">Measures</a></dt><dd>The context of Shape and space is important for understanding and applying measures</dd>
+  <dt><a href="#measures">Measures</a> → <a href="#shape-and-space">Shape and space</a></dt><dd>Measuring quantifies some attributes of shape and space</dd>
+  <dt><a href="#data-and-chance">Data and chance</a> → <a href="#shape-and-space">Shape and space</a></dt><dd>Geometric representations can be useful in graphing and interpreting data</dd>
+  <dt><a href="#measures">Measures</a> → <a href="#algebra">Algebra</a></dt><dd>Equivalence can be determined and applied by understanding and examining relationships</dd>
+  </dl>
+</section>
+<section class="copy" id="learning-outcomes" tabindex="-1" data-page="76" aria-labelledby="learning-outcomes-heading">
+  <header><h2 id="learning-outcomes-heading">5. Learning Outcomes</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=76" target="_blank" rel="noopener" aria-label="Learning Outcomes · Original PDF page 76">Original PDF · p. 76 ↗</a>
+  </header>
+  <p>Learning Outcomes are used to describe the expected mathematical learning and development for all learners at the end of a two-year stage, when due account is taken of individual abilities and varying circumstances. Learning Outcomes articulate big mathematical ideas across different stages, and encompass the knowledge, skills and dispositions that children develop with the Primary Mathematics Curriculum. Some strand units have Learning Outcomes across all stages, some do not. These Learning Outcomes reflect the mathematical learning that is most appropriate for each stage.</p>
+  <p>Reflecting the principles and pedagogical approaches in the Primary Curriculum Framework, the ‘stem’ ‘Through appropriately playful and engaging learning experiences’ is used to introduce Learning Outcomes across all stages. A playful and engaging approach to learning and teaching serves to present Mathematics as an open and accessible learning space, while also encouraging children to appreciate the beauty, challenge and power of Mathematics. This Learning Outcome stem emphasises a learning environment that motivates children to develop their mathematical proficiency and provides for rich learning experiences that reflect relevant pedagogical approaches as outlined in chapter 6, ‘The Primary Mathematics Curriculum in Practice’.</p>
+  <p>The curriculum recognises that children learn and teachers teach in a variety of contexts. Therefore, the learning and teaching journey is varied and different across contexts. A Learning Outcomes approach recognises that teachers are best placed to determine the learning needs and strengths of the children in their class. They make decisions about what, and how, to teach and assess using appropriate pedagogical approaches and tools. Learning Outcomes, when shared with children, can support them to have clear expectations and to be active agents in their own learning.</p>
+  <p>A range of tools can be found in the Primary Mathematics Toolkit to support teachers in working towards Learning Outcomes across each stage.</p>
+</section>
+<section class="copy" id="curriculum-in-practice" tabindex="-1" data-page="82" aria-labelledby="curriculum-in-practice-heading">
+  <header><h2 id="curriculum-in-practice-heading">6. The Primary Mathematics Curriculum in Practice</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=82" target="_blank" rel="noopener" aria-label="Curriculum in practice · Original PDF page 82">Original PDF · p. 82 ↗</a>
+  </header>
+  <p>As outlined in chapters 2 and 3, the rationale and aims of the Primary Mathematics Curriculum describe the vision held for children’s mathematical learning in primary and special schools. This chapter describes the fundamental features of children’s learning with the curriculum and the corresponding pedagogical practices that support and enhance learning.</p>
+</section>
+<section class="copy" id="learning-primary-mathematics" tabindex="-1" data-page="83" aria-labelledby="learning-primary-mathematics-heading">
+  <header><h2 id="learning-primary-mathematics-heading">6a. Learning primary mathematics</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=83" target="_blank" rel="noopener" aria-label="Figure 8 · Learning opportunities · Original PDF page 83">Original PDF · p. 83 ↗</a>
+  </header>
+  <p>A mathematics-rich learning environment provides an important context for children’s learning experiences with Mathematics. In providing for playful and engaging mathematical learning experiences, it is essential to offer opportunities for children to:</p>
+  <figure id="figure-8"><div class="panels opportunities"><div><h3>Understanding and connecting</h3>
+  <ul>
+    <li>take time to think</li>
+    <li>interact and collaborate with peers</li>
+    <li>connect new and previous learning and ideas</li>
+    <li>make links and relationships between ideas, procedures and solutions</li>
+    <li>connect learning across mathematical strands, and beyond Mathematics</li>
+    <li>engage in learning that offers an appropriate level of challenge</li>
+  </ul>
+  <p class="disposition">be curious and innovative</p></div>
+  <div><h3>Communicating</h3>
+  <ul>
+    <li>learn, use and apply mathematical language</li>
+    <li>express their ideas and share their thinking with others</li>
+    <li>model and represent their thinking in different ways</li>
+    <li>compare how they and others represent their ideas</li>
+    <li>argue their logic</li>
+    <li>listen to others</li>
+  </ul>
+  <p class="disposition">be open, confident and sociable</p></div>
+  <div><h3>Reasoning</h3>
+  <ul>
+    <li>analyse and deduce ideas, strategies and solutions</li>
+    <li>argue and justify their thinking</li>
+    <li>question and evaluate evidence</li>
+    <li>generalise their learning to other areas</li>
+    <li>determine and justify how their ideas and conjectures make sense</li>
+  </ul>
+  <p class="disposition">be logical and analytical</p></div>
+  <div><h3>Applying and problem-solving</h3>
+  <ul>
+    <li>engage with a range of appropriate problems rooted in meaningful contexts</li>
+    <li>pose problems</li>
+    <li>investigate and explore ways to solve problems</li>
+    <li>compare ideas, strategies and approaches</li>
+    <li>make decisions and apply Mathematics to real-world situations</li>
+    <li>interpret and evaluate solutions</li>
+  </ul>
+  <p class="disposition">be creative and adventurous</p></div>
+  </div>
+  <figcaption>Figure 8: Mathematical learning opportunities</figcaption>
+  </figure><p>Technology and mathematical tools can be useful to support children’s mathematical thinking and conceptual understanding. These can also reduce procedural load and support children to represent complex ideas.</p>
+</section>
+<section class="copy" id="teaching-primary-mathematics" tabindex="-1" data-page="84" aria-labelledby="teaching-primary-mathematics-heading">
+  <header><h2 id="teaching-primary-mathematics-heading">6b. Teaching primary mathematics</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=84" target="_blank" rel="noopener" aria-label="Teaching primary mathematics · Original PDF page 84">Original PDF · p. 84 ↗</a>
+  </header>
+  <p>‘How’ children learn is as important as ‘what’ children learn. The following five pedagogical practices are rooted in contemporary research. These practices are acknowledged as essential to the provision of quality mathematical learning experiences. They foster an inclusive learning environment and culture where children engage in rich and meaningful learning processes, as described in section 6a. Moreover, these pedagogical practices allow for children to learn and develop at a pace and level of challenge that is individual to their needs and interests whilst developing their confidence and proficiency in Mathematics. As such, these practices should permeate teachers’ everyday decision-making about learning, teaching and assessment of Mathematics.</p>
+  <figure>
+  <ul>
+    <li>Using cognitively challenging tasks</li>
+    <li>Promoting maths talk</li>
+    <li>Fostering productive disposition</li>
+    <li>Encouraging playfulness</li>
+    <li>Emphasising mathematical modeling</li>
+  </ul>
+  <figcaption>Figure 9: Five key pedagogical practices for the classroom</figcaption>
+  </figure>
+</section>
+<section class="copy" id="interconnectivity" tabindex="-1" data-page="85" aria-labelledby="interconnectivity-heading">
+  <header><h2 id="interconnectivity-heading">Interconnectivity</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=85" target="_blank" rel="noopener" aria-label="Interconnectivity · Original PDF page 85">Original PDF · p. 85 ↗</a>
+  </header>
+  <p>As with most good classroom practices, these practices are dynamic and naturally link with each other. For example, when teachers place an emphasis on mathematical modeling, children are enabled to express and make visible their conceptual understanding. This gives teachers the opportunity to use assessment to gain deeper insights into children’s level of understanding. Similarly, by using cognitively challenging tasks, teachers can open up rich opportunities for children to engage in maths talk as they discuss, refine and justify their ideas and solution paths.</p>
+  <p><em>The practices highlighted here should not be considered exhaustive or hierarchical. There are a range of tools in the Primary Mathematics Toolkit to support teachers to enact these and other pedagogical practices in their settings.</em></p>
+</section>
+<section class="copy" id="fostering-productive-disposition" tabindex="-1" data-page="86" aria-labelledby="fostering-productive-disposition-heading">
+  <header><h2 id="fostering-productive-disposition-heading">Fostering productive disposition</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=86" target="_blank" rel="noopener" aria-label="Productive disposition · Original PDF page 86">Original PDF · p. 86 ↗</a>
+  </header>
+  <p>Dispositions are not static and can be nurtured or changed over time. The multiple ways in which children engage with Mathematics, how they perceive Mathematics, and the rich contexts in which Mathematics is meaningfully presented to them, are what help form and shape their dispositions towards Mathematics. In addition, attitudes to Mathematics and values, both at home and in the classroom, also have a strong impact on the development of the child’s productive disposition for Mathematics. A classroom which emphasises the rich, useful and meaningful nature of Mathematics has a very positive effect on the child’s disposition to learning.</p>
+  <h3>Teachers can help foster children’s productive disposition by:</h3>
+  <figure>
+  <ul>
+    <li>demonstrating enthusiasm for Mathematics themselves</li>
+    <li>providing rich and meaningful contexts for learning</li>
+    <li>celebrating effort and success</li>
+    <li>valuing the process as well as the product of learning</li>
+    <li>normalising struggle and mistakes as part of the learning process</li>
+    <li>giving children opportunities to interact and work collaboratively with their peers</li>
+    <li>facilitating children to find patterns and make connections</li>
+    <li>encouraging children to take risks and persevere</li>
+    <li>engaging children in meaningful self-assessment and reflection.</li>
+  </ul>
+  <figcaption>Fostering productive disposition</figcaption>
+  </figure>
+  <h3>Fostering a productive disposition to Mathematics is a shared responsibility</h3>
+  <p>Families, teachers and other significant adults in the child’s life all play a role in presenting a positive view of Mathematics. When children see the application of Mathematics in situations they care about and which are relevant to their lives, it is more likely that they will engage with Mathematics in a meaningful way. Teachers can promote the development of productive disposition in the home by suggesting fun and meaningful mathematical activities and games that can be used with children.</p>
+  <p>Many everyday activities that children enjoy offer opportunities for a rich engagement with Mathematics. There are supports available in the Primary Mathematics Toolkit for families to promote positive and purposeful engagement with Mathematics in the home environment.</p>
+</section>
+<section class="copy" id="encouraging-playfulness" tabindex="-1" data-page="87" aria-labelledby="encouraging-playfulness-heading">
+  <header><h2 id="encouraging-playfulness-heading">Encouraging playfulness with Mathematics</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=87" target="_blank" rel="noopener" aria-label="Playfulness · Original PDF page 87">Original PDF · p. 87 ↗</a>
+  </header>
+  <p>Playful learning is appropriate for all children across all stages of primary and special education. Children’s learning experience in Mathematics, as in all other areas of learning, is characterised by play and playfulness. Throughout childhood, play is of value in and of itself and children have both a right and a desire to play. Before mathematical language and concepts are formally introduced to children, they typically engage in a range of mathematical processes. These include testing, discovering, revising, extending, combining and transforming.</p>
+  <p>Play is an opportunity for teachers to engage with children in purposeful and sensitive ways. By infusing playfulness in children’s learning experiences and the interactions between the teacher and child, children are encouraged to develop a productive disposition towards Mathematics, and to remain interested and engaged in the process of learning.</p>
+  <p>Mathematical learning can be greatly enhanced in a play environment that is interactive, engaging, inclusive and supportive; and that provides opportunities for exploration, investigation, challenge, creativity, choice and independence. Play provides a context for mathematical thinking and the development of mathematical language and concepts, with clear potential for promoting maths talk. Through play, children can be supported to engage in increasingly sophisticated and cognitively challenging activities and make choices about their learning. In doing so, their mathematical concepts are strengthened and extended; the tools, approaches and strategies they employ are refined; and the opportunities for children to make connections and share ideas are increased.</p>
+  <h3>Teachers can help encourage playfulness with Mathematics by:</h3>
+  <figure>
+  <ul>
+    <li>being playful in their own dispositions and interactions with children</li>
+    <li>tapping into children’s interests and curiosities</li>
+    <li>integrating mathematical learning with playful activities throughout the day</li>
+    <li>signalling when children encounter Mathematics in spontaneous play and exploration</li>
+    <li>introducing and reinforcing mathematical language as it arises through play</li>
+    <li>encouraging multiple means of expression and representation</li>
+    <li>providing opportunities for children to explore and experiment with mathematical ideas</li>
+    <li>allowing a safe space for spontaneity, creativity and imaginative play with Mathematics</li>
+    <li>providing access to a wide range of resources, visual supports and technologies.</li>
+  </ul>
+  <figcaption>Encouraging playfulness</figcaption>
+  </figure>
+</section>
+<section class="copy" id="emphasising-mathematical-modeling" tabindex="-1" data-page="88" aria-labelledby="emphasising-mathematical-modeling-heading">
+  <header><h2 id="emphasising-mathematical-modeling-heading">Emphasising mathematical modeling</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=88" target="_blank" rel="noopener" aria-label="Mathematical modeling · Original PDF page 88">Original PDF · p. 88 ↗</a>
+  </header>
+  <p>Mathematical modeling involves children using Mathematics to describe a problem-context and determine meaningful solutions to the problem. Children form models through a process of testing, revising and expressing their interpretation of different mathematical ideas, experiences, problems and situations, typically posed to them as questions or challenges. Children naturally generate their own informal mathematical models in a way that is context-specific and makes sense to them. As children’s knowledge, understanding and experience grows, they may develop more formal, sophisticated and efficient models which they can use to share, connect and communicate their ideas with others. They may also transfer these models to a range of different contexts in a way that is meaningful to themselves and others. In forming models, children might use physical actions, spoken words, objects, images (e.g., graphs, diagrams and pictures), symbols or written words. While accuracy is valued, mathematical modeling places more importance on exploration, sense-making, conceptual understanding and flexibility in thinking.</p>
+  <h3>Teachers can help emphasise mathematical modeling by:</h3>
+  <figure>
+  <ul>
+    <li>providing opportunities for sense-making</li>
+    <li>allowing freedom and autonomy for children to develop and express their own models and solution pathways</li>
+    <li>using model-eliciting activities, questions, prompts and feedback to provoke situations for modeling</li>
+    <li>encouraging individuality, choice and independence</li>
+    <li>facilitating children to build, test and apply mathematical models</li>
+    <li>challenging children to test and refine their models through collaboration</li>
+    <li>celebrating diversity and creativity in working with mathematical models</li>
+    <li>supporting children to generalise their models for a range of different contexts and purposes.</li>
+  </ul>
+  <figcaption>Emphasising mathematical modeling</figcaption>
+  </figure>
+</section>
+<section class="copy" id="using-cognitively-challenging-tasks" tabindex="-1" data-page="89" aria-labelledby="using-cognitively-challenging-tasks-heading">
+  <header><h2 id="using-cognitively-challenging-tasks-heading">Using cognitively challenging tasks</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=89" target="_blank" rel="noopener" aria-label="Cognitively challenging tasks · Original PDF page 89">Original PDF · p. 89 ↗</a>
+  </header>
+  <p>Cognitively challenging tasks are rich, higher-order learning opportunities that should appropriately stretch and challenge children’s conceptual understanding as they encounter significant mathematical ideas and situations. Sometimes referred to as low-threshold high-ceiling tasks, these tasks should provide all children with the opportunity to access Mathematics, while offering the potential for deeper engagement. Simple, considered and well-pitched tasks can present a rich medium through which children can engage meaningfully in mathematical content and processes. They also offer opportunities for teachers to incorporate other key pedagogical practices, such as maths talk and mathematical modeling.</p>
+  <p>When used effectively, children perceive and experience these tasks as having few prescribed or memorised rules or methods; as well as an opportunity to freely explore different ways of solving problems. It is through exploring these tasks and grappling with problems and solutions in meaningful ways that children deepen their understanding of Mathematics. Through their efforts to engage with cognitively challenging tasks, children develop persistence and resilience which are essential to a productive disposition for Mathematics.</p>
+  <h3>Teachers can help promote the use of cognitively challenging tasks by:</h3>
+  <figure>
+  <ul>
+    <li>selecting, designing or modifying tasks to appropriately stretch and deepen children’s understanding</li>
+    <li>providing opportunities for deep and sustained engagement with mathematical content and processes through the use of tasks</li>
+    <li>allowing children to grapple with ideas and problems freely and to explore problems with multiple correct solution pathways</li>
+    <li>encouraging different ways of solving problems</li>
+    <li>assisting children to make connections with prior and new learning</li>
+    <li>encouraging children to express and communicate their ideas frequently and openly</li>
+    <li>holding high expectations for what children are capable of understanding, doing and communicating</li>
+    <li>providing opportunities for children to collectively share and evaluate their experiences from working with tasks</li>
+    <li>celebrating individual and collaborative effort and success in grappling with challenging tasks.</li>
+  </ul>
+  <figcaption>Using cognitively challenging tasks</figcaption>
+  </figure>
+</section>
+<section class="copy" id="promoting-maths-talk" tabindex="-1" data-page="90" aria-labelledby="promoting-maths-talk-heading">
+  <header><h2 id="promoting-maths-talk-heading">Promoting maths talk</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=90" target="_blank" rel="noopener" aria-label="Maths talk · Original PDF page 90">Original PDF · p. 90 ↗</a>
+  </header>
+  <p>Maths talk is a collaborative process where children’s thinking, strategies and ideas are expressed, shared and/or exchanged. This allows children to reflect on their own understanding; define, present and justify their ideas; make sense of and critique their own ideas and those of others; and develop their ability to express and articulate their thinking. Through maths talk, children can engage in rich mathematical processes which deepen their understanding of Mathematics. For example, by presenting, arguing or justifying their mathematical ideas, they can refine, consolidate or extend their existing knowledge.</p>
+  <p>Maths talk equips children with tools to make their thinking visible. These tools include words, sign language, body language and gestures, symbols, diagrams, concrete manipulatives and technology. All children are mathematical language learners, regardless of their language proficiency, and all can engage in maths talk. Opportunities should be provided for children to communicate in ways that are meaningful for them. The learning environment should be flexible in terms of recognising and catering for multiple forms of expression and multiple means of engagement. The physical space should provide children with access to a variety of materials that stimulate and enable maths talk.</p>
+  <h3>Teachers can help promote the use of maths talk by:</h3>
+  <figure>
+  <ul>
+    <li>providing a safe environment for children to share and exchange thinking and ideas</li>
+    <li>encouraging active listening, respect and value for all contributions</li>
+    <li>identifying and selecting appropriate situations and problems to promote maths talk</li>
+    <li>re-casting everyday experiences using mathematical words and phrases</li>
+    <li>prompting maths talk through strategic, skilful, open and thoughtful questioning</li>
+    <li>providing suggestions for parents on how to promote and stimulate maths talk at home</li>
+    <li>allowing waiting time and time for sustained interactions, collective sharing and reflection</li>
+    <li>re-voicing children’s mathematical ideas.</li>
+  </ul>
+  <figcaption>Promoting maths talk</figcaption>
+  </figure>
+</section>
+<section class="copy" id="assessment" tabindex="-1" data-page="92" aria-labelledby="assessment-heading">
+  <header><h2 id="assessment-heading">6c. Assessing primary mathematics</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=92" target="_blank" rel="noopener" aria-label="Assessing primary mathematics · Original PDF page 92">Original PDF · p. 92 ↗</a>
+  </header>
+  <p>Assessment is an integral part of learning and teaching. It involves teachers and children working together to use information to inform and support learning and teaching. Teachers are committed, skilled and agentic professionals who make key decisions every day about mathematical learning and teaching. These decisions are informed and shaped by:</p><ul><li>knowledge of the child and their prior learning</li><li>knowledge of the curriculum</li><li>knowledge of pedagogy.</li></ul><h3>The child and their prior learning</h3><p>Children engage with and process their learning in Mathematics in different ways depending on their age, ability, strengths, preferences and interests. Given the incremental nature of mathematical learning, having a solid knowledge of children’s prior learning and understanding is fundamental. This knowledge informs the appropriate learning sequence and scaffolds that support children to build on and deepen their knowledge, concepts and skills. Prior learning can be assessed through any activity that offers children opportunities to express their understanding and reasoning. The more that is understood about where children are at in their learning journey and how they learn, the better their mathematical understanding and productive disposition can be nurtured, and the learning environment tailored to meet their needs.</p><h3>The curriculum</h3><p>As children work towards Learning Outcomes, and develop and deepen their mathematical proficiency, assessment provides useful insights and information about children’s progress. This information can be observed, interpreted, and used by teachers or children in a responsive way to support ongoing decision-making about the next steps for the child’s mathematical learning journey.</p><h3>Pedagogy</h3><p>By reflecting on the learning opportunities provided to children (as described in section 6a) and mathematics-related pedagogies enacted in the classroom (as described in section 6b), teachers can refine and adjust both the learning experiences and the learning environment. This serves to ensure that teachers are responding appropriately to children’s learning. Professional conversations with colleagues, continuing professional development and accessing mathematical teaching resources and tools provide further supports for teachers.</p>
+</section>
+<section class="copy" id="assessment-continuum" tabindex="-1" data-page="93" aria-label="Assessment continuum">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=93" target="_blank" rel="noopener" aria-label="Assessment continuum · Original PDF page 93">Original PDF · p. 93 ↗</a>
+  </header>
+  <p><strong>Children as mathematical learners:</strong> Providing children with regular time to talk about their learning, reflect and determine their next steps contributes to their identity and confidence as mathematical learners. In addition to informing learning and teaching, when used effectively, assessment can also help children to become increasingly independent and motivated in learning Mathematics.</p><p>By equipping children with appropriate skills, and by sharing the focus of learning and agreeing criteria for successful learning with them, teachers can give children the tools they need to peer and self-assess, reflect on and take greater responsibility for their own mathematical learning.</p><p><strong>Opportunities for assessing mathematical learning:</strong> The ability to recognise Mathematics in children’s everyday activities and to extend the potential learning arising from these everyday activities is critical to planning for assessment in the classroom. Children’s mathematical learning can be assessed along a continuum from ‘intuitive’ to ‘planned interactions’ to ‘assessment events’ as shown in Figure 10. The three types of assessment are complementary, and necessary, to gain a comprehensive picture of a child’s progress and achievement.</p><figure><div class="panels"><div><h3>INTUITIVE ASSESSMENT</h3><p>Unplanned, unrecorded, and ongoing</p><p>Children usually unaware they are being assessed</p><p><strong>Example</strong></p><p>posing appropriate questions to scaffold learning; being flexible and responsive to indications of children’s misconceptions</p></div><div><h3>PLANNED INTERACTIONS</h3><p>More visible, may be recorded, and related to Learning Outcomes/competencies</p><p>Children may or may not be aware they are being assessed</p><p><strong>Example</strong></p><p>asking children to construct concept maps to communicate their current understanding of a topic; conferencing with a child about a piece of work</p></div><div><h3>ASSESSMENT EVENTS</h3><p>Distinct, visible, recorded events</p><p>Children are usually aware they are being assessed</p><p><strong>Example</strong></p><p>teacher designed tests/quizzes; externally constructed standardised assessments; diagnostic assessments</p></div></div><figcaption>Figure 10: Assessment continuum</figcaption></figure>
+</section>
+<section class="copy" id="contingency-moments" tabindex="-1" data-page="94" aria-label="Contingency moments">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=94" target="_blank" rel="noopener" aria-label="Contingency moments · Original PDF page 94">Original PDF · p. 94 ↗</a>
+  </header>
+  <p>During the mathematical learning process, assessment is likely to occur incidentally, intuitively and in response to contingency moments i.e. unplanned and unexpected responses from the child. Providing an openness for such contingency moments, and capitalising where appropriate on insights gleaned from children’s responses, questions, problems and tasks, can allow for very rich assessment data.</p><p><strong>The Primary Mathematics Toolkit contains supports which may be useful for teachers in assessing children’s mathematical learning.</strong></p>
+</section>
+<section class="copy" id="assessment-methods" tabindex="-1" data-page="95" aria-labelledby="assessment-methods-heading">
+  <header><h2 id="assessment-methods-heading">Methods for assessing mathematical learning</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=95" target="_blank" rel="noopener" aria-label="Assessment methods · Original PDF page 95">Original PDF · p. 95 ↗</a>
+  </header>
+  <p>As teachers continually assess children’s mathematical knowledge, skills and dispositions, they are likely to use multiple assessment methods, in inter-changeable ways, to build a rich picture of children’s mathematical learning. Below are some of the methods likely to be used.</p><p><strong>Observations:</strong> Teachers are well placed to actively monitor and observe children as they engage in mathematical learning experiences and to respond to opportune learning situations as they arise organically.</p><p><strong>Questioning:</strong> Effective, well-crafted and probing questions that are open, related to the focus of learning and accompanied by appropriate wait time encourage children to think deeply, develop their understanding and express their ideas and solutions.</p><p><strong>Conferencing:</strong> Through teacher/child, peer/peer and group meetings, teachers can gain an insight into children’s mathematical thinking, the nuances of their learning and their experience of learning.</p><p><strong>Tasks:</strong> Tasks can be very useful to provide an insight into children’s level of understanding and their preferred methods for learning Mathematics. Assessment tasks can be written, oral or practical.</p><p><strong>Feedback:</strong> The provision of feedback, focused on the mathematical learning or task in hand, can help children identify and celebrate their progress and achievements, pinpoint challenges they experience, give direction for future work and decide what the appropriate next steps might be.</p><p><strong>Portfolios:</strong> Portfolios can be assembled, digitally or otherwise, to compile evidence of children’s mathematical learning and provide a source of self-reflection, feedback and assessment. Artefacts could include pictures, recordings and work samples, among others.</p><p><strong>Summative tests:</strong> When used in conjunction with other forms of assessment, analyses from summative tests can provide an important source of detailed feedback on children’s learning.</p><p><strong>Peer and self-assessment methods:</strong> Teachers may also use strategies to support children to engage in peer and self-assessment and rely to a lesser degree on extrinsic affirmation and motivation. An open, respectful and collaborative classroom culture and learning environment is essential to support children to think about their own learning and that of others. Children working in pairs or small groups facilitates group reflection and feedback sharing. It may be useful to display children’s work to allow for peer and self-assessment.</p><p>Peer and self-assessment can also be promoted by:</p><ul><li>allowing time and space for children to reflect on and discuss their mathematical learning</li><li>making explicit to children what they are going to learn, how they might build on prior knowledge and possible connections with other areas of Mathematics familiar to them</li><li>suggesting criteria for children to use in monitoring their progress</li><li>promoting and celebrating respectful and open collaboration, reflection and sharing.</li></ul>
+</section>
+<section class="copy" id="toolkit" tabindex="-1" data-page="96" aria-labelledby="toolkit-heading">
+  <header><h2 id="toolkit-heading">7. Outline of the Primary Mathematics Toolkit</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=96" target="_blank" rel="noopener" aria-label="Primary Mathematics Toolkit · Original PDF page 96">Original PDF · p. 96 ↗</a>
+  </header>
+  <p>The Primary Mathematics Toolkit provides practical support for teachers in building rich mathematical learning experiences for children.</p><p>The components of the toolkit are mathematical concepts, progression continua, support materials and examples of children’s learning.</p><h3>Mathematical concepts</h3><p>Mathematical concepts are considered key ideas that underpin each Learning Outcome. These key ideas may provide useful entry and reference points in relation to planning, teaching and assessment and may serve to remind teachers of key mathematical knowledge at each stage. The mathematical concepts are situated in the Primary Mathematics Toolkit. They are presented according to stages 1 to 4 and link with the corresponding Learning Outcomes. Children will develop their understanding of these corresponding mathematical concepts through engaging with the mathematical processes, as outlined in the elements.</p>
+</section>
+<section class="copy" id="progression-continua" tabindex="-1" data-page="97" aria-labelledby="progression-continua-heading">
+  <header><h2 id="progression-continua-heading">Progression continua</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=97" target="_blank" rel="noopener" aria-label="Progression continua · Original PDF page 97">Original PDF · p. 97 ↗</a>
+  </header>
+  <p>In working towards Learning Outcomes, teachers seek to engage children in a range of appropriately playful and engaging learning experiences. These learning experiences should be responsive to the needs, interests and abilities of every child. The progression continua outline a sample learning trajectory of Mathematics at primary level. They suggest a series of learning experiences, which children might engage with as they develop and deepen their mathematical knowledge, skills and dispositions.</p><p>Classrooms are complex and children come to school with different experiences and learn in diverse ways. They also learn and develop at different rates. Therefore, while the progression continua suggest a sample learning journey in Mathematics at primary level, they are not intended to be prescriptive or exhaustive. Indeed, children rarely learn in a linear or typical way. Some children may move forwards and backwards across the continua for different strands or elements of mathematical learning. Others may work within one progression step or across a small number of steps for the duration of their primary years. Teachers should exercise professional judgement when making decisions as to the learning experiences which are most appropriate for the children in their classroom.</p><p>There are fifteen progression continua tables, one for each of the strand units. Each continuum describes the learning journey across eleven progression milestones (a-k) in terms of mathematical content and processes.</p><h3>Support materials</h3><p>The Primary Mathematics Toolkit includes a range of support materials for teachers to use with the <em>Primary Mathematics Curriculum</em>. The support materials include important resources and reference material to support teachers to enact the curriculum in a meaningful way. Support materials include descriptions and examples of the pedagogical practices outlined in chapter 6, supports for fostering a rich learning environment, as well as supports for promoting links with home and community. These materials are developed and reviewed in response to research and the evolving needs of children, teachers and school communities.</p><h3>Examples of children’s mathematical learning</h3><p>The Primary Mathematics Toolkit includes a range of examples of children’s mathematical learning and development. These examples illustrate teacher-child interactions, cognitively challenging tasks, learning in integrated contexts and problem-based learning. In doing so, it is intended that these examples will exemplify playful and engaging learning experiences and demonstrate good pedagogical practices as children work towards Learning Outcomes.</p>
+</section>
+<section class="copy" id="glossary" tabindex="-1" data-page="98" aria-labelledby="glossary-heading">
+  <header><h2 id="glossary-heading">8. Glossary</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=98" target="_blank" rel="noopener" aria-label="Glossary A–L · Original PDF page 98">Original PDF · p. 98 ↗</a>
+  </header>
+  <p>The glossary highlights key words and terminology used in the curriculum which may be new to teachers or which may require further explanation.</p><dl><dt>Argumentation</dt><dd>A dynamic process for discovering and understanding new mathematical ideas and presenting the rationale for same.</dd><dt>Child agency</dt><dd>Children are active in their own learning and can display their agency by taking the initiative in learning situations, by observing and becoming involved in ongoing events, or by initiating conversations with others.</dd><dt>Collaborative learning</dt><dd>Learning that takes place in social contexts and uses the resources of the environment.</dd><dt>Conceptual understanding</dt><dd>Understanding of mathematical concepts, operations and relations.</dd><dt>Conferencing</dt><dd>Dedicated time, space or meeting to elicit and gain a deeper insight into children’s level of understanding.</dd><dt>Conjecture</dt><dd>An educated guess that is based on known and/or incomplete information.</dd><dt>Contingency moments</dt><dd>Unplanned or unexpected events or responses from children that occur during the learning process.</dd><dt>Co-ordinate plane</dt><dd>A two-dimensional plane divided into four quadrants.</dd><dt>Data</dt><dd>A collection of information or facts, such as numbers, words, measurements, observations or other descriptions.</dd><dt>Disposition</dt><dd>An enduring habit of mind and action. The tendency to respond to situations in characteristic ways.</dd><dt>Generalising</dt><dd>To make assertions, claims or justifications as to how children’s understanding is applicable or transferrable to other circumstances.</dd><dt>Learning environment</dt><dd>Describes any space in which children learn or develop their understanding.</dd><dt>Low-threshold high-ceiling tasks</dt><dd>Tasks that provide accessible entry points for learning with the scope for exploration and challenge for all learners.</dd></dl>
+</section>
+<section class="copy" id="glossary-m-t" tabindex="-1" data-page="99" aria-label="Glossary M–T">
+  <header>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=99" target="_blank" rel="noopener" aria-label="Glossary M–T · Original PDF page 99">Original PDF · p. 99 ↗</a>
+  </header>
+  <dl><dt>Mathematical modeling</dt><dd>Involves using Mathematics to conceptualise a problem or situation and determine meaningful solutions, and in doing so help children formalise their mathematical learning in a way that makes sense to them.</dd><dt>Mathematical proficiency</dt><dd>Consists of the five intertwined and interrelated strands of conceptual understanding, procedural fluency, adaptive reasoning, strategic competence and productive disposition.</dd><dt>Maths talk</dt><dd>A collaborative process where children’s thinking, strategies and ideas are discussed, shared and exchanged</dd><dt>Peer assessment</dt><dd>Involves children looking at each other’s work in a reflective way.</dd><dt>Productive disposition</dt><dd>The inclination to see Mathematics as something worthwhile, useful and doable.</dd><dt>Re-voicing</dt><dd>The teacher repeats some or all of what the child has said and then asks the child to clarify whether or not this may be correct.</dd><dt>Rotation</dt><dd>Turning around a centre point.</dd><dt>Scaffolding</dt><dd>Describes the process by which teachers support and guide children’s learning, by building on their current knowledge and experience.</dd><dt>Self-assessment</dt><dd>Involves children looking at their own work in a reflective way.</dd><dt>Summative assessment</dt><dd>Assessment is summative when it is used to evaluate children’s learning at the end of the instructional process or of a period of learning.</dd><dt>Symbolic co-ordinates</dt><dd>Used to describe the position or location of a point or object.</dd><dt>Translation</dt><dd>A shape or line is translated when it is moved a certain distance from its original position (without turning).</dd></dl>
+</section>
+<section class="copy" id="references" tabindex="-1" data-page="100" aria-labelledby="references-heading">
+  <header><h2 id="references-heading">References</h2>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=100" target="_blank" rel="noopener" aria-label="References · Original PDF page 100">Original PDF · p. 100 ↗</a>
+  </header>
+  <p>Delaney, S. (2020). <em>Number in the Senior Primary Classes: Commissioned Research Paper for National Council for Curriculum and Assessment</em>. Accessed at: <a href="https://ncca.ie/media/4622/primary_maths_research_number_seniorclasses.pdf">https://ncca.ie/media/4622/primary_maths_research_number_seniorclasses.pdf</a></p><p>Dooley, T. (2019). <em>Learning and Teaching Primary Mathematics: An Addendum to NCCA Research Reports 17 and 18</em>. Accessed at: <a href="https://ncca.ie/media/4087/primary_maths_research_addendum_2019.pdf">https://ncca.ie/media/4087/primary_maths_research_addendum_2019.pdf</a></p><p>Dooley, T., Dunphy, E., &amp; Shiel, G. (2014). <em>Mathematics in Early Childhood and Primary Education. Research Report 18</em>. Dublin: National Council for Curriculum and Assessment. Accessed at: <a href="https://ncca.ie/media/2147/ncca_research_report_18.pdf">https://ncca.ie/media/2147/ncca_research_report_18.pdf</a></p><p>Dunphy, E. Dooley, T. &amp; Shiel, G. (2014). <em>Mathematics in Early Childhood and Primary Education. Research Report 17</em>. Dublin: National Council for Curriculum and Assessment. Accessed at: <a href="https://ncca.ie/media/1494/maths_in_ecp_education_theories_progression_researchreport_17.pdf">https://ncca.ie/media/1494/maths_in_ecp_education_theories_progression_researchreport_17.pdf</a></p><p>Leavy, A. (2020). <em>Data and Chance in the Senior Primary Classes: Commissioned Research Paper for National Council for Curriculum and Assessment</em>. Accessed at: <a href="https://ncca.ie/media/4620/primary_maths_research_data_and_chance_seniorclasses.pdf">https://ncca.ie/media/4620/primary_maths_research_data_and_chance_seniorclasses.pdf</a></p><p>National Council for Curriculum and Assessment (2016). <em>Background Paper and Brief for the development of a new Primary Mathematics Curriculum</em>. Dublin: National Council for Curriculum and Assessment. Accessed at: <a href="https://ncca.ie/media/1341/maths_background_paper_131016_tc.pdf">https://ncca.ie/media/1341/maths_background_paper_131016_tc.pdf</a></p><p>Nic Mhuirí, S. (2020a). <em>Measures in the senior primary classes: Commissioned research paper for National Council for Curriculum and Assessment</em>. Accessed at: <a href="https://ncca.ie/media/4626/primary_maths_research_measures_seniorclasses.pdf">https://ncca.ie/media/4626/primary_maths_research_measures_seniorclasses.pdf</a></p><p>Nic Mhuirí, S. (2020b). <em>Shape and Space in the Senior Primary Classes: Commissioned Research Paper for National Council for Curriculum and Assessment</em>. Accessed at: <a href="https://ncca.ie/media/4624/primary_maths_research_shape_and_space_seniorclasses.pdf">https://ncca.ie/media/4624/primary_maths_research_shape_and_space_seniorclasses.pdf</a></p><p>Twohill, A. (2020). <em>Algebra in the Senior Primary Classes: Commissioned Research Paper for National Council for Curriculum and Assessment</em>. Accessed at: <a href="https://ncca.ie/media/4619/primary_maths_research_algebra_seniorclasses.pdf">https://ncca.ie/media/4619/primary_maths_research_algebra_seniorclasses.pdf</a></p>
 </section>
 </div>
 <div id="other-source" hidden>

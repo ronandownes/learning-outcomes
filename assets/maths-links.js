@@ -10,7 +10,43 @@ var MathsLinks;
         20: 'statistics-and-probability-strand'
     };
     const primaryPages = {
-        77: 'algebra', 78: 'data-and-chance', 79: 'measures', 80: 'number', 81: 'shape-and-space'
+        61: 'introduction',
+        62: 'principles',
+        63: 'key-competencies',
+        64: 'competency-attributes',
+        65: 'curriculum-overview',
+        68: 'rationale',
+        69: 'every-child-is-mathematical',
+        70: 'aims',
+        71: 'strands-and-elements',
+        72: 'figure-6',
+        73: 'elements',
+        74: 'connections-across-strands',
+        75: 'number-connections',
+        76: 'learning-outcomes',
+        77: 'algebra',
+        78: 'data-and-chance',
+        79: 'measures',
+        80: 'number',
+        81: 'shape-and-space',
+        82: 'curriculum-in-practice',
+        83: 'learning-primary-mathematics',
+        84: 'teaching-primary-mathematics',
+        85: 'interconnectivity',
+        86: 'fostering-productive-disposition',
+        87: 'encouraging-playfulness',
+        88: 'emphasising-mathematical-modeling',
+        89: 'using-cognitively-challenging-tasks',
+        90: 'promoting-maths-talk',
+        92: 'assessment',
+        93: 'assessment-continuum',
+        94: 'contingency-moments',
+        95: 'assessment-methods',
+        96: 'toolkit',
+        97: 'progression-continua',
+        98: 'glossary',
+        99: 'glossary-m-t',
+        100: 'references'
     };
     function resolve(key, hash) {
         const page = /^#page=(\d+)$/.exec(hash);

@@ -38,6 +38,34 @@
     branch: link.closest('.branch')!.querySelector('a')!
   }));
   const compact = matchMedia('(max-width:48rem)');
+  // Keep the five strands visible on narrow screens. A single menu gives
+  // direct access to every other section without a tall sticky heading.
+  const menu = document.createElement('select');
+  menu.className = 'context-nav';
+  menu.setAttribute('aria-label', 'Go to a curriculum section');
+  menu.add(new Option('Specification', ''));
+  for (const group of nav.querySelectorAll('.context')) {
+    const list = document.createElement('optgroup');
+    const first = group.querySelector('a')!;
+    list.label = first.textContent!;
+    const seen = new Set<string>();
+    for (const link of [...group.querySelectorAll<HTMLAnchorElement>('.units a'), first]) {
+      if (seen.has(link.hash)) continue;
+      seen.add(link.hash);
+      const option = new Option(link.textContent!, link.hash);
+      if (link === first) list.prepend(option);
+      else list.append(option);
+    }
+    menu.append(list);
+  }
+  nav.append(menu);
+  menu.addEventListener('change', () => {
+    const dest = menu.value;
+    menu.selectedIndex = 0;
+    if (!dest) return;
+    if (location.hash === dest) document.getElementById(dest.slice(1))?.scrollIntoView();
+    else location.hash = dest;
+  });
   const measure = () => {
     const inset = compact.matches ? nav.offsetHeight : 0;
     const style = document.documentElement.style;
@@ -54,7 +82,9 @@
   let activeItem: typeof items[number] | undefined;
   function showCurrent() {
     const edge = (compact.matches ? nav.offsetHeight : 0) + 32;
-    const item = items.reduce((best, row) =>
+    const atEnd = document.documentElement.scrollHeight > innerHeight &&
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    const item = atEnd ? items[items.length - 1] : items.reduce((best, row) =>
       row.target.getBoundingClientRect().top <= edge ? row : best, items[0]);
     if (item === activeItem) return;
     activeItem?.link.removeAttribute('aria-current');
@@ -62,6 +92,14 @@
     activeItem = item;
     item.branch.setAttribute('aria-current', 'location');
     item.link.setAttribute('aria-current', 'location');
+    menu.classList.toggle('current', item.branch.parentElement!.classList.contains('context'));
+    if (!compact.matches) {
+      const rail = nav.closest('aside')!;
+      const box = rail.getBoundingClientRect();
+      const row = item.link.getBoundingClientRect();
+      if (row.bottom > box.bottom) rail.scrollTop += row.bottom - box.bottom + 12;
+      if (row.top < box.top) rail.scrollTop -= box.top - row.top + 12;
+    }
     document.dispatchEvent(new CustomEvent('primary-location', {detail:item.link.hash}));
   }
   showCurrent();
