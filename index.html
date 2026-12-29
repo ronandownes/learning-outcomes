@@ -200,6 +200,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
   .shortcuts,.expanded .shortcuts{gap:2px}
   .shortcuts button{font-size:.84rem;padding:0 7px;min-height:34px}
   .browse,.expanded .browse{flex:1 1 100%;gap:3px}
+  .switchline:has([data-course="primary-maths"][aria-pressed="true"]) .browse{flex-basis:0}
   #subject,#subject.compact{max-width:none}
 }
 </style></head><body>
@@ -688,7 +689,8 @@ function showCourse(key,url,label){
       const target=current.contentDocument?.getElementById(url.hash.slice(1));
       if(target){
         current.contentWindow.location.replace(url.href);
-        target.scrollIntoView();
+        if(key==='primary-maths')target.scrollIntoView({block:'start',container:'nearest'});
+        else target.scrollIntoView();
         target.focus({preventScroll:true});
       }else current.contentWindow.location.replace(url.href);
     }
@@ -709,7 +711,9 @@ function showCourse(key,url,label){
       if(key==='lc-foundation'||key==='lca-maths'){
         frame.contentDocument.querySelector('main :target')?.scrollIntoView({block:'start',inline:'nearest'});
       }
-      if(!reader.classList.contains('expanded') && viewer.getBoundingClientRect().top <
+      // A primary topic jump must leave the original PDF link below the sticky bar.
+      const firstVisible=key==='primary-maths'?document.getElementById('viewline'):viewer;
+      if(!reader.classList.contains('expanded') && firstVisible.getBoundingClientRect().top <
           document.getElementById('switchbar').getBoundingClientRect().bottom)window.scrollTo(0,0);
       fit();
     };
