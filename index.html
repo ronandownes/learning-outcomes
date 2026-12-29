@@ -200,8 +200,10 @@ html:has(body.reading){overscroll-behavior-x:contain}
   .shortcuts,.expanded .shortcuts{gap:2px}
   .shortcuts button{font-size:.84rem;padding:0 7px;min-height:34px}
   .browse,.expanded .browse{flex:1 1 100%;gap:3px}
-  .switchline:has([data-course="primary-maths"][aria-pressed="true"]) .browse{flex-basis:0}
+  .switchline:has([data-course="primary-maths"][aria-pressed="true"]) .browse,.switchline:has(#subject option[value^="primary-"]:checked) .browse{flex-basis:0}
   #subject,#subject.compact{max-width:none}
+  .switchline:has(#subject option[value^="primary-"]:checked) #geometry-appendix,
+  .switchline:has([data-course="primary-maths"][aria-pressed="true"]) #geometry-appendix{display:none}
 }
 </style></head><body>
 <header><div class="shell bar"><a class="brand" href="/" aria-label="Well Connected Home"><img src="/well-connected-mark.svg" alt="" width="32" height="32">Well Connected</a><div style="display:flex;gap:14px;align-items:center"><a href="/maths-book-pretext/" class="home book-link">First Steps in Maths</a><a href="/" class="home">Home</a></div></div></header>
@@ -238,7 +240,12 @@ html:has(body.reading){overscroll-behavior-x:contain}
     <a href="/maths-book-pretext/book-bibliography.html">Book references</a>
   </nav>
   <div class="cycles">
-    <nav class="primary" aria-label="Primary Maths strands"><h3>Primary Maths</h3>
+    <nav class="primary" aria-label="Primary curriculum"><h3>Primary STEM</h3>
+      <a href="?subject=primary-science#contents">Full contents</a>
+      <a href="?subject=primary-science#nature-of-stem">Science</a>
+      <a href="?subject=primary-coding#coding">Coding</a>
+      <a href="?subject=primary-science#integrated-stem">Integrated STEM</a>
+      <h3>Primary Maths</h3>
       <a href="?subject=primary-maths#algebra">Algebra</a>
       <a href="?subject=primary-maths#data-and-chance">Data and Chance</a>
       <a href="?subject=primary-maths#measures">Measures</a>
@@ -281,10 +288,10 @@ html:has(body.reading){overscroll-behavior-x:contain}
 <li><a class="course" data-key="lc-foundation" data-option="LC Foundation" data-quick="LC Maths · Foundation" data-pdf-of="lc-maths" data-label="Leaving Cert Maths · Foundation Level" href="/lcflmaths/?v=strands-6-10">Leaving Cert Maths · Foundation Level<span aria-hidden="true" class="arrow">→</span></a></li>
 </ul></section>
 
-<section><h2>Primary · Our connections</h2><ul>
-<li><a class="course" data-key="primary-maths" data-quick="Primary Maths" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=80" data-document="Original NCCA PDF" data-label="Primary Maths" href="primary.html?subject=maths&amp;v=87c6fe3ce7"><span>Maths<small class="source">Learning outcomes and curriculum</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="course" data-key="primary-science" data-quick="Primary Science" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=22" data-document="Original NCCA specification" data-label="Primary Science" href="primary.html?subject=science"><span>Science<small class="source">Science, Technology and Engineering · Six strands</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-<li><a class="course" data-key="primary-coding" data-quick="Primary Coding" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=26" data-document="Original NCCA specification" data-label="Primary Coding" href="primary.html?subject=coding"><span>Coding<small class="source">Computational thinking · Technology strand</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<section><h2>Primary · STEM curriculum</h2><ul>
+<li><a class="course" data-key="primary-maths" data-quick="Primary Maths" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=80" data-document="Original NCCA PDF" data-label="Primary Maths" href="primary.html?subject=maths&amp;v=c4fc899e2f"><span>Maths<small class="source">Learning outcomes and curriculum</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="course" data-key="primary-science" data-quick="Primary Science" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=22" data-document="Original NCCA specification" data-label="Primary Science" href="primary.html?subject=science&amp;v=c4fc899e2f"><span>Science<small class="source">Science, Technology and Engineering · Six strands</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="course" data-key="primary-coding" data-quick="Primary Coding" data-menu="Primary" data-pdf="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=26" data-document="Original NCCA specification" data-label="Primary Coding" href="primary.html?subject=coding&amp;v=c4fc899e2f"><span>Coding<small class="source">Computational thinking · Technology strand</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
 </ul></section>
 
 <section><h2>Junior Cycle</h2><ul>
@@ -363,7 +370,7 @@ html:has(body.reading){overscroll-behavior-x:contain}
 <li><a class="course" data-key="lca-vocational" data-quick="LCA Vocational Preparation and Guidance" data-label="LCA Vocational Preparation and Guidance" href="https://www.curriculumonline.ie/senior-cycle/lca/vocational-preparation-and-guidance/"><span>LCA Vocational Preparation and Guidance<small class="source">Official curriculum source</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
 </ul></section>
 <section><h2>Subject guide</h2><ul><li><a class="course" data-key="subject-guide" data-quick="Subject guide" data-label="Junior and Senior Cycle subject guide" href="subject-guide.html">Browse subjects and programmes<span class="arrow" aria-hidden="true">→</span></a></li></ul></section>
-</div></main><script src="assets/maths-links.js?v=acfa910b9e"></script>
+</div></main><script src="assets/maths-links.js?v=0c3400fab1"></script>
 <script>
 (()=>{'use strict';
 const base=new URL('./',location.href);
@@ -514,8 +521,9 @@ function setExpanded(on){
   if(on)expand.before(mdActions);
   else document.querySelector('.sources').before(mdActions);
   reader.classList.toggle('expanded',on);
-  const primary=viewer.querySelector('iframe[data-course="primary-maths"]')?.contentDocument;
-  primary?.documentElement.classList.toggle('has-source-bar',!on);
+  for(const frame of viewer.querySelectorAll('iframe[data-course^="primary-"]')){
+    frame.contentDocument?.documentElement.classList.toggle('has-source-bar',!on);
+  }
   document.body.classList.toggle('reading',on);
   expand.querySelector('span').textContent=on?'Exit full screen':'Full screen';
   expand.title=expand.querySelector('span').textContent;
@@ -595,11 +603,11 @@ function readerKey(event){
 document.addEventListener('keydown',readerKey);
 
 function wireDocument(doc,key){
-  if(key==='primary-maths'){
+  if(key.startsWith('primary-')){
     // Keep a single source link visible, including in the full-screen reader.
     doc.documentElement.classList.toggle('has-source-bar',!reader.classList.contains('expanded'));
     doc.addEventListener('primary-location',event=>{
-      if(active===key)syncMathsLinks(key,event.detail,doc);
+      if(active===key)syncSourceLink(key,event.detail,doc);
     });
   }
   // The reader already shows these course titles. Keep each
@@ -653,15 +661,17 @@ function wireDocument(doc,key){
   },{passive:true});
 }
 
-function isMathsText(key){
-  return key==='primary-maths'||key==='jc-maths';
+function isLinkedReader(key){
+  return key.startsWith('primary-')||key==='jc-maths';
 }
-function syncMathsLinks(key,hash,doc){
+function syncSourceLink(key,hash,doc){
   const pdfPage=window.MathsLinks?.sourcePage(key,hash,doc);
   const pdf=new URL(courses.get(key).spec);
   if(pdfPage)pdf.hash='page='+pdfPage;
   specLink.href=pdf.href;
-  specLink.textContent='Original PDF'+(pdfPage?' · p. '+pdfPage:'')+' ↗';
+  const printPage=key.startsWith('primary-') && pdfPage>2 && pdfPage<102 ? pdfPage-2 : null;
+  specLink.textContent=printPage?'Printed p. '+printPage+' · PDF p. '+pdfPage+' ↗':'Original PDF'+(pdfPage?' · p. '+pdfPage:'')+' ↗';
+  specLink.title=printPage?'Printed page '+printPage+' · PDF page '+pdfPage:'';
 }
 function showCourse(key,url,label){
   // Keep the maths views mounted so each retains its scroll and open strands.
@@ -673,23 +683,23 @@ function showCourse(key,url,label){
   }
   const current=viewer.querySelector('iframe:not([hidden])');
   if(current){
-    if(isMathsText(key)&&!url.hash&&current.contentWindow.location.hash){
+    if(isLinkedReader(key)&&!url.hash&&current.contentWindow.location.hash){
       // A pinned reader remembers its place when switching between courses.
       const page=new URL(location.href);
       page.hash=current.contentWindow.location.hash;
       history.replaceState(history.state,'',page);
       document.querySelector('#open-original').href=current.contentWindow.location.href;
-      syncMathsLinks(key,page.hash,current.contentDocument);
+      syncSourceLink(key,page.hash,current.contentDocument);
     }
-    if(key==='primary-maths'&&!url.hash){
+    if(key.startsWith('primary-')&&!url.hash){
       const selected=current.contentDocument?.querySelector('.units a[aria-current]') || current.contentDocument?.querySelector('.branch>a[aria-current]');
-      if(selected)syncMathsLinks(key,selected.hash,current.contentDocument);
+      if(selected)syncSourceLink(key,selected.hash,current.contentDocument);
     }
     if(url.hash){
       const target=current.contentDocument?.getElementById(url.hash.slice(1));
       if(target){
         current.contentWindow.location.replace(url.href);
-        if(key==='primary-maths')target.scrollIntoView({block:'start',container:'nearest'});
+        if(key.startsWith('primary-'))target.scrollIntoView({block:'start',container:'nearest'});
         else target.scrollIntoView();
         target.focus({preventScroll:true});
       }else current.contentWindow.location.replace(url.href);
@@ -712,14 +722,14 @@ function showCourse(key,url,label){
         frame.contentDocument.querySelector('main :target')?.scrollIntoView({block:'start',inline:'nearest'});
       }
       // A primary topic jump must leave the original PDF link below the sticky bar.
-      const firstVisible=key==='primary-maths'?document.getElementById('viewline'):viewer;
+      const firstVisible=key.startsWith('primary-')?document.getElementById('viewline'):viewer;
       if(!reader.classList.contains('expanded') && firstVisible.getBoundingClientRect().top <
           document.getElementById('switchbar').getBoundingClientRect().bottom)window.scrollTo(0,0);
       fit();
     };
     const alignAfterJump=()=>requestAnimationFrame(()=>requestAnimationFrame(align));
-    if(isMathsText(key)&&active===key)syncMathsLinks(key,frame.contentWindow.location.hash,frame.contentDocument);
-    if(key==='lca-maths'||isMathsText(key)){
+    if(isLinkedReader(key)&&active===key)syncSourceLink(key,frame.contentWindow.location.hash,frame.contentDocument);
+    if(key==='lca-maths'||isLinkedReader(key)){
       // Preserve direct links to the selected strand, outcome or module.
       frame.contentWindow.addEventListener('hashchange',()=>{
         if(frame.hidden||active!==key)return;
@@ -727,7 +737,7 @@ function showCourse(key,url,label){
         page.hash=frame.contentWindow.location.hash;
         history.replaceState(history.state,'',page);
         document.querySelector('#open-original').href=frame.contentWindow.location.href;
-        if(isMathsText(key))syncMathsLinks(key,page.hash,frame.contentDocument);
+        if(isLinkedReader(key))syncSourceLink(key,page.hash,frame.contentDocument);
       });
     }
     frame.contentWindow.addEventListener('hashchange',alignAfterJump);
@@ -745,8 +755,8 @@ function activate(key,save,fragment=''){
     const legacy={'#page=1':'','#page=2':'#section-1-1','#section-4-4':'#section-3-1-outcome-4'};
     if(Object.hasOwn(legacy,fragment))fragment=legacy[fragment];
   }
-  if(isMathsText(key)&&window.MathsLinks)fragment=MathsLinks.resolve(key,fragment);
-  if(fragment && !['#courses','#main'].includes(fragment) && ['primary-maths','jc-maths','lc-maths','lc-foundation','lc-ordinary','lc-higher','lca-maths'].includes(key))url.hash=fragment;
+  if(isLinkedReader(key)&&window.MathsLinks)fragment=MathsLinks.resolve(key,fragment);
+  if(fragment && !['#courses','#main'].includes(fragment) && ['primary-maths','primary-science','primary-coding','jc-maths','lc-maths','lc-foundation','lc-ordinary','lc-higher','lca-maths'].includes(key))url.hash=fragment;
   if(save){
     const u=new URL(location.href);
     u.searchParams.set('subject',key);
@@ -784,6 +794,7 @@ function activate(key,save,fragment=''){
   if(diff.hidden)diff.removeAttribute('href');
   else diff.href=spec.href+'#page='+entry.dataset.differentiation;
   setMarkdown(lcViews.includes(key)?records.get('lc-maths').dataset.markdown:entry.dataset.markdown);
+  specLink.title='';
   specLink.hidden=!spec;
   specLink.textContent=documentLabel+' ↗';
   if(spec)specLink.href=spec.href;else specLink.removeAttribute('href');
@@ -793,8 +804,8 @@ function activate(key,save,fragment=''){
   status.textContent=label;
   const standalone=document.querySelector('#open-original');
   standalone.href=url.href;
-  standalone.textContent=entry.dataset.draft?'Draft and notes ↗':isMathsText(key)?'Open reader ↗':focused?'Learning outcomes ↗':'Open original page ↗';
-  if(isMathsText(key))syncMathsLinks(key,url.hash);
+  standalone.textContent=entry.dataset.draft?'Draft and notes ↗':isLinkedReader(key)?'Open reader ↗':focused?'Learning outcomes ↗':'Open original page ↗';
+  if(isLinkedReader(key))syncSourceLink(key,url.hash);
   document.querySelector('#viewline').hidden=false;
   external.replaceChildren();
   const internal=url.origin===location.origin;viewer.hidden=!internal;external.hidden=internal;
