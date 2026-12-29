@@ -40,7 +40,10 @@ tbody a{text-decoration:none}
 tbody a:hover{text-decoration:underline}
 tbody td{font:1.1rem/1.46 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
 tbody td:nth-child(2n){background:#f8faf8}
-tbody tr{scroll-margin-top:7.6rem}
+tbody tr{scroll-margin-top:var(--stage-height,7.6rem)}
+tbody tr:target:focus{outline:2px solid #19754d;outline-offset:-2px}
+section:target:focus{outline:none}
+section:target h2{color:#174e34}
 tbody tr:target>*{background:#e8f4ec}
 tbody tr:target th{box-shadow:inset 3px 0 var(--green);padding-left:.6rem}
 p+p{margin-top:.82em}
@@ -97,7 +100,7 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
 }
 </script>
 <style>.other .maths{display:none}</style>
-<script defer src="assets/primary-reader.js"></script>
+<script defer src="assets/primary-reader.js?v=2"></script>
 </head>
 <body>
 <div class="layout">

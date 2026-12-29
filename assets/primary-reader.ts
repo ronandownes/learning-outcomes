@@ -37,12 +37,20 @@
     link, strand: document.getElementById(link.hash.slice(1))!
   }));
   const compact = matchMedia('(max-width:48rem)');
+  const stages = document.querySelector<HTMLElement>('thead')!;
   const measure = () => {
     const inset = compact.matches ? nav.offsetHeight : 0;
-    document.documentElement.style.setProperty('--nav-height', inset + 'px');
+    const style = document.documentElement.style;
+    style.setProperty('--nav-height', inset + 'px');
+    // Match the rendered header, including wrapped labels and text zoom.
+    style.setProperty('--stage-height', Math.ceil(stages.getBoundingClientRect().height) + 'px');
   };
   measure();
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measure).observe(nav);
+  if (typeof ResizeObserver !== 'undefined') {
+    const size = new ResizeObserver(measure);
+    size.observe(nav);
+    size.observe(stages);
+  } else addEventListener('resize', measure);
   compact.addEventListener('change', measure);
 
   // The navigation follows the visible strand, without rewriting the URL on scroll.
