@@ -33,38 +33,36 @@
     }
     const nav = document.querySelector('.strands.maths');
     const items = Array.from(nav.querySelectorAll('a'), link => ({
-        link, strand: document.getElementById(link.hash.slice(1))
+        link, target: document.getElementById(link.hash.slice(1)),
+        branch: link.closest('.branch').querySelector('a')
     }));
     const compact = matchMedia('(max-width:48rem)');
-    const stages = document.querySelector('thead');
     const measure = () => {
         const inset = compact.matches ? nav.offsetHeight : 0;
         const style = document.documentElement.style;
         style.setProperty('--nav-height', inset + 'px');
-        // Match the rendered header, including wrapped labels and text zoom.
-        style.setProperty('--stage-height', Math.ceil(stages.getBoundingClientRect().height) + 'px');
     };
     measure();
     if (typeof ResizeObserver !== 'undefined') {
         const size = new ResizeObserver(measure);
         size.observe(nav);
-        size.observe(stages);
     }
     else
         addEventListener('resize', measure);
     compact.addEventListener('change', measure);
-    // The navigation follows the visible strand, without rewriting the URL on scroll.
-    let active;
+    // Follow the text without changing the address or adding history on scroll.
+    let activeItem;
     function showCurrent() {
         const edge = (compact.matches ? nav.offsetHeight : 0) + 32;
-        const last = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-        const item = last ? items[items.length - 1] :
-            items.reduce((best, row) => row.strand.getBoundingClientRect().top <= edge ? row : best, items[0]);
-        if (item.link === active)
+        const item = items.reduce((best, row) => row.target.getBoundingClientRect().top <= edge ? row : best, items[0]);
+        if (item === activeItem)
             return;
-        active?.removeAttribute('aria-current');
-        active = item.link;
-        active.setAttribute('aria-current', 'location');
+        activeItem?.link.removeAttribute('aria-current');
+        activeItem?.branch.removeAttribute('aria-current');
+        activeItem = item;
+        item.branch.setAttribute('aria-current', 'location');
+        item.link.setAttribute('aria-current', 'location');
+        document.dispatchEvent(new CustomEvent('primary-location', { detail: item.link.hash }));
     }
     showCurrent();
     addEventListener('scroll', showCurrent, { passive: true });

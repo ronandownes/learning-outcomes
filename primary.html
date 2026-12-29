@@ -6,101 +6,114 @@
 <title>Primary Mathematics · Learning Outcomes</title>
 <link rel="icon" href="/well-connected-mark.svg" type="image/svg+xml">
 <style>
-:root{--ink:#171a18;--green:#00633d;--rule:#cbd6cf;--tint:#edf5ef;--sans:"Segoe UI",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:white;font:1rem/1.48 var(--sans)}
-[hidden]{display:none!important}
-a{color:var(--green);text-underline-offset:.18em}
-a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.layout{max-width:92rem;margin:auto;display:grid;grid-template-columns:clamp(11rem,17vw,14rem) minmax(0,1fr);gap:clamp(1rem,2.4vw,2.6rem);padding:1.35rem clamp(.8rem,2vw,2rem) 2rem}
-aside{align-self:start;position:sticky;top:1.35rem;max-height:calc(100dvh - 2.7rem);overflow:auto;padding-right:.8rem;border-right:1px solid var(--rule)}
-.back{display:inline-block;margin:.35rem .65rem 1rem;font-weight:650;color:var(--ink);text-decoration:none}
-nav{display:flex;flex-direction:column;gap:3px}
-.subjects{border-block:1px solid var(--rule);padding-block:.85rem;margin-block:0 .9rem}
-nav a{display:flex;align-items:center;min-height:44px;padding:.5rem .65rem;border-radius:.32rem;text-decoration:none;color:var(--ink);line-height:1.3}
-nav a:hover,.back:hover{color:var(--green);text-decoration:underline}
-nav a[aria-current]{background:var(--tint);color:#144e35;font-weight:650}
-.strands a[aria-current]{box-shadow:inset 3px 0 var(--green)}
-main{min-width:0}
-h1,h2,p{margin:0}
-h1{font-size:.92rem;font-weight:600;color:#46564c;margin:.35rem 0 1rem}
-h2{font:500 clamp(1.55rem,2.35vw,2.1rem)/1.16 Georgia,"Times New Roman",serif;text-wrap:balance}
-header{display:flex;align-items:center;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap}
-.pdf{white-space:nowrap;font:.88rem var(--sans)}
-section{scroll-margin-top:1.2rem}
-section+section{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--ink)}
-.lead{margin:.65rem 0 1.15rem;font:italic 1.08rem/1.48 Georgia,serif;color:#35473e}
-table{width:100%;border-spacing:0;table-layout:fixed;text-align:left}
-th,td{font-weight:400;vertical-align:top;padding:.9rem clamp(.55rem,1vw,.95rem);border-bottom:1px solid var(--rule)}
-thead>* >*{position:sticky;top:0;background:#f2f6f3;border-top:1px solid #6f9180;vertical-align:top;z-index:1;font-size:.93rem}
-thead td{width:15%;background:white}
-thead b{display:block;color:#154e35;font-size:1rem;margin-bottom:.12rem}
-tbody th{padding-left:0;font:600 1rem/1.35 var(--sans);overflow-wrap:anywhere}
-tbody a{text-decoration:none}
-tbody a:hover{text-decoration:underline}
-tbody td{font:1.1rem/1.46 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
-tbody td:nth-child(2n){background:#f8faf8}
-tbody tr{scroll-margin-top:var(--stage-height,7.6rem)}
-tbody tr:target:focus{outline:2px solid #19754d;outline-offset:-2px}
-section:target:focus{outline:none}
-section:target h2{color:#174e34}
-tbody tr:target>*{background:#e8f4ec}
-tbody tr:target th{box-shadow:inset 3px 0 var(--green);padding-left:.6rem}
-p+p{margin-top:.82em}
-#other-source{display:grid;gap:1rem;justify-content:start}
-#other-source a{min-height:44px}
-@media screen and (max-width:66rem){
- .layout{grid-template-columns:11rem minmax(0,1fr);gap:1rem}
- table,tbody{display:block}
- thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);scroll-margin-top:1rem;gap:1rem;padding:1rem 0 1.35rem}
- tbody th{grid-column:1/-1;font-size:1.08rem}
- th,td{display:block;padding:0;border:0}
- tbody td:nth-child(n){background:transparent}
- td:empty{display:none}
- td[data-stage]::before{content:attr(data-stage);display:block;font:600 .88rem/1.4 var(--sans);color:#43564b;margin-bottom:.35rem}
- tbody tr:target{background:var(--tint);padding-inline:.75rem}
+:root {
+  --ink:#171a18; --green:#00633d; --rule:#cfdbd3; --tint:#e7f2eb; --muted:#52645a;
+  --sans:"Segoe UI",system-ui,sans-serif;
+  --serif:"Latin Modern Roman","STIX Two Text",Georgia,"Times New Roman",serif;
 }
-@media screen and (max-width:48rem){
- .layout{display:block;padding:.6rem 1rem 2rem}
- aside{display:contents}
- .back{display:none}
- nav{flex-direction:row;flex-wrap:wrap;gap:0 .15rem;font-size:.9rem}
- nav a{min-height:40px;padding:.45rem .55rem}
- .subjects{border-top:0;margin:0 0 .4rem;padding:0 0 .4rem}
- .strands{margin-bottom:1.1rem}
- .strands.maths{position:sticky;top:0;background:#fff;z-index:2;padding-block:.3rem;border-bottom:1px solid var(--rule)}
- html{scroll-padding-top:var(--nav-height,6rem)}
- .strands a[aria-current]{box-shadow:inset 0 -2px var(--green)}
- h1{margin-bottom:.55rem}
- section{scroll-margin-top:.6rem}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,ul {margin:0}
+body {color:var(--ink); background:white; font:1rem/1.48 var(--sans)}
+[hidden],.other .maths,.embedded:not(.other) .subjects,.embedded .back {display:none!important}
+a {color:var(--green); text-underline-offset:.18em}
+a:hover {text-decoration-thickness:.13em}
+a:focus-visible {outline:3px solid var(--green); outline-offset:3px}
+.layout {
+  display:grid; grid-template-columns:clamp(14rem,23%,16.5rem) minmax(0,1fr);
+  column-gap:clamp(1.7rem,4vw,4rem); align-items:start;
+  width:min(76rem,94%); margin:auto; padding:1.35rem 0 2rem;
 }
-@media screen and (max-width:36rem){
- .layout{padding-inline:.75rem}
- tbody tr{grid-template-columns:1fr}
- nav{font-size:.85rem}
- nav a{padding:.35rem .42rem}
+aside {
+  position:sticky; top:1.35rem; max-height:calc(100vh - 2.7rem); max-height:calc(100dvh - 2.7rem);
+  overflow:auto; scrollbar-width:thin; padding:0 .55rem .6rem .25rem;
 }
-@media print{
- @page{size:A4 landscape;margin:12mm}
- aside,h1,.pdf{display:none}
- .layout{display:block;padding:0}
- section+section{break-before:page;margin:0;padding:0;border:none}
- tr{break-inside:avoid}
- th,td,tbody th,tbody td,thead th,thead b{font-size:10pt;line-height:1.26;padding:2mm}
- thead b{padding:0}
- thead>* >*{position:static}
- h2{font-size:17pt}
- .lead{font-size:11pt}
+.back {display:inline-block; margin:.35rem .65rem .95rem; font-weight:650; color:var(--ink); text-decoration:none}
+.subjects {border-block:1px solid var(--rule); padding-block:.7rem; margin-bottom:.8rem}
+nav a {display:block; text-decoration:none; padding:.55rem .65rem; border-radius:.25rem; line-height:1.35}
+nav a:hover,.back:hover {text-decoration:underline}
+nav a:hover {background:#f1f6f2}
+nav a[aria-current] {background:var(--tint); color:#174e34; font-weight:650}
+.strands a {font-weight:550}
+.branch>a[aria-current] {box-shadow:inset 3px 0 var(--green)}
+.units {display:none; margin:.3rem 0 .45rem .72rem; border-left:1px solid var(--rule); padding-left:.35rem}
+.branch>a[aria-current]+.units {display:block}
+.units a {font-size:.89rem; color:#385747; font-weight:400; padding:.45rem .6rem}
+.units a[aria-current] {font-weight:650; color:#174e34; background:none}
+main {min-width:0; overflow-wrap:anywhere; font:1.16rem/1.48 var(--serif)}
+h1 {font:600 .9rem/1.35 var(--sans); color:var(--muted); margin:0 0 .35rem}
+header {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 1rem}
+h2 {font-size:clamp(1.65rem,3.2vw,2.1rem); line-height:1.16; letter-spacing:-.02em; text-wrap:balance}
+.pdf {white-space:nowrap; font:500 .85rem/1.5 var(--sans)}
+.has-source-bar .pdf {display:none}
+section {scroll-margin-top:1.2rem}
+section:target:focus {outline:none}
+section:target h2 {color:#174e34}
+.topic:target:focus h3 a {text-decoration:underline; text-decoration-thickness:1px}
+section[data-page]+section {margin-top:2rem; padding-top:1.5rem; border-top:1px solid #879e90}
+.lead {margin-top:.55rem; font-size:1.07rem; font-style:italic; color:#35493e; text-wrap:pretty}
+.topic {margin-top:1.25rem; padding-top:.95rem; border-top:1px solid var(--rule)}
+h3 {font-size:clamp(1.25rem,2.2vw,1.52rem); letter-spacing:-.015em; line-height:1.22}
+h3 a {color:inherit; text-decoration:none}
+h3 a:hover {text-decoration:underline; text-decoration-color:var(--green)}
+.topic:target h3 {color:var(--green)}
+.group {display:grid; grid-template-columns:minmax(0,1fr) 11rem; column-gap:1.55rem; align-items:baseline; margin-top:.62rem}
+ul {padding-left:1.15rem}
+li {padding-left:.12rem}
+li::marker {color:var(--green); font-size:.8em}
+li+li {margin-top:.28rem}
+.stage {font:400 .8rem/1.4 var(--sans); color:var(--muted); text-align:right}
+.stage span {display:block; font-size:.78rem}
+.stage b {font-weight:600}
+#other-source {display:grid; gap:1rem; justify-content:start; margin-top:1.2rem; font:1rem var(--sans)}
+#other-source a {min-height:44px}
+@media screen and (max-width:60rem) {
+  .group {grid-template-columns:1fr; gap:.22rem}
+  .stage {text-align:left; padding-left:1.27rem}
+  .stage span {display:inline}
+  .stage b::after {content:" · "; font-weight:400}
+}
+@media screen and (max-width:48rem) {
+  .layout {display:block; width:calc(100% - 1.8rem); padding-top:0}
+  aside {display:contents}
+  nav {display:flex; flex-wrap:wrap; gap:0 .15rem; font-size:.9rem}
+  nav a {min-height:40px; padding:.55rem .45rem}
+  .subjects {border-top:0; margin-bottom:.4rem; padding:.25rem 0}
+  .strands {margin-bottom:1rem}
+  .strands.maths {position:sticky; top:0; background:#fff; z-index:2; padding-block:.25rem; border-bottom:1px solid var(--rule)}
+  .branch>a[aria-current]+.units {display:none}
+  .branch>a[aria-current] {box-shadow:inset 0 -2px var(--green)}
+  html {scroll-padding-top:var(--nav-height,6rem)}
+  main {font-size:1.1rem}
+  .lead {font-size:1rem}
+  section {scroll-margin-top:.6rem}
+  .topic {margin-top:.9rem; padding-top:.8rem}
+}
+@media screen and (max-width:36rem) {
+  nav {font-size:.85rem}
+  nav a {padding-inline:.38rem}
+}
+@page {size:A4; margin:15mm 16mm}
+@media print {
+  .layout {display:block; width:auto; padding:0}
+  aside,.pdf,h1 {display:none}
+  main {font-size:11pt; line-height:1.3}
+  section[data-page]+section {break-before:page; margin:0; padding:0; border:0}
+  h2 {font-size:17pt}
+  .lead {font-size:10pt}
+  h3 {font-size:13pt}
+  .topic {margin-top:3mm; padding-top:2mm; break-inside:avoid}
+  .group {grid-template-columns:1fr 40mm; column-gap:6mm; margin-top:1.5mm; break-inside:avoid}
+  .stage,.stage span {font-size:8pt}
+  .stage,li::marker,.lead,.topic:target h3 {color:black}
 }
 </style>
 <script>
+if (self !== top) document.documentElement.classList.add('embedded');
 if (['science','coding'].includes(new URLSearchParams(location.search).get('subject'))) {
   document.documentElement.classList.add('other');
 }
 </script>
-<style>.other .maths{display:none}</style>
-<script defer src="assets/primary-reader.js?v=2"></script>
+<script defer src="assets/primary-reader.js?v=77ecd518"></script>
 </head>
 <body>
 <div class="layout">
@@ -111,12 +124,47 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
     <a data-maths-course="primary-science" href="?subject=science">Primary Science</a>
     <a data-maths-course="primary-coding" href="?subject=coding">Primary Coding</a>
   </nav>
-  <nav class="strands maths" aria-label="Mathematics strands">
-<a href="#number">Number</a>
-<a href="#algebra">Algebra</a>
-<a href="#data-and-chance">Data and Chance</a>
-<a href="#measures">Measures</a>
-<a href="#shape-and-space">Shape and Space</a>
+  <nav class="strands maths" aria-label="Mathematics strands and topics">
+    <div class="branch">
+      <a href="#number">Number</a>
+      <div class="units">
+        <a href="#uses-of-number">Uses of number</a>
+        <a href="#numeration-and-counting">Numeration and counting</a>
+        <a href="#place-value-and-base-ten">Place value and base ten</a>
+        <a href="#sets-and-operations">Sets and operations</a>
+        <a href="#fractions">Fractions</a>
+      </div>
+    </div>
+    <div class="branch">
+      <a href="#algebra">Algebra</a>
+      <div class="units">
+        <a href="#patterns-rules-and-relationships">Patterns, rules and relationships</a>
+        <a href="#expressions-and-equations">Expressions and equations</a>
+      </div>
+    </div>
+    <div class="branch">
+      <a href="#data-and-chance">Data and Chance</a>
+      <div class="units">
+        <a href="#data">Data</a>
+        <a href="#chance">Chance</a>
+      </div>
+    </div>
+    <div class="branch">
+      <a href="#measures">Measures</a>
+      <div class="units">
+        <a href="#measuring">Measuring</a>
+        <a href="#time">Time</a>
+        <a href="#money">Money</a>
+      </div>
+    </div>
+    <div class="branch">
+      <a href="#shape-and-space">Shape and Space</a>
+      <div class="units">
+        <a href="#spatial-awareness-and-location">Spatial awareness and location</a>
+        <a href="#shape">Shape</a>
+        <a href="#transformation">Transformation</a>
+      </div>
+    </div>
   </nav>
   <nav class="strands" id="other-strands" aria-label="Specification strands" hidden></nav>
 </aside>
@@ -125,148 +173,410 @@ if (['science','coding'].includes(new URLSearchParams(location.search).get('subj
 <div class="maths">
 <section id="number" tabindex="-1" data-page="80" aria-labelledby="number-heading">
   <header><h2 id="number-heading">Learning Outcomes for Number Strand</h2>
-    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=80" target="_blank" rel="noopener" aria-label="Number · Original PDF page 80">PDF p. 80 ↗</a>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=80" target="_blank" rel="noopener" aria-label="Number · Original PDF page 80">Original PDF · p. 80 ↗</a>
   </header>
   <p class="lead">Through appropriately playful and engaging learning experiences, children should be able to</p>
-  <table aria-labelledby="number-heading">
-    <thead><tr><td></td><th scope="col"><b>Stage 1:</b> Junior and senior infants</th><th scope="col"><b>Stage 2:</b> First and second classes</th><th scope="col"><b>Stage 3:</b> Third and fourth classes</th><th scope="col"><b>Stage 4:</b> Fifth and sixth classes</th></tr></thead>
-    <tbody>
-<tr id="uses-of-number" tabindex="-1"><th scope="row"><a href="#uses-of-number">Uses of number</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>develop an awareness that numbers have a variety of uses.</p></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr id="numeration-and-counting" tabindex="-1"><th scope="row"><a href="#numeration-and-counting">Numeration and counting</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>develop an awareness that the purpose of counting is to quantify.</p><p>use a range of counting strategies for a range of purposes.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>demonstrate proficiency in using and applying different counting strategies.</p></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr id="place-value-and-base-ten" tabindex="-1"><th scope="row"><a href="#place-value-and-base-ten">Place value and base ten</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>develop a sense of ten as the foundation for place value and counting.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>understand that digits have different values depending on their place or position in a number.</p><p>use estimation to quickly determine number values and number calculations.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>explore equivalent numerical expressions of numbers using the base ten system.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>investigate how decimals and percentages (and fractions) can be compared, ordered and expressed in related terms.</p></td>
-</tr>
-<tr id="sets-and-operations" tabindex="-1"><th scope="row"><a href="#sets-and-operations">Sets and operations</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>recognise and understand what happens when quantities (sets) are partitioned and combined.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>select, make use of and represent a range of addition and subtraction strategies.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>understand and apply flexibly the four operations; and the relationships between operations.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>build upon, select and make use of a range of operation strategies.</p></td>
-</tr>
-<tr id="fractions" tabindex="-1"><th scope="row"><a href="#fractions">Fractions</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>develop an awareness of part-whole relationships using a variety of models (area, length and set).</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>recognise and name fractions according to their part-whole relationships.</p><p>explore the concept of equivalence in terms of simple fractions.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>compare and express in equivalent terms; and order fractions.</p><p>calculate the fraction of quantities and express in multiple ways.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>explore (model, compare and convert) the relationships between fractions, decimals and percentages.</p><p>investigate proportionality and ratios of quantities (sets).</p></td>
-</tr>
-    </tbody>
-  </table>
+  <section class="topic" id="uses-of-number" tabindex="-1" aria-labelledby="uses-of-number-heading">
+    <h3 id="uses-of-number-heading"><a href="#uses-of-number">Uses of number</a></h3>
+    <div class="group">
+      <ul>
+        <li>develop an awareness that numbers have a variety of uses.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+  </section>
+  <section class="topic" id="numeration-and-counting" tabindex="-1" aria-labelledby="numeration-and-counting-heading">
+    <h3 id="numeration-and-counting-heading"><a href="#numeration-and-counting">Numeration and counting</a></h3>
+    <div class="group">
+      <ul>
+        <li>develop an awareness that the purpose of counting is to quantify.</li>
+        <li>use a range of counting strategies for a range of purposes.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>demonstrate proficiency in using and applying different counting strategies.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+  </section>
+  <section class="topic" id="place-value-and-base-ten" tabindex="-1" aria-labelledby="place-value-and-base-ten-heading">
+    <h3 id="place-value-and-base-ten-heading"><a href="#place-value-and-base-ten">Place value and base ten</a></h3>
+    <div class="group">
+      <ul>
+        <li>develop a sense of ten as the foundation for place value and counting.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>understand that digits have different values depending on their place or position in a number.</li>
+        <li>use estimation to quickly determine number values and number calculations.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>explore equivalent numerical expressions of numbers using the base ten system.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>investigate how decimals and percentages (and fractions) can be compared, ordered and expressed in related terms.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
+  <section class="topic" id="sets-and-operations" tabindex="-1" aria-labelledby="sets-and-operations-heading">
+    <h3 id="sets-and-operations-heading"><a href="#sets-and-operations">Sets and operations</a></h3>
+    <div class="group">
+      <ul>
+        <li>recognise and understand what happens when quantities (sets) are partitioned and combined.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>select, make use of and represent a range of addition and subtraction strategies.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>understand and apply flexibly the four operations; and the relationships between operations.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>build upon, select and make use of a range of operation strategies.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
+  <section class="topic" id="fractions" tabindex="-1" aria-labelledby="fractions-heading">
+    <h3 id="fractions-heading"><a href="#fractions">Fractions</a></h3>
+    <div class="group">
+      <ul>
+        <li>develop an awareness of part-whole relationships using a variety of models (area, length and set).</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>recognise and name fractions according to their part-whole relationships.</li>
+        <li>explore the concept of equivalence in terms of simple fractions.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>compare and express in equivalent terms; and order fractions.</li>
+        <li>calculate the fraction of quantities and express in multiple ways.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>explore (model, compare and convert) the relationships between fractions, decimals and percentages.</li>
+        <li>investigate proportionality and ratios of quantities (sets).</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
 </section>
 <section id="algebra" tabindex="-1" data-page="77" aria-labelledby="algebra-heading">
   <header><h2 id="algebra-heading">Learning Outcomes for Algebra Strand</h2>
-    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=77" target="_blank" rel="noopener" aria-label="Algebra · Original PDF page 77">PDF p. 77 ↗</a>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=77" target="_blank" rel="noopener" aria-label="Algebra · Original PDF page 77">Original PDF · p. 77 ↗</a>
   </header>
   <p class="lead">Through appropriately playful and engaging learning experiences, children should be able to</p>
-  <table aria-labelledby="algebra-heading">
-    <thead><tr><td></td><th scope="col"><b>Stage 1:</b> Junior and senior infants</th><th scope="col"><b>Stage 2:</b> First and second classes</th><th scope="col"><b>Stage 3:</b> Third and fourth classes</th><th scope="col"><b>Stage 4:</b> Fifth and sixth classes</th></tr></thead>
-    <tbody>
-<tr id="patterns-rules-and-relationships" tabindex="-1"><th scope="row"><a href="#patterns-rules-and-relationships">Patterns, rules and relationships</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>explore, extend and create patterns and sequences.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>identify and express relationships in patterns, including growing or shrinking shape patterns and number sequences.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>identify rules that describe the structure of a pattern and use these rules to make predictions.</p><p>represent the relationships between quantities.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>identify, explain and apply generalisations, including properties of operations, mathematical models and patterns.</p><p>represent mathematical structures in multiple ways, including verbal expressions, diagrams and symbolic representations.</p></td>
-</tr>
-<tr id="expressions-and-equations" tabindex="-1"><th scope="row"><a href="#expressions-and-equations">Expressions and equations</a></th>
-  <td></td>
-  <td data-stage="Stage 2: First and second classes"><p>interpret the meaning of symbols or pictures in number sentences.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>represent and express problems with known and unknown values in different ways to include the use of appropriate letter-symbols or words.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>articulate, represent and solve mathematical situations through the use of expressions and equations that include letter-symbols.</p></td>
-</tr>
-    </tbody>
-  </table>
+  <section class="topic" id="patterns-rules-and-relationships" tabindex="-1" aria-labelledby="patterns-rules-and-relationships-heading">
+    <h3 id="patterns-rules-and-relationships-heading"><a href="#patterns-rules-and-relationships">Patterns, rules and relationships</a></h3>
+    <div class="group">
+      <ul>
+        <li>explore, extend and create patterns and sequences.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>identify and express relationships in patterns, including growing or shrinking shape patterns and number sequences.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>identify rules that describe the structure of a pattern and use these rules to make predictions.</li>
+        <li>represent the relationships between quantities.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>identify, explain and apply generalisations, including properties of operations, mathematical models and patterns.</li>
+        <li>represent mathematical structures in multiple ways, including verbal expressions, diagrams and symbolic representations.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
+  <section class="topic" id="expressions-and-equations" tabindex="-1" aria-labelledby="expressions-and-equations-heading">
+    <h3 id="expressions-and-equations-heading"><a href="#expressions-and-equations">Expressions and equations</a></h3>
+    <div class="group">
+      <ul>
+        <li>interpret the meaning of symbols or pictures in number sentences.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>represent and express problems with known and unknown values in different ways to include the use of appropriate letter-symbols or words.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>articulate, represent and solve mathematical situations through the use of expressions and equations that include letter-symbols.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
 </section>
 <section id="data-and-chance" tabindex="-1" data-page="78" aria-labelledby="data-and-chance-heading">
   <header><h2 id="data-and-chance-heading">Learning Outcomes for Data and Chance Strand</h2>
-    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=78" target="_blank" rel="noopener" aria-label="Data and Chance · Original PDF page 78">PDF p. 78 ↗</a>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=78" target="_blank" rel="noopener" aria-label="Data and Chance · Original PDF page 78">Original PDF · p. 78 ↗</a>
   </header>
   <p class="lead">Through appropriately playful and engaging learning experiences, children should be able to</p>
-  <table aria-labelledby="data-and-chance-heading">
-    <thead><tr><td></td><th scope="col"><b>Stage 1:</b> Junior and senior infants</th><th scope="col"><b>Stage 2:</b> First and second classes</th><th scope="col"><b>Stage 3:</b> Third and fourth classes</th><th scope="col"><b>Stage 4:</b> Fifth and sixth classes</th></tr></thead>
-    <tbody>
-<tr id="data" tabindex="-1"><th scope="row"><a href="#data">Data</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>explore, interpret and explain data in a variety of ways for a range of purposes.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>pose questions of interest, record and use data as evidence to answer those questions and communicate the findings.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>pose questions of interest and collect, display and critically analyse data in a range of ways for a range of purposes and communicate the findings.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>pose questions, collect, compare, summarise and represent data selectively to answer those questions.</p><p>critically analyse and evaluate findings; and communicate inferences, conclusions and implications from the findings.</p></td>
-</tr>
-<tr id="chance" tabindex="-1"><th scope="row"><a href="#chance">Chance</a></th>
-  <td></td>
-  <td></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>describe and test predictability and (un)certainty in events.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>use probability to make informed decisions and predictions.</p><p>represent and express probability in different forms.</p></td>
-</tr>
-    </tbody>
-  </table>
+  <section class="topic" id="data" tabindex="-1" aria-labelledby="data-heading">
+    <h3 id="data-heading"><a href="#data">Data</a></h3>
+    <div class="group">
+      <ul>
+        <li>explore, interpret and explain data in a variety of ways for a range of purposes.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>pose questions of interest, record and use data as evidence to answer those questions and communicate the findings.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>pose questions of interest and collect, display and critically analyse data in a range of ways for a range of purposes and communicate the findings.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>pose questions, collect, compare, summarise and represent data selectively to answer those questions.</li>
+        <li>critically analyse and evaluate findings; and communicate inferences, conclusions and implications from the findings.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
+  <section class="topic" id="chance" tabindex="-1" aria-labelledby="chance-heading">
+    <h3 id="chance-heading"><a href="#chance">Chance</a></h3>
+    <div class="group">
+      <ul>
+        <li>describe and test predictability and (un)certainty in events.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>use probability to make informed decisions and predictions.</li>
+        <li>represent and express probability in different forms.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
 </section>
 <section id="measures" tabindex="-1" data-page="79" aria-labelledby="measures-heading">
   <header><h2 id="measures-heading">Learning Outcomes for Measures Strand</h2>
-    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=79" target="_blank" rel="noopener" aria-label="Measures · Original PDF page 79">PDF p. 79 ↗</a>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=79" target="_blank" rel="noopener" aria-label="Measures · Original PDF page 79">Original PDF · p. 79 ↗</a>
   </header>
   <p class="lead">Through appropriately playful and engaging learning experiences, children should be able to</p>
-  <table aria-labelledby="measures-heading">
-    <thead><tr><td></td><th scope="col"><b>Stage 1:</b> Junior and senior infants</th><th scope="col"><b>Stage 2:</b> First and second classes</th><th scope="col"><b>Stage 3:</b> Third and fourth classes</th><th scope="col"><b>Stage 4:</b> Fifth and sixth classes</th></tr></thead>
-    <tbody>
-<tr id="measuring" tabindex="-1"><th scope="row"><a href="#measuring">Measuring</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>demonstrate an awareness that attributes such as length, weight, capacity and area can be measured and compared.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>compare, approximate and measure length, weight, capacity and area using appropriate instruments and record using appropriate units of measurement.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>compare, estimate and measure length, weight, capacity, area and volume using appropriate instruments and record and communicate appropriately.</p><p>identify the relationship between equivalent units of measurement, and rename measures using equivalent units.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>determine and calculate units of measurement in fractional and/or decimal form to solve practical problems.</p><p>find, interpret and deduce measures experimentally with increasing precision.</p></td>
-</tr>
-<tr id="time" tabindex="-1"><th scope="row"><a href="#time">Time</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>develop a sense of time and its uses.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>understand how time is measured, expressed and represented.</p><p>explore equivalent expressions of time.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>compare, approximate and measure time using appropriate units of measurement.</p><p>identify the relationship between different units and representations of time.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>solve and pose practical tasks and problems involving the interpretation and calculation of time.</p></td>
-</tr>
-<tr id="money" tabindex="-1"><th scope="row"><a href="#money">Money</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>develop an awareness of money and its uses.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>recognise the value of money and use euro and cent in a range of meaningful contexts.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>transfer knowledge of the base ten system in number to monetary contexts and use for purposes of calculation.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>solve and pose practical tasks to investigate and make informed judgements about transactions and financial plans.</p></td>
-</tr>
-    </tbody>
-  </table>
+  <section class="topic" id="measuring" tabindex="-1" aria-labelledby="measuring-heading">
+    <h3 id="measuring-heading"><a href="#measuring">Measuring</a></h3>
+    <div class="group">
+      <ul>
+        <li>demonstrate an awareness that attributes such as length, weight, capacity and area can be measured and compared.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>compare, approximate and measure length, weight, capacity and area using appropriate instruments and record using appropriate units of measurement.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>compare, estimate and measure length, weight, capacity, area and volume using appropriate instruments and record and communicate appropriately.</li>
+        <li>identify the relationship between equivalent units of measurement, and rename measures using equivalent units.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>determine and calculate units of measurement in fractional and/or decimal form to solve practical problems.</li>
+        <li>find, interpret and deduce measures experimentally with increasing precision.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
+  <section class="topic" id="time" tabindex="-1" aria-labelledby="time-heading">
+    <h3 id="time-heading"><a href="#time">Time</a></h3>
+    <div class="group">
+      <ul>
+        <li>develop a sense of time and its uses.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>understand how time is measured, expressed and represented.</li>
+        <li>explore equivalent expressions of time.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>compare, approximate and measure time using appropriate units of measurement.</li>
+        <li>identify the relationship between different units and representations of time.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>solve and pose practical tasks and problems involving the interpretation and calculation of time.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
+  <section class="topic" id="money" tabindex="-1" aria-labelledby="money-heading">
+    <h3 id="money-heading"><a href="#money">Money</a></h3>
+    <div class="group">
+      <ul>
+        <li>develop an awareness of money and its uses.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>recognise the value of money and use euro and cent in a range of meaningful contexts.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>transfer knowledge of the base ten system in number to monetary contexts and use for purposes of calculation.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>solve and pose practical tasks to investigate and make informed judgements about transactions and financial plans.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
 </section>
 <section id="shape-and-space" tabindex="-1" data-page="81" aria-labelledby="shape-and-space-heading">
   <header><h2 id="shape-and-space-heading">Learning Outcomes for Shape and Space Strand</h2>
-    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=81" target="_blank" rel="noopener" aria-label="Shape and Space · Original PDF page 81">PDF p. 81 ↗</a>
+    <a class="pdf" href="https://www.curriculumonline.ie/getmedia/70081350-c004-4773-8948-f70b0d4ef554/Primary-STE-and-MATHS-Spec-ENG.pdf#page=81" target="_blank" rel="noopener" aria-label="Shape and Space · Original PDF page 81">Original PDF · p. 81 ↗</a>
   </header>
   <p class="lead">Through appropriately playful and engaging learning experiences, children should be able to</p>
-  <table aria-labelledby="shape-and-space-heading">
-    <thead><tr><td></td><th scope="col"><b>Stage 1:</b> Junior and senior infants</th><th scope="col"><b>Stage 2:</b> First and second classes</th><th scope="col"><b>Stage 3:</b> Third and fourth classes</th><th scope="col"><b>Stage 4:</b> Fifth and sixth classes</th></tr></thead>
-    <tbody>
-<tr id="spatial-awareness-and-location" tabindex="-1"><th scope="row"><a href="#spatial-awareness-and-location">Spatial awareness and location</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>develop a sense of spatial awareness in relation to their bodies and the immediate environment.</p><p>describe the spatial features of objects and their relative position in space.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>use spatial knowledge for the purposes of orientation and navigation.</p><p>visualise and model location using symbolic co-ordinates.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>describe, interpret and record directional instructions and location.</p><p>compare and classify angles, recognising them as a property of a shape and as a description of a turn.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>describe location on the full co-ordinate plane.</p><p>interpret scale maps and create simple scale drawings.</p></td>
-</tr>
-<tr id="shape" tabindex="-1"><th scope="row"><a href="#shape">Shape</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>explore and recognise properties of 3-D and 2-D shapes.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>examine, categorise and model 3-D and 2-D shapes.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>investigate and analyse the properties of 3-D and 2-D shapes and identify classes of shapes based on these properties.</p><p>represent shapes with drawings and models, and calculate dimensions of shapes.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>construct 3-D and 2-D models or structures given defined measurements and/or specific conditions.</p><p>investigate and construct angles in the context of shape; and solve angle-related problems.</p></td>
-</tr>
-<tr id="transformation" tabindex="-1"><th scope="row"><a href="#transformation">Transformation</a></th>
-  <td data-stage="Stage 1: Junior and senior infants"><p>explore the effects of shape movements.</p></td>
-  <td data-stage="Stage 2: First and second classes"><p>understand that shapes and line segments can be reflected, rotated and translated.</p></td>
-  <td data-stage="Stage 3: Third and fourth classes"><p>model and explain the effects of transformations on shapes and line segments.</p></td>
-  <td data-stage="Stage 4: Fifth and sixth classes"><p>perform and devise a range of steps involving transformations.</p><p>analyse and show how shapes are enlarged on scaled diagrams.</p></td>
-</tr>
-    </tbody>
-  </table>
+  <section class="topic" id="spatial-awareness-and-location" tabindex="-1" aria-labelledby="spatial-awareness-and-location-heading">
+    <h3 id="spatial-awareness-and-location-heading"><a href="#spatial-awareness-and-location">Spatial awareness and location</a></h3>
+    <div class="group">
+      <ul>
+        <li>develop a sense of spatial awareness in relation to their bodies and the immediate environment.</li>
+        <li>describe the spatial features of objects and their relative position in space.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>use spatial knowledge for the purposes of orientation and navigation.</li>
+        <li>visualise and model location using symbolic co-ordinates.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>describe, interpret and record directional instructions and location.</li>
+        <li>compare and classify angles, recognising them as a property of a shape and as a description of a turn.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>describe location on the full co-ordinate plane.</li>
+        <li>interpret scale maps and create simple scale drawings.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
+  <section class="topic" id="shape" tabindex="-1" aria-labelledby="shape-heading">
+    <h3 id="shape-heading"><a href="#shape">Shape</a></h3>
+    <div class="group">
+      <ul>
+        <li>explore and recognise properties of 3-D and 2-D shapes.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>examine, categorise and model 3-D and 2-D shapes.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>investigate and analyse the properties of 3-D and 2-D shapes and identify classes of shapes based on these properties.</li>
+        <li>represent shapes with drawings and models, and calculate dimensions of shapes.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>construct 3-D and 2-D models or structures given defined measurements and/or specific conditions.</li>
+        <li>investigate and construct angles in the context of shape; and solve angle-related problems.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
+  <section class="topic" id="transformation" tabindex="-1" aria-labelledby="transformation-heading">
+    <h3 id="transformation-heading"><a href="#transformation">Transformation</a></h3>
+    <div class="group">
+      <ul>
+        <li>explore the effects of shape movements.</li>
+      </ul>
+      <small class="stage"><b>Stage 1</b> <span>Junior and senior infants</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>understand that shapes and line segments can be reflected, rotated and translated.</li>
+      </ul>
+      <small class="stage"><b>Stage 2</b> <span>First and second classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>model and explain the effects of transformations on shapes and line segments.</li>
+      </ul>
+      <small class="stage"><b>Stage 3</b> <span>Third and fourth classes</span></small>
+    </div>
+    <div class="group">
+      <ul>
+        <li>perform and devise a range of steps involving transformations.</li>
+        <li>analyse and show how shapes are enlarged on scaled diagrams.</li>
+      </ul>
+      <small class="stage"><b>Stage 4</b> <span>Fifth and sixth classes</span></small>
+    </div>
+  </section>
 </section>
 </div>
 <div id="other-source" hidden>
